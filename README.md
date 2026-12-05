@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <b>Two time zones in your menu bar. ~8.5 MB of RAM observed. Nothing else.</b><br>
+  <b>Two time zones in your menu bar. ~8 MB of RAM observed. Nothing else.</b><br>
   <a href="https://oisergiofelix.github.io/fuzoo/">Website</a> ·
   <a href="https://oisergiofelix.github.io/fuzoo/roadmap.html">Roadmap</a> ·
   <a href="https://github.com/oisergiofelix/fuzoo/releases/latest/download/fuzoo.dmg">Download for macOS</a> ·
@@ -12,7 +12,7 @@
 
 <p align="center">
   <img alt="macOS 13+" src="https://img.shields.io/badge/macOS-13%2B-1a1a1a">
-  <img alt="Apple Silicon + Intel" src="https://img.shields.io/badge/Apple%20Silicon%20%2B%20Intel-universal-1a1a1a">
+  <img alt="Apple Silicon" src="https://img.shields.io/badge/Apple%20Silicon-arm64-1a1a1a">
   <img alt="License MIT" src="https://img.shields.io/badge/license-MIT-ff5a1f">
 </p>
 
@@ -58,14 +58,15 @@ calling the session usable.
 
 ## How small
 
-The measurements below are v0.5.0 development observations with optional
-features off. Optional features have a cost only while enabled.
+The measurements below are development observations with optional features
+off. Optional features have a cost only while enabled.
 
 | | fuzoo |
 |---|---|
-| Memory (`phys_footprint`) | **~8.5 MB observed** |
+| Memory (`phys_footprint`) | **~8 MB observed** |
 | CPU while idle | **0.0% observed** with the monitor off |
-| Release download | **~190 KB**, universal binary |
+| Release download | **~42 KB** (`.dmg`), Apple Silicon |
+| Installed app | **~98 KB**, helper and icon included |
 | Dependencies | **none** |
 | Source | Native Objective-C / AppKit, no third-party dependencies |
 
@@ -78,6 +79,7 @@ The memory and CPU figures are observations from the development Mac with the da
 - **Real time zones.** IANA identifiers (`America/Campo_Grande`), so daylight saving and rule changes come from macOS itself.
 - **A lazy menu.** It's built only when you click.
 - **An optional Mac monitor.** When off, it has no status item, timer, or memory-pressure source. When on, it samples the whole system every 30 seconds — never processes individually. Text stays native to the menu bar; color is only a semantic accent in the bars or status dot.
+- **A shaved binary.** Apple Silicon only, signature padding and unused symbol tables removed, segments packed to the page, interface text stored as UTF-8, and a 4 KB icon drawn from the brand palette. `make check` reports the headroom to each page boundary.
 - **Native UI.** AppKit, without an embedded browser. The optional AI helper runs briefly for each refresh, then exits.
 
 ## Install

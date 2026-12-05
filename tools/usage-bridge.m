@@ -1,6 +1,9 @@
-// One-shot diagnostic; shared credentials are read-only and never printed.
+// One-shot usage query; shared credentials are read-only and never printed.
+// Manual diagnostics (--diagnostic, --self-test, --inspect-keychain-access,
+// --provider, --agent, result files) exist only in builds with -DFUZOO_DIAG,
+// never in the helper shipped inside fuzoo.app.
 #import <Foundation/Foundation.h>
-#import <AppKit/AppKit.h>
+#include <dlfcn.h>
 #import <Security/Security.h>
 #include <CommonCrypto/CommonCrypto.h>
 #include <sqlite3.h>
@@ -8,13 +11,32 @@
 #include <signal.h>
 #include <unistd.h>
 
+// Seletores do AppKit usados via dlopen no modo de autorização. Declarados
+// aqui para não ligar o binário ao AppKit.
+@protocol FuzooAppKit
++ (id)sharedApplication;
+- (BOOL)setActivationPolicy:(NSInteger)policy;
+- (void)activateIgnoringOtherApps:(BOOL)flag;
+- (void)run;
+- (void)terminate:(id)sender;
+- (void)setMessageText:(NSString *)text;
+- (void)setInformativeText:(NSString *)text;
+- (NSInteger)runModal;
+@end
+
 static BOOL allowKeychainPrompt;
 static OSStatus keychainStatus;
+#ifdef FUZOO_DIAG
 static BOOL diagnostic;
 static NSString *const authorizationResultPath = @"/private/tmp/fuzoo-usage-authorize-result.json";
 static void trace(NSString *stage) { if (diagnostic) fprintf(stderr, "usage-bridge: %s\n", stage.UTF8String); }
+#else
+#define trace(stage) ((void)0)
+#endif
 
-@interface UsageTransport : NSObject <NSURLSessionTaskDelegate>
+// Sem <NSURLSessionTaskDelegate>: a conformidade embutiria os metadados de três
+// protocolos inteiros. O NSURLSession só pergunta se o método existe.
+@interface UsageTransport : NSObject
 @end
 @implementation UsageTransport
 - (void)URLSession:(NSURLSession *)session task:(NSURLSessionTask *)task
@@ -36,6 +58,7 @@ static NSDictionary *decode(NSData *data) {
     return [obj isKindOfClass:NSDictionary.class] ? obj : nil;
 }
 
+#ifdef FUZOO_DIAG
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wdeprecated-declarations"
 static void inspectKeychainAccess(void) {
@@ -82,9 +105,10 @@ static void inspectKeychainAccess(void) {
     fwrite(json.bytes, 1, json.length, stdout); puts("");
 }
 #pragma clang diagnostic pop
+#endif
 
 static NSData *keychainData(NSString *service) {
-    trace([@"keychain: " stringByAppendingString:service]);
+    trace(service);
     NSMutableDictionary *query = [@{(__bridge id)kSecClass: (__bridge id)kSecClassGenericPassword,
                             (__bridge id)kSecAttrService: service,
                             (__bridge id)kSecReturnData: @YES} mutableCopy];
@@ -153,8 +177,17 @@ static NSDictionary *window(id raw, NSString *percentKey, NSString *resetKey) {
         !isfinite([value doubleValue]) || [value doubleValue] < 0 || [value doubleValue] > 100)
         return @{ @"state": @"unavailable" };
     NSMutableDictionary *out = [@{ @"state": @"ok", @"remaining_percent": @(100 - [value doubleValue]) } mutableCopy];
+    // reset_at sai sempre como segundos desde 1970: o app não precisa de formatter.
     id reset = raw[resetKey];
-    if ([reset isKindOfClass:NSNumber.class] || [reset isKindOfClass:NSString.class]) out[@"reset_at"] = reset;
+    if ([reset isKindOfClass:NSNumber.class] && CFGetTypeID((__bridge CFTypeRef)reset) != CFBooleanGetTypeID() &&
+        isfinite([reset doubleValue]) && [reset doubleValue] > 0) out[@"reset_at"] = reset;
+    else if ([reset isKindOfClass:NSString.class]) {
+        NSISO8601DateFormatter *formatter = [NSISO8601DateFormatter new];
+        formatter.formatOptions = NSISO8601DateFormatWithInternetDateTime | NSISO8601DateFormatWithFractionalSeconds;
+        NSDate *date = [formatter dateFromString:reset];
+        if (!date) { formatter.formatOptions = NSISO8601DateFormatWithInternetDateTime; date = [formatter dateFromString:reset]; }
+        if (date) out[@"reset_at"] = @(date.timeIntervalSince1970);
+    }
     return out;
 }
 
@@ -199,7 +232,7 @@ static NSDictionary *fetch(BOOL claude) {
     config.HTTPCookieStorage = nil;
     config.URLCache = nil;
     config.HTTPShouldSetCookies = NO;
-    NSURLSession *session = [NSURLSession sessionWithConfiguration:config delegate:[UsageTransport new] delegateQueue:nil];
+    NSURLSession *session = [NSURLSession sessionWithConfiguration:config delegate:(id)[UsageTransport new] delegateQueue:nil];
     trace(claude ? @"Claude usage request" : @"Codex usage request");
     dispatch_semaphore_t done = dispatch_semaphore_create(0);
     __block NSDictionary *out;
@@ -237,6 +270,7 @@ static NSDictionary *fetch(BOOL claude) {
     return out ?: @{ @"state": @"unavailable" };
 }
 
+#ifdef FUZOO_DIAG
 static void selfTest(void) {
     NSCAssert([window(nil, @"used", @"reset")[@"state"] isEqual:@"unavailable"], @"Missing is unknown");
     for (id invalid in @[@YES, @"0", @(-1), @101, NSNull.null])
@@ -244,22 +278,43 @@ static void selfTest(void) {
     NSCAssert([window(@{@"used":@0}, @"used", @"reset")[@"remaining_percent"] isEqual:@100], @"Unused means 100 remaining");
     NSCAssert([window(@{@"used":@100}, @"used", @"reset")[@"remaining_percent"] isEqual:@0], @"Exhausted means zero remaining");
     NSCAssert([window(@{@"used":@18, @"reset":@123}, @"used", @"reset")[@"reset_at"] isEqual:@123], @"Preserve reset");
+    NSCAssert([window(@{@"used":@18, @"reset":@"2026-11-16T23:00:00.543616+00:00"}, @"used", @"reset")[@"reset_at"] doubleValue] > 1794870000,
+              @"ISO reset with fractional seconds becomes epoch seconds");
+    NSCAssert([window(@{@"used":@18, @"reset":@"2026-11-16T23:00:00Z"}, @"used", @"reset")[@"reset_at"] isEqual:@1794870000],
+              @"ISO reset without fractional seconds becomes epoch seconds");
+    for (id invalid in @[@"not a date", @YES, @0, NSNull.null])
+        NSCAssert(!window(@{@"used":@18, @"reset":invalid}, @"used", @"reset")[@"reset_at"], @"Invalid reset is dropped");
     puts("usage-bridge: normalization checks passed");
 }
+#endif
 
 int main(int argc, const char *argv[]) {
     @autoreleasepool {
+        BOOL background = NO, agent = NO, wantCodex = NO, wantClaude = NO;
+#ifdef FUZOO_DIAG
         if (argc == 2 && !strcmp(argv[1], "--self-test")) { selfTest(); return 0; }
         if (argc == 2 && !strcmp(argv[1], "--inspect-keychain-access")) { inspectKeychainAccess(); return 0; }
-        for (int i = 1; i < argc; i++) if (!strcmp(argv[i], "--allow-keychain-prompt")) allowKeychainPrompt = YES;
-        for (int i = 1; i < argc; i++) if (!strcmp(argv[i], "--diagnostic")) diagnostic = YES;
-        BOOL background = NO;
-        for (int i = 1; i < argc; i++) if (!strcmp(argv[i], "--background")) background = YES;
         NSString *provider;
-        for (int i = 1; i + 1 < argc; i++) if (!strcmp(argv[i], "--provider")) provider = @(argv[i + 1]);
+        for (int i = 1; i < argc; i++) {
+            if (!strcmp(argv[i], "--allow-keychain-prompt")) allowKeychainPrompt = YES;
+            else if (!strcmp(argv[i], "--diagnostic")) diagnostic = YES;
+            else if (!strcmp(argv[i], "--background")) background = YES;
+            else if (!strcmp(argv[i], "--codex")) wantCodex = YES;
+            else if (!strcmp(argv[i], "--claude")) wantClaude = YES;
+            else if (!strcmp(argv[i], "--agent")) agent = YES;
+            else if (!strcmp(argv[i], "--provider") && i + 1 < argc) provider = @(argv[++i]);
+        }
         if (provider && ![provider isEqual:@"codex"] && ![provider isEqual:@"claude"]) return 2;
-        BOOL agent = NO;
-        for (int i = 1; i < argc; i++) if (!strcmp(argv[i], "--agent")) agent = YES;
+#else
+        for (int i = 1; i < argc; i++) {
+            if (!strcmp(argv[i], "--background")) background = YES;
+            else if (!strcmp(argv[i], "--codex")) wantCodex = YES;
+            else if (!strcmp(argv[i], "--claude")) wantClaude = YES;
+        }
+#endif
+        // Sem --codex/--claude, consulta os dois (uso manual). O app sempre informa
+        // só os provedores ligados: o desligado não tem cookie, Chaves nem rede lidos.
+        if (!wantCodex && !wantClaude) wantCodex = wantClaude = YES;
         BOOL authorize = !background && !agent && [NSBundle.mainBundle.bundleIdentifier isEqual:@"io.github.oisergiofelix.fuzoo.usage-bridge"];
         if (authorize) allowKeychainPrompt = YES;
         // Also covers legacy Keychain ACL dialogs beyond LAContext policy.
@@ -268,8 +323,11 @@ int main(int argc, const char *argv[]) {
         SecKeychainSetUserInteractionAllowed(allowKeychainPrompt);
 #pragma clang diagnostic pop
         if (authorize || agent) {
-            NSApplication *app = NSApplication.sharedApplication;
-            app.activationPolicy = NSApplicationActivationPolicyAccessory;
+            // AppKit só é carregado neste modo com janela. A consulta silenciosa de
+            // cada minuto não o liga, então não paga o custo de carregá-lo.
+            if (!dlopen("/System/Library/Frameworks/AppKit.framework/AppKit", RTLD_LAZY)) return 1;
+            id app = [NSClassFromString(@"NSApplication") sharedApplication];
+            [app setActivationPolicy:1]; // NSApplicationActivationPolicyAccessory
             if (authorize) [app activateIgnoringOtherApps:YES];
             if (agent) { signal(SIGALRM, deadline); alarm(45); }
             dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
@@ -278,15 +336,17 @@ int main(int argc, const char *argv[]) {
                     NSDictionary *result = agent ? @{ @"codex": fetch(NO), @"claude": fetch(YES),
                                                        @"captured_at": @((long long)NSDate.date.timeIntervalSince1970),
                                                        @"elapsed_ms": @((long long)((CFAbsoluteTimeGetCurrent() - start) * 1000)) } : fetch(YES);
+#ifdef FUZOO_DIAG
                     NSData *json = [NSJSONSerialization dataWithJSONObject:result options:NSJSONWritingPrettyPrinted error:NULL];
                     [json writeToFile:agent ? @"/private/tmp/fuzoo-usage-background-result.json" : authorizationResultPath options:NSDataWritingAtomic error:NULL];
+#endif
                     dispatch_async(dispatch_get_main_queue(), ^{
                         if (agent) { alarm(0); [app terminate:nil]; return; }
-                        NSAlert *alert = [NSAlert new];
+                        id alert = [NSClassFromString(@"NSAlert") new];
                         BOOL ok = [result[@"state"] isEqual:@"ok"];
-                        alert.messageText = ok ? @"Claude conectado" : @"Não foi possível conectar o Claude";
-                        alert.informativeText = ok ? @"A consulta de limites funcionou. Nenhuma credencial foi salva pelo conector."
-                                                   : [NSString stringWithFormat:@"Estado: %@. O acesso pode ser negado pelo Chaves ou pelo serviço.", result[@"state"]];
+                        [alert setMessageText:ok ? @"Claude conectado" : @"Não foi possível conectar o Claude"];
+                        [alert setInformativeText:ok ? @"A consulta de limites funcionou. Nenhuma credencial foi salva pelo conector."
+                                                     : [NSString stringWithFormat:@"Estado: %@. O acesso pode ser negado pelo Chaves ou pelo serviço.", result[@"state"]]];
                         [app activateIgnoringOtherApps:YES];
                         [alert runModal];
                         [app terminate:nil];
@@ -297,18 +357,26 @@ int main(int argc, const char *argv[]) {
             return 0;
         }
         signal(SIGALRM, deadline); alarm(45);
+#ifdef FUZOO_DIAG
         CFAbsoluteTime start = CFAbsoluteTimeGetCurrent();
         if (provider) {
             NSDictionary *single = fetch([provider isEqual:@"claude"]);
             NSData *data = [NSJSONSerialization dataWithJSONObject:single options:NSJSONWritingPrettyPrinted | NSJSONWritingSortedKeys error:NULL];
             fwrite(data.bytes, 1, data.length, stdout); puts(""); alarm(0); return 0;
         }
-        NSDictionary *codex = fetch(NO), *claude = fetch(YES);
         NSDictionary *out = @{ @"captured_at": @((long long)NSDate.date.timeIntervalSince1970),
                                 @"elapsed_ms": @((long long)((CFAbsoluteTimeGetCurrent() - start) * 1000)),
-                                @"codex": codex, @"claude": claude };
-        NSData *data = [NSJSONSerialization dataWithJSONObject:out options:NSJSONWritingPrettyPrinted | NSJSONWritingSortedKeys error:NULL];
-        fwrite(data.bytes, 1, data.length, stdout); puts("");
+                                @"codex": wantCodex ? fetch(NO) : NSNull.null, @"claude": wantClaude ? fetch(YES) : NSNull.null };
+        NSJSONWritingOptions options = NSJSONWritingPrettyPrinted | NSJSONWritingSortedKeys;
+#else
+        // O app lê só codex/claude: JSON compacto, sem campos de diagnóstico.
+        NSMutableDictionary *out = [NSMutableDictionary dictionaryWithCapacity:2];
+        if (wantCodex) out[@"codex"] = fetch(NO);
+        if (wantClaude) out[@"claude"] = fetch(YES);
+        NSJSONWritingOptions options = 0;
+#endif
+        NSData *data = [NSJSONSerialization dataWithJSONObject:out options:options error:NULL];
+        fwrite(data.bytes, 1, data.length, stdout);
         alarm(0);
     }
     return 0;

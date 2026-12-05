@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <b>Dois fusos na barra de menus. ~8,5 MB de RAM observados. Mais nada.</b><br>
+  <b>Dois fusos na barra de menus. ~8 MB de RAM observados. Mais nada.</b><br>
   <a href="https://oisergiofelix.github.io/fuzoo/">Site</a> ·
   <a href="https://oisergiofelix.github.io/fuzoo/roadmap.html">Roadmap</a> ·
   <a href="https://github.com/oisergiofelix/fuzoo/releases/latest/download/fuzoo.dmg">Baixar para macOS</a> ·
@@ -53,14 +53,15 @@ verifica a leitura silenciosa antes de considerar a sessão utilizável.
 
 ## Quão pequeno
 
-As medições abaixo são observações de desenvolvimento da v0.5.0, com os recursos
-opcionais desligados. Os recursos opcionais têm custo somente quando ligados.
+As medições abaixo são observações de desenvolvimento, com os recursos opcionais
+desligados. Os recursos opcionais têm custo somente quando ligados.
 
 | | fuzoo |
 |---|---|
-| Memória (`phys_footprint`) | **~8,5 MB observados** |
+| Memória (`phys_footprint`) | **~8 MB observados** |
 | CPU em repouso | **0,0% observado** com o monitor desligado |
-| Download da release | **~190 KB**, binário universal |
+| Download da release | **~42 KB** (`.dmg`), Apple Silicon |
+| App instalado | **~98 KB**, com helper e ícone |
 | Dependências | **nenhuma** |
 | Código | Objective-C / AppKit nativo, sem dependências de terceiros |
 
@@ -73,6 +74,7 @@ Os números de memória e CPU são observações no Mac de desenvolvimento, com 
 - **Fusos de verdade.** Identificadores IANA (`America/Campo_Grande`), então horário de verão e mudanças de regra vêm do próprio macOS.
 - **Menu preguiçoso.** Ele só é montado quando você clica.
 - **Monitor do Mac opcional.** Desligado, ele não tem item de barra, timer nem fonte de pressão de memória. Ligado, amostra o sistema inteiro a cada 30 segundos — nunca processos individuais. O texto conserva a cor nativa da barra; cor é somente um reforço semântico nas barrinhas ou no ponto de status.
+- **Binário escovado.** Só Apple Silicon, sem a sobra da assinatura nem tabelas de símbolos sem uso, segmentos encaixados na página e textos da interface em UTF-8 e um ícone de 4 KB feito com a paleta da marca. O `make check` mostra a folga até cada limite de página.
 - **Interface nativa.** AppKit, sem navegador embutido. O conector opcional de IA executa por pouco tempo em cada consulta e encerra.
 
 ## Instalar
