@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="docs/og.png" alt="fuzoo — dois fusos na barra de menus do macOS" width="640">
+  <img src="docs/og.png" alt="fuzoo — o horário do outro, uma conta a menos" width="640">
 </p>
 
 <p align="center">
-  <b>Dois fusos na barra de menus. ~8,5 MB de RAM observados. Mais nada.</b><br>
+  <b>O horário do outro. Uma conta a menos.</b><br>
   <a href="https://fuzoo.top/">Site</a> ·
   <a href="https://fuzoo.top/roadmap.html">Roadmap</a> ·
   <a href="https://github.com/oisergiofelix/fuzoo/releases/latest/download/fuzoo.dmg">Baixar para macOS</a> ·
@@ -12,55 +12,50 @@
 
 ---
 
-## Por quê
+## Uma conta a menos no seu dia
 
-Trabalho remoto de Campo Grande, uma hora atrás de São Paulo. Todo convite de reunião, todo prazo, todo "falamos às 15h?" virava uma conta de cabeça, o dia inteiro.
+Seu trabalho já pede decisões demais. Entender que horas são para um colega, um cliente ou outra equipe não precisa ser mais uma conta na sua cabeça.
 
-Os relógios mundiais que encontrei faziam muito mais do que eu precisava e gastavam muito mais memória do que um relógio deveria. Eu queria o contrário: dois horários na barra de menus e um processo tão pequeno que eu esquecesse que ele está rodando.
+O **fuzoo** deixa os horários de quem trabalha com você na barra de menus do Mac. Uma olhada resolve a conversão do horário atual, sem abrir outra aba ou interromper o que você estava fazendo.
 
-Daí nasceu o **fuzoo**.
-
-```
+```text
 CG 16:16  SP 17:16
 ```
 
-Ele vem com Campo Grande e São Paulo. Pelo menu você troca, adiciona ou renomeia os relógios.
+- **Antes de mandar uma mensagem:** veja o horário local do outro.
+- **Ao conferir um convite ou uma remarcação:** tenha os horários atuais lado a lado como referência.
+- **Ao trabalhar com várias equipes:** adicione fusos e use rótulos de cidades, pessoas ou equipes.
 
-Ligue **Mostrar data → Curta** para colocar a data local do Mac na barra:
+Ele começa com Campo Grande e São Paulo. Troque as cidades, adicione relógios e renomeie os rótulos pelo menu. Os relógios compartilham um único item da barra. Data local e início com o Mac são opcionais. A interface acompanha o idioma do sistema: português ou inglês.
 
-```
-Terça, 10 nov · CG 16:16 · SP 17:16
-```
+## Por que existe
 
-## Limites de IA
+Trabalho remoto de Campo Grande, uma hora atrás de São Paulo. Todo convite, prazo e “falamos às 15h?” me fazia repetir a mesma conta. Quando a reunião mudava, eu precisava conferir tudo de novo.
 
-Escolha **Conectar limites de IA…** e selecione Codex, Claude ou ambos. O fuzoo mostra,
-em um item separado, com ícones locais dos apps e números, por exemplo `[Codex] 92 : [Claude] 81`: o **saldo restante da
-sessão atual**. Se os ícones não estiverem disponíveis, aparecem os nomes. Clique para ver blocos informativos com a semana, o reset e a idade de cada leitura.
+Eu queria os horários à vista e um processo tão pequeno que pudesse esquecer que estava rodando. Daí nasceu o fuzoo: leve no Mac e uma conta a menos no dia.
 
-A conexão é explicada antes da primeira consulta. Ela usa somente o login já
-existente do Codex e/ou a sessão do Claude, sem salvar, exibir ou encaminhar
-tokens. **Conectar ou reparar Claude…** trata a autorização do Chaves quando ela
-for necessária. Não precisa de Acessibilidade. Cada provedor é consultado no
-máximo uma vez por minuto; uma falha ou pausa aumenta apenas as tentativas futuras.
-Saldo indisponível, expirado ou antigo aparece como `—`. Os endpoints são internos
-e podem mudar.
+## Local, aberto e feito para ficar pequeno
 
-Para uma instalação nova: ative o item, selecione os provedores e confira o
-primeiro saldo. Se Claude ficar indisponível, clique em **Conectar ou reparar
-Claude…**, permita o acesso solicitado pelo Chaves e feche a confirmação. O app
-verifica a leitura silenciosa antes de considerar a sessão utilizável.
+Os relógios funcionam sem internet e sem conta. Fusos e horário de verão seguem as regras do próprio macOS. O núcleo não precisa de Acessibilidade nem Gravação de Tela. O código é aberto sob licença MIT.
+
+Monitor do Mac e limites de IA são extras opcionais, desligados por padrão e exibidos em itens separados. A integração de IA consulta os serviços dos provedores e pode pedir autorização do Chaves; veja os detalhes abaixo.
+
+## O que vem a seguir
+
+O foco é facilitar a combinação e a remarcação de horários: **consultar um horário futuro, copiar horários juntos e avisar quando a diferença entre fusos mudar**. Releases assinadas e notarizadas também são prioridade.
+
+Esses recursos estão planejados e ainda não estão disponíveis. [Veja o roadmap público](https://fuzoo.top/roadmap.html) para as prioridades e o que já foi entregue.
 
 ## Quão pequeno
 
-As medições abaixo são observações de desenvolvimento da v0.5.0, com os recursos
-opcionais desligados. Os recursos opcionais têm custo somente quando ligados.
+Memória, CPU e tamanho instalado abaixo são observações de desenvolvimento com os recursos opcionais desligados. O download corresponde à release pública v0.5.1; o build local de desenvolvimento e a release publicada diferem. Os recursos opcionais têm custo somente quando ligados.
 
 | | fuzoo |
 |---|---|
-| Memória (`phys_footprint`) | **~8,5 MB observados** |
+| Memória (`phys_footprint`) | **~8 MB observados** |
 | CPU em repouso | **0,0% observado** com o monitor desligado |
-| Download da release | **~190 KB**, binário universal |
+| Download da release | **~195 KB** (`.dmg`, v0.5.1), Apple Silicon |
+| App instalado (build local de desenvolvimento) | **~98 KB**, com helper e ícone |
 | Dependências | **nenhuma** |
 | Código | Objective-C / AppKit nativo, sem dependências de terceiros |
 
@@ -73,6 +68,7 @@ Os números de memória e CPU são observações no Mac de desenvolvimento, com 
 - **Fusos de verdade.** Identificadores IANA (`America/Campo_Grande`), então horário de verão e mudanças de regra vêm do próprio macOS.
 - **Menu preguiçoso.** Ele só é montado quando você clica.
 - **Monitor do Mac opcional.** Desligado, ele não tem item de barra, timer nem fonte de pressão de memória. Ligado, amostra o sistema inteiro a cada 30 segundos — nunca processos individuais. O texto conserva a cor nativa da barra; cor é somente um reforço semântico nas barrinhas ou no ponto de status.
+- **Binário escovado.** Só Apple Silicon, sem a sobra da assinatura nem tabelas de símbolos sem uso, segmentos encaixados na página e textos da interface em UTF-8 e um ícone de 4 KB feito com a paleta da marca. O `make check` mostra a folga até cada limite de página.
 - **Interface nativa.** AppKit, sem navegador embutido. O conector opcional de IA executa por pouco tempo em cada consulta e encerra.
 
 ## Instalar
@@ -125,6 +121,24 @@ Prefere o terminal? Edite os relógios direto e reabra o app:
 defaults write io.github.oisergiofelix.fuzoo clocks -array \
   '{label=CG;tz="America/Campo_Grande";}' '{label=SP;tz="America/Sao_Paulo";}'
 ```
+
+## Limites de IA
+
+Escolha **Conectar limites de IA…** e selecione Codex, Claude ou ambos. O fuzoo mostra,
+em um item separado, com ícones locais dos apps e números, por exemplo `[Codex] 92 : [Claude] 81`: o **saldo restante da
+sessão atual**. Se os ícones não estiverem disponíveis, aparecem os nomes. Clique para ver blocos informativos com a semana, o reset e a idade de cada leitura.
+
+A conexão é explicada antes da primeira consulta. Ela usa somente o login já
+existente do Codex e/ou a sessão do Claude, sem pedir que você copie tokens manualmente. **Conectar ou reparar Claude…** trata a autorização do Chaves quando ela
+for necessária. Não precisa de Acessibilidade. Cada provedor é consultado no
+máximo uma vez por minuto; uma falha ou pausa aumenta apenas as tentativas futuras.
+Saldo indisponível, expirado ou antigo aparece como `—`. Os endpoints são internos
+e podem mudar.
+
+Para uma instalação nova: ative o item, selecione os provedores e confira o
+primeiro saldo. Se Claude ficar indisponível, clique em **Conectar ou reparar
+Claude…**, permita o acesso solicitado pelo Chaves e feche a confirmação. O app
+verifica a leitura silenciosa antes de considerar a sessão utilizável.
 
 ## Desenvolver
 

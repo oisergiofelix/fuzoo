@@ -1,8 +1,8 @@
 # fuzoo
 
-> fuzoo is a free, open-source macOS menu bar app that shows two time zones side by side, for example `CG 16:16  SP 17:16`. It is made for people who work across time zones and is built to use as little of the Mac as possible: about 8.5 MB of memory and 0% CPU observed while idle, one wake-up per minute, a ~195 KB download, and no dependencies.
+> fuzoo is a free, open-source macOS menu bar app that keeps the time of the people you work with in the Mac menu bar, replacing repeated mental time-zone conversion, for example `CG 16:16  SP 17:16`. It is made for people who work across time zones and is built to use as little of the Mac as possible: about 8.5 MB of memory and 0% CPU observed while idle, one wake-up per minute, a ~195 KB download, and no dependencies.
 
-- Platform: macOS 13 Ventura or later, Apple Silicon and Intel (universal binary)
+- Platform: macOS 13 Ventura or later, Apple Silicon (current source build)
 - Price and license: free, MIT
 - Technology: native Objective-C and AppKit; interface in English and Portuguese
 - Latest version: 0.5.1, released 2026-11-17

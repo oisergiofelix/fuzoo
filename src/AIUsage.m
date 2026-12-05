@@ -1,27 +1,25 @@
 #import "AIUsage.h"
+#include <malloc/malloc.h>
 #include <math.h>
 
-static NSString *text(NSString *pt, NSString *en) {
-    return [NSLocale.preferredLanguages.firstObject hasPrefix:@"pt"] ? pt : en;
+BOOL fzPT;
+void fzReadLanguage(void) { fzPT = [NSLocale.preferredLanguages.firstObject hasPrefix:@"pt"]; }
+NSString *fzS(const char *utf8) {
+    return (__bridge_transfer NSString *)CFStringCreateWithCStringNoCopy(NULL, utf8, kCFStringEncodingUTF8, kCFAllocatorNull);
 }
+
 static BOOL number(id value) {
     return [value isKindOfClass:NSNumber.class] && CFGetTypeID((__bridge CFTypeRef)value) != CFBooleanGetTypeID()
         && isfinite([value doubleValue]);
 }
+// O helper já entrega reset_at em segundos desde 1970: sem formatter de datas aqui.
 static NSDictionary *readWindow(id raw) {
     if (![raw isKindOfClass:NSDictionary.class] || ![raw[@"state"] isEqual:@"ok"]) return nil;
     id percent = raw[@"remaining_percent"], reset = raw[@"reset_at"];
     if (!number(percent) || [percent doubleValue] < 0 || [percent doubleValue] > 100) return nil;
-    NSDate *date;
-    if (number(reset) && [reset doubleValue] > 0) date = [NSDate dateWithTimeIntervalSince1970:[reset doubleValue]];
-    else if ([reset isKindOfClass:NSString.class]) {
-        NSISO8601DateFormatter *formatter = [NSISO8601DateFormatter new];
-        formatter.formatOptions = NSISO8601DateFormatWithInternetDateTime | NSISO8601DateFormatWithFractionalSeconds;
-        date = [formatter dateFromString:reset];
-        if (!date) { formatter.formatOptions = NSISO8601DateFormatWithInternetDateTime; date = [formatter dateFromString:reset]; }
-    }
     // A percentage with no reliable expiry must not live indefinitely.
-    return date ? @{@"remaining": percent, @"reset": date} : nil;
+    if (!number(reset) || [reset doubleValue] <= 0) return nil;
+    return @{@"remaining": percent, @"reset": [NSDate dateWithTimeIntervalSince1970:[reset doubleValue]]};
 }
 NSDictionary *AIProviderSnapshot(id raw, NSDate *received) {
     if (![raw isKindOfClass:NSDictionary.class] || ![raw[@"state"] isEqual:@"ok"]) return nil;
@@ -29,34 +27,20 @@ NSDictionary *AIProviderSnapshot(id raw, NSDate *received) {
     // A successful HTTP response is not enough: this feature promises the current
     // session. Never call a provider connected without that usable window.
     if (!session) return nil;
-    NSMutableDictionary *out = [@{@"received": received} mutableCopy];
-    if (session) out[@"session"] = session;
-    if (weekly) out[@"weekly"] = weekly;
-    return out;
+    return weekly ? @{@"received": received, @"session": session, @"weekly": weekly}
+                  : @{@"received": received, @"session": session};
 }
 NSString *AIWindowRemaining(id window, NSDate *now) {
     if (![window isKindOfClass:NSDictionary.class] || [window[@"reset"] compare:now] != NSOrderedDescending) return @"—";
     return [NSString stringWithFormat:@"%.0f%%", [window[@"remaining"] doubleValue]];
 }
 
-static NSString *titleBalance(NSDictionary *snapshot, NSDate *now) {
-    if (!snapshot || [snapshot[@"reset"] compare:now] != NSOrderedDescending) return @"?";
-    return [NSString stringWithFormat:@"%.0f", [snapshot[@"remaining"] doubleValue]];
-}
-
-static NSImage *localMenuBarIcon(NSString *templatePath, CGFloat size, NSArray<NSString *> *bundleIDs, NSArray<NSString *> *paths) {
-    NSString *retinaPath = [[templatePath stringByDeletingPathExtension] stringByAppendingString:@"@2x.png"];
-    NSImage *template = [[NSImage alloc] initWithContentsOfFile:retinaPath];
-    if (!template) template = [[NSImage alloc] initWithContentsOfFile:templatePath];
-    if (template) { template.template = YES; template.size = NSMakeSize(size, size); return template; }
-    for (NSString *identifier in bundleIDs) {
-        NSRunningApplication *app = [NSRunningApplication runningApplicationsWithBundleIdentifier:identifier].firstObject;
-        if (app.bundleURL) { NSImage *icon = [NSWorkspace.sharedWorkspace iconForFile:app.bundleURL.path]; icon.size = NSMakeSize(size, size); return icon; }
-    }
-    for (NSString *path in paths) if ([[NSFileManager defaultManager] fileExistsAtPath:path]) {
-        NSImage *icon = [NSWorkspace.sharedWorkspace iconForFile:path]; icon.size = NSMakeSize(size, size); return icon;
-    }
-    return nil;
+static NSImage *templateIcon(NSString *path, CGFloat size) {
+    NSImage *image = [[NSImage alloc] initWithContentsOfFile:[[path stringByDeletingPathExtension] stringByAppendingString:fzS("@2x.png")]]
+                  ?: [[NSImage alloc] initWithContentsOfFile:path];
+    image.template = YES;
+    image.size = NSMakeSize(size, size);
+    return image;
 }
 
 @interface AIIconCell : NSTextAttachmentCell
@@ -68,55 +52,38 @@ static NSImage *localMenuBarIcon(NSString *templatePath, CGFloat size, NSArray<N
 }
 @end
 
-static NSAttributedString *iconText(NSImage *image, NSString *fallback, NSDictionary *attributes) {
-    if (!image) return [[NSAttributedString alloc] initWithString:fallback attributes:attributes];
-    NSTextAttachment *attachment = [NSTextAttachment new];
-    attachment.attachmentCell = [[AIIconCell alloc] initImageCell:image];
-    return [NSAttributedString attributedStringWithAttachment:attachment];
+
+// Estado em ivars, não @property: sem 38 métodos de acesso, nomes e tipos no binário.
+// (KVC ainda os encontra pelo nome com _, como no teste manual.)
+@implementation AIUsage {
+    NSStatusItem *_item;
+    NSTask *_task;
+    NSURL *_helperURL;
+    NSDictionary *_codex, *_claude;
+    NSString *_codexError, *_claudeError, *_lastTitle;
+    NSTimeInterval _lastAttempt, _interval, _retryNotBefore;
+    NSUInteger _failures;
+    BOOL _stopped, _attempted, _codexEnabled, _claudeEnabled;
+    id _terminationObserver;
+    NSImage *_codexIcon, *_claudeIcon;
 }
-
-@interface AIUsage ()
-@property NSStatusItem *item;
-@property NSTask *task;
-@property NSURL *helperURL;
-@property NSDictionary *codex, *claude;
-@property NSString *codexError, *claudeError;
-@property NSTimeInterval lastAttempt, interval;
-@property NSTimeInterval retryNotBefore;
-@property NSUInteger failures;
-@property BOOL stopped, attempted;
-@property id terminationObserver;
-@property id wakeObserver;
-@property BOOL codexEnabled, claudeEnabled;
-@property NSImage *codexIcon, *claudeIcon;
-@end
-
-@implementation AIUsage
 - (instancetype)init {
     if (!(self = [super init])) return nil;
-    _helperURL = [NSBundle.mainBundle.bundleURL URLByAppendingPathComponent:@"Contents/Helpers/UsageBridge.app"];
+    _helperURL = [NSBundle.mainBundle.bundleURL URLByAppendingPathComponent:fzS("Contents/Helpers/UsageBridge.app")];
     _interval = 60;
-    _codexIcon = localMenuBarIcon(@"/Applications/ChatGPT.app/Contents/Resources/chatgptTemplate.png", 18, @[], @[]);
-    _claudeIcon = localMenuBarIcon(@"/Applications/Claude.app/Contents/Resources/TrayIconTemplate.png", 22, @[], @[]);
-    _codexEnabled = [NSUserDefaults.standardUserDefaults boolForKey:@"aiUsageCodexEnabled"];
-    _claudeEnabled = [NSUserDefaults.standardUserDefaults boolForKey:@"aiUsageClaudeEnabled"];
+    NSUserDefaults *defs = NSUserDefaults.standardUserDefaults;
+    _codexEnabled = [defs boolForKey:@"aiUsageCodexEnabled"];
+    _claudeEnabled = [defs boolForKey:@"aiUsageClaudeEnabled"];
+    // Só carrega o ícone do provedor que vai aparecer.
+    if (_codexEnabled) _codexIcon = templateIcon(fzS("/Applications/ChatGPT.app/Contents/Resources/chatgptTemplate.png"), 18);
+    if (_claudeEnabled) _claudeIcon = templateIcon(fzS("/Applications/Claude.app/Contents/Resources/TrayIconTemplate.png"), 22);
     _item = [NSStatusBar.systemStatusBar statusItemWithLength:NSVariableStatusItemLength];
-    _item.autosaveName = @"fuzoo.ai";
+    _item.autosaveName = fzS("fuzoo.ai");
     _item.button.font = [NSFont monospacedDigitSystemFontOfSize:_item.button.font.pointSize weight:NSFontWeightRegular];
-    NSMenu *menu = [NSMenu new]; menu.autoenablesItems = NO; menu.delegate = self; _item.menu = menu;
-    __weak AIUsage *weakSelf = self;
-    _terminationObserver = [NSWorkspace.sharedWorkspace.notificationCenter addObserverForName:NSWorkspaceDidTerminateApplicationNotification
-        object:nil queue:NSOperationQueue.mainQueue usingBlock:^(NSNotification *note) {
-            NSRunningApplication *app = note.userInfo[NSWorkspaceApplicationKey];
-            if ([app.bundleIdentifier isEqual:@"io.github.oisergiofelix.fuzoo.usage-bridge"]) {
-                AIUsage *owner = weakSelf;
-                if (owner && !owner.stopped) { owner.attempted = NO; [owner refreshIfNeeded]; }
-            }
-        }];
-    _wakeObserver = [NSWorkspace.sharedWorkspace.notificationCenter addObserverForName:NSWorkspaceDidWakeNotification
-        object:nil queue:NSOperationQueue.mainQueue usingBlock:^(NSNotification *note) {
-            [weakSelf refreshIfNeeded];
-        }];
+    _item.button.toolTip = L("Percentual restante da sessão atual. Consulta local, no máximo uma vez por minuto.", "Remaining in the current session. Local query, at most once a minute.");
+    NSMenu *menu = [NSMenu new]; menu.autoenablesItems = NO; menu.delegate = (id)self; _item.menu = menu;
+    // Sem observador de despertar: o timer de parede do relógio já dispara ao acordar
+    // e chama refreshIfNeeded.
     [self updateTitle];
     return self;
 }
@@ -124,203 +91,229 @@ static NSAttributedString *iconText(NSImage *image, NSString *fallback, NSDictio
     NSTimeInterval age = [now timeIntervalSinceDate:snapshot[@"received"] ?: NSDate.distantPast];
     return snapshot && age >= 0 && age < 180;
 }
+- (NSString *)balance:(NSDictionary *)snapshot at:(NSDate *)now {
+    NSDictionary *session = snapshot[@"session"];
+    if (![self fresh:snapshot at:now] || [session[@"reset"] compare:now] != NSOrderedDescending) return @"?";
+    return [NSString stringWithFormat:@"%.0f", [session[@"remaining"] doubleValue]];
+}
 - (void)updateTitle {
     NSDate *now = NSDate.date;
+    NSString *codex = _codexEnabled ? [self balance:_codex at:now] : nil;
+    NSString *claude = _claudeEnabled ? [self balance:_claude at:now] : nil;
+    // Chamado a cada minuto: só remonta o título quando um saldo mudou.
+    NSString *key = [NSString stringWithFormat:fzS("%@|%@"), codex, claude];
+    if ([key isEqualToString:_lastTitle]) return;
+    _lastTitle = key;
+
+    NSFont *font = _item.button.font;
+    NSDictionary *normal = @{ NSFontAttributeName: font, NSForegroundColorAttributeName: NSColor.labelColor };
     NSMutableAttributedString *title = [NSMutableAttributedString new];
-    NSDictionary *normal = @{ NSFontAttributeName: self.item.button.font, NSForegroundColorAttributeName: NSColor.labelColor };
-    NSImage *codexIcon = self.codexIcon;
-    NSImage *claudeIcon = self.claudeIcon;
-    NSArray *providers = @[@[@"Codex", self.codex ?: @{}, @(self.codexEnabled), codexIcon ?: NSNull.null], @[@"Claude", self.claude ?: @{}, @(self.claudeEnabled), claudeIcon ?: NSNull.null]];
-    BOOL first = YES;
-    for (NSArray *provider in providers) {
-        if (![provider[2] boolValue]) continue;
-        NSDictionary *snapshot = provider[1];
-        NSString *balance = [self fresh:snapshot at:now] ? titleBalance(snapshot[@"session"], now) : @"?";
-        if (!first) [title appendAttributedString:[[NSAttributedString alloc] initWithString:@" : " attributes:normal]];
-        first = NO;
+    // Sem arrays locais: eles ligariam a proteção de pilha (canário + 2 imports).
+    for (int i = 0; i < 2; i++) {
+        NSString *balance = i ? claude : codex;
+        NSImage *icon = i ? _claudeIcon : _codexIcon;
+        if (!balance) continue;
+        if (title.length) [title appendAttributedString:[[NSAttributedString alloc] initWithString:@" : " attributes:normal]];
         // Color is deliberately an exception signal, never a second text color.
         NSColor *accent = nil;
-        if ([balance isEqual:@"?"]) accent = NSColor.secondaryLabelColor;
+        if ([balance isEqualToString:@"?"]) accent = NSColor.secondaryLabelColor;
         else if (balance.integerValue < 10) accent = NSColor.systemRedColor;
         else if (balance.integerValue < 30) accent = NSColor.systemOrangeColor;
-        if (accent) [title appendAttributedString:[[NSAttributedString alloc] initWithString:@"● " attributes:@{ NSFontAttributeName: self.item.button.font, NSForegroundColorAttributeName: accent }]];
-        NSImage *icon = provider[3] == NSNull.null ? nil : provider[3];
-        [title appendAttributedString:iconText(icon, provider[0], normal)];
-        [title appendAttributedString:[[NSAttributedString alloc] initWithString:[NSString stringWithFormat:@" %@", balance] attributes:normal]];
+        if (accent) [title appendAttributedString:[[NSAttributedString alloc] initWithString:@"● " attributes:@{ NSFontAttributeName: font, NSForegroundColorAttributeName: accent }]];
+        if (icon) {
+            NSTextAttachment *attachment = [NSTextAttachment new];
+            attachment.attachmentCell = [[AIIconCell alloc] initImageCell:icon];
+            [title appendAttributedString:[NSAttributedString attributedStringWithAttachment:attachment]];
+        } else [title appendAttributedString:[[NSAttributedString alloc] initWithString:i ? @"Claude" : @"Codex" attributes:normal]];
+        [title appendAttributedString:[[NSAttributedString alloc] initWithString:[@" " stringByAppendingString:balance] attributes:normal]];
     }
-    if (!title.length) [title appendAttributedString:[[NSAttributedString alloc] initWithString:text(@"IA não configurada", @"AI not configured") attributes:normal]];
-    self.item.button.attributedTitle = title;
-    self.item.button.accessibilityLabel = [NSString stringWithFormat:@"Codex %@, Claude %@", [self fresh:self.codex at:now] ? titleBalance(self.codex[@"session"], now) : @"unavailable", [self fresh:self.claude at:now] ? titleBalance(self.claude[@"session"], now) : @"unavailable"];
-    self.item.button.toolTip = text(@"Percentual restante da sessão atual. Consulta local, no máximo uma vez por minuto.",
-                                   @"Remaining in the current session. Local query, at most once a minute.");
+    if (!title.length) [title appendAttributedString:[[NSAttributedString alloc] initWithString:L("IA não configurada", "AI not configured") attributes:normal]];
+    _item.button.attributedTitle = title;
+    _item.button.accessibilityLabel = [NSString stringWithFormat:fzS("Codex %@, Claude %@"),
+        codex && ![codex isEqualToString:@"?"] ? codex : @"unavailable", claude && ![claude isEqualToString:@"?"] ? claude : @"unavailable"];
 }
 - (void)refreshIfNeeded {
-    if (self.stopped) return;
+    if (_stopped) return;
     [self updateTitle];
     NSTimeInterval uptime = NSProcessInfo.processInfo.systemUptime;
-    if (!self.codexEnabled && !self.claudeEnabled) return;
-    if (self.task || uptime < self.retryNotBefore || (self.attempted && uptime - self.lastAttempt < self.interval)) return;
-    self.attempted = YES; self.lastAttempt = uptime;
+    if (!_codexEnabled && !_claudeEnabled) return;
+    if (_task || uptime < _retryNotBefore || (_attempted && uptime - _lastAttempt < _interval)) return;
+    _attempted = YES; _lastAttempt = uptime;
     NSTask *task = [NSTask new]; NSPipe *pipe = [NSPipe pipe];
-    task.executableURL = [self.helperURL URLByAppendingPathComponent:@"Contents/MacOS/usage-bridge"];
-    task.arguments = @[@"--background"];
+    task.executableURL = [_helperURL URLByAppendingPathComponent:fzS("Contents/MacOS/usage-bridge")];
+    // Só os provedores ligados: o helper não toca no que não foi escolhido.
+    task.arguments = _codexEnabled && _claudeEnabled ? @[@"--background", @"--codex", @"--claude"]
+                   : @[@"--background", _codexEnabled ? @"--codex" : @"--claude"];
     task.standardOutput = pipe; task.standardError = NSFileHandle.fileHandleWithNullDevice;
-    self.task = task;
+    _task = task;
     __weak AIUsage *weakSelf = self;
     task.terminationHandler = ^(NSTask *finished) {
         NSData *data = [pipe.fileHandleForReading readDataToEndOfFile];
         id result = data.length <= 16384 ? [NSJSONSerialization JSONObjectWithData:data options:0 error:NULL] : nil;
         dispatch_async(dispatch_get_main_queue(), ^{
             AIUsage *owner = weakSelf;
-            if (!owner || owner.stopped || owner.task != finished) return;
-            owner.task = nil;
+            if (!owner || owner->_stopped || owner->_task != finished) return;
+            owner->_task = nil;
             [owner acceptResult:finished.terminationStatus == 0 ? result : nil];
+            // NSTask, pipe e JSON já foram liberados: devolve as páginas ao sistema.
+            dispatch_async(dispatch_get_main_queue(), ^{ malloc_zone_pressure_relief(NULL, 0); });
         });
     };
-    NSError *error;
-    if (![task launchAndReturnError:&error]) { self.task = nil; [self acceptResult:nil]; }
+    if (![task launchAndReturnError:NULL]) { _task = nil; [self acceptResult:nil]; }
 }
 - (NSString *)errorText:(id)raw {
-    if (![raw isKindOfClass:NSDictionary.class]) return text(@"Consulta indisponível", @"Usage unavailable");
-    if ([raw[@"state"] isEqual:@"credentials_unavailable"])
-        return text(@"Conecte a sessão ou autorize o acesso", @"Sign in or authorize access");
+    if (![raw isKindOfClass:NSDictionary.class]) return L("Consulta indisponível", "Usage unavailable");
+    if ([raw[@"state"] isEqual:fzS("credentials_unavailable")])
+        return L("Conecte a sessão ou autorize o acesso", "Sign in or authorize access");
     if ([raw[@"http_status"] isEqual:@401] || [raw[@"http_status"] isEqual:@403])
-        return text(@"Sessão expirada ou acesso negado", @"Session expired or access denied");
-    if ([raw[@"http_status"] isEqual:@429]) return text(@"Serviço pediu uma pausa", @"Service requested a pause");
-    return text(@"Consulta indisponível", @"Usage unavailable");
+        return L("Sessão expirada ou acesso negado", "Session expired or access denied");
+    if ([raw[@"http_status"] isEqual:@429]) return L("Serviço pediu uma pausa", "Service requested a pause");
+    return L("Consulta indisponível", "Usage unavailable");
 }
 - (void)acceptResult:(id)raw {
     NSDictionary *result = [raw isKindOfClass:NSDictionary.class] ? raw : @{};
     NSDate *now = NSDate.date;
     // Replace on error too: never carry an old account's balance into a failed login.
-    self.codex = AIProviderSnapshot(result[@"codex"], now);
-    self.claude = AIProviderSnapshot(result[@"claude"], now);
-    self.codexError = self.codex ? nil : [self errorText:result[@"codex"]];
-    self.claudeError = self.claude ? nil : [self errorText:result[@"claude"]];
-    self.failures = (!self.codex && !self.claude) ? MIN(self.failures + 1, 4) : 0;
-    self.interval = 60 * (1 << self.failures);
-    self.retryNotBefore = 0;
+    _codex = AIProviderSnapshot(result[@"codex"], now);
+    _claude = AIProviderSnapshot(result[@"claude"], now);
+    _codexError = _codex ? nil : [self errorText:result[@"codex"]];
+    _claudeError = _claude ? nil : [self errorText:result[@"claude"]];
+    _failures = (!_codex && !_claude) ? MIN(_failures + 1, 4) : 0;
+    _interval = 60 * (1 << _failures);
+    _retryNotBefore = 0;
     for (NSString *key in @[@"codex", @"claude"]) {
         id provider = result[key];
         if (![provider isKindOfClass:NSDictionary.class]) continue;
-        if ([provider[@"http_status"] isEqual:@429]) self.interval = MAX(self.interval, 900);
-        id retry = provider[@"retry_after_seconds"];
-        if (number(retry) && [retry doubleValue] > 0) self.interval = MAX(self.interval, MIN([retry doubleValue], 86400));
-        if ([provider[@"http_status"] isEqual:@429] || (number(retry) && [retry doubleValue] > 0))
-            self.retryNotBefore = NSProcessInfo.processInfo.systemUptime + self.interval;
+        BOOL paused = [provider[@"http_status"] isEqual:@429];
+        if (paused) _interval = MAX(_interval, 900);
+        id retry = provider[fzS("retry_after_seconds")];
+        BOOL retryAfter = number(retry) && [retry doubleValue] > 0;
+        if (retryAfter) _interval = MAX(_interval, MIN([retry doubleValue], 86400));
+        if (paused || retryAfter) _retryNotBefore = NSProcessInfo.processInfo.systemUptime + _interval;
     }
     [self updateTitle];
 }
-- (void)row:(NSMenu *)menu title:(NSString *)title {
-    // Informational rows are labels, not disabled commands. Native disabled
-    // menu text is too faint over a translucent menu background.
-    NSMenuItem *row = [menu addItemWithTitle:title action:nil keyEquivalent:@""];
-    NSView *view = [[NSView alloc] initWithFrame:NSMakeRect(0, 0, 350, 25)];
-    NSTextField *label = [NSTextField labelWithString:title];
-    label.font = [NSFont systemFontOfSize:13];
-    label.textColor = NSColor.labelColor;
-    label.frame = NSMakeRect(16, 4, 320, 18);
-    BOOL heading = [title isEqual:@"Codex"] || [title isEqual:@"Claude"];
-    BOOL metadata = [title hasPrefix:@"Atualizado"] || [title hasPrefix:@"Updated"] || [title hasPrefix:@"Limites de IA"] || [title hasPrefix:@"AI limits"];
-    if (heading) label.font = [NSFont systemFontOfSize:13 weight:NSFontWeightSemibold];
-    if (metadata) { label.font = [NSFont systemFontOfSize:11]; label.textColor = NSColor.secondaryLabelColor; }
-    NSRange reset = [title rangeOfString:@" - "];
-    if (reset.location != NSNotFound && !metadata) {
-        label.stringValue = [title substringToIndex:reset.location];
-        label.font = [NSFont monospacedDigitSystemFontOfSize:13 weight:NSFontWeightMedium];
-        NSTextField *detail = [NSTextField labelWithString:[title substringFromIndex:NSMaxRange(reset)]];
-        detail.font = [NSFont systemFontOfSize:11]; detail.textColor = NSColor.secondaryLabelColor;
-        detail.frame = NSMakeRect(16, 2, 320, 16);
-        label.frame = NSMakeRect(16, 19, 320, 18);
-        view.frame = NSMakeRect(0, 0, 350, 40);
-        [view addSubview:detail];
-    }
-    [view addSubview:label]; row.view = view;
+// Informational rows are labels, not disabled commands. Native disabled
+// menu text is too faint over a translucent menu background.
+static NSTextField *label(NSString *title, NSFont *font, BOOL secondary, NSRect frame) {
+    NSTextField *field = [NSTextField labelWithString:title];
+    field.font = font;
+    field.textColor = secondary ? NSColor.secondaryLabelColor : NSColor.labelColor;
+    field.frame = frame;
+    return field;
 }
-- (void)appendInfoBlock:(NSMenu *)source to:(NSMenu *)destination {
+// Monta a linha direto como NSView, sem NSMenu/NSMenuItem temporários.
+static NSView *row(NSString *title, BOOL heading, BOOL metadata) {
+    NSRange reset = metadata ? NSMakeRange(NSNotFound, 0) : [title rangeOfString:@" - "];
+    if (reset.location == NSNotFound) {
+        NSView *view = [[NSView alloc] initWithFrame:NSMakeRect(0, 0, 350, 25)];
+        NSFont *font = metadata ? [NSFont systemFontOfSize:11]
+                     : heading ? [NSFont systemFontOfSize:13 weight:NSFontWeightSemibold] : [NSFont systemFontOfSize:13];
+        [view addSubview:label(title, font, metadata, NSMakeRect(16, 4, 320, 18))];
+        return view;
+    }
+    NSView *view = [[NSView alloc] initWithFrame:NSMakeRect(0, 0, 350, 40)];
+    [view addSubview:label([title substringFromIndex:NSMaxRange(reset)], [NSFont systemFontOfSize:11], YES, NSMakeRect(16, 2, 320, 16))];
+    [view addSubview:label([title substringToIndex:reset.location], [NSFont monospacedDigitSystemFontOfSize:13 weight:NSFontWeightMedium], NO,
+                           NSMakeRect(16, 19, 320, 18))];
+    return view;
+}
+static void addBlock(NSMenu *menu, NSArray<NSView *> *rows) {
     CGFloat height = 12;
-    for (NSMenuItem *row in source.itemArray) height += row.view.frame.size.height;
+    for (NSView *view in rows) height += view.frame.size.height;
     NSView *block = [[NSView alloc] initWithFrame:NSMakeRect(0, 0, 350, height)];
     CGFloat top = height - 6;
-    for (NSMenuItem *row in source.itemArray) {
-        NSView *view = row.view;
-        // Detach ownership before reparenting. Otherwise source-menu teardown
-        // removes its item views from the destination block as well.
-        row.view = nil;
+    for (NSView *view in rows) {
         top -= view.frame.size.height;
-        view.frame = NSMakeRect(0, top, 350, view.frame.size.height);
+        [view setFrameOrigin:NSMakePoint(0, top)];
         [block addSubview:view];
     }
     NSMenuItem *item = [NSMenuItem new]; item.view = block;
-    [destination addItem:item];
-    [source removeAllItems];
-    NSAssert(block.subviews.count > 0, @"Provider information must survive temporary menu teardown");
+    [menu addItem:item];
 }
 - (void)provider:(NSString *)name snapshot:(NSDictionary *)snapshot error:(NSString *)error menu:(NSMenu *)menu {
-    NSMenu *destination = menu;
-    menu = [NSMenu new];
-    [self row:menu title:name];
+    NSMutableArray<NSView *> *rows = [NSMutableArray arrayWithObject:row(name, YES, NO)];
+    if (!snapshot) {
+        [rows addObject:row(error ?: L("Aguardando consulta…", "Waiting for usage…"), NO, NO)];
+        addBlock(menu, rows);
+        return;
+    }
     NSDate *now = NSDate.date;
-    if (!snapshot) { [self row:menu title:error ?: text(@"Aguardando consulta…", @"Waiting for usage…")]; [self appendInfoBlock:menu to:destination]; return; }
     BOOL fresh = [self fresh:snapshot at:now];
     for (NSString *key in @[@"session", @"weekly"]) {
         NSDictionary *window = snapshot[key];
         if (!window) continue;
-        NSString *label = [key isEqual:@"session"] ? text(@"Sessão", @"Session") : text(@"Semana", @"Week");
+        NSString *label = [key isEqualToString:@"session"] ? L("Sessão", "Session") : L("Semana", "Week");
         NSString *value = fresh ? AIWindowRemaining(window, now) : @"—";
-        NSDate *reset = window[@"reset"];
-        if (reset) {
-            NSInteger minutes = (NSInteger)ceil([reset timeIntervalSinceDate:now] / 60);
-            NSString *remaining;
-            if (minutes >= 1440) remaining = [NSString stringWithFormat:text(@"Reinicia em %ldd %ldh", @"Resets in %ldd %ldh"), (long)minutes / 1440, (long)minutes / 60 % 24];
-            else if (minutes >= 60) remaining = [NSString stringWithFormat:text(@"Reinicia em %ldh %02ldmin", @"Resets in %ldh %02ldmin"), (long)minutes / 60, (long)minutes % 60];
-            else if (minutes > 0) remaining = [NSString stringWithFormat:text(@"Reinicia em %ld min", @"Resets in %ld min"), (long)minutes];
-            else remaining = text(@"Janela encerrada; aguardando nova consulta", @"Window ended; awaiting a new reading");
-            [self row:menu title:[NSString stringWithFormat:@"%@: %@ - %@", label, value, remaining]];
-        }
+        NSInteger minutes = (NSInteger)ceil([window[@"reset"] timeIntervalSinceDate:now] / 60);
+        NSString *remaining;
+        if (minutes >= 1440) remaining = [NSString stringWithFormat:L("Reinicia em %ldd %ldh", "Resets in %ldd %ldh"), (long)minutes / 1440, (long)minutes / 60 % 24];
+        else if (minutes >= 60) remaining = [NSString stringWithFormat:L("Reinicia em %ldh %02ldmin", "Resets in %ldh %02ldmin"), (long)minutes / 60, (long)minutes % 60];
+        else if (minutes > 0) remaining = [NSString stringWithFormat:L("Reinicia em %ld min", "Resets in %ld min"), (long)minutes];
+        else remaining = L("Janela encerrada; aguardando nova consulta", "Window ended; awaiting a new reading");
+        [rows addObject:row([NSString stringWithFormat:fzS("%@: %@ - %@"), label, value, remaining], NO, NO)];
     }
     NSInteger age = MAX(0, (NSInteger)[now timeIntervalSinceDate:snapshot[@"received"]] / 60);
-    [self row:menu title:age == 0 ? text(@"Atualizado agora", @"Updated just now") : [NSString stringWithFormat:text(@"Atualizado há %ld min%@", @"Updated %ld min ago%@"), (long)age,
-                         fresh ? @"" : text(@" - desatualizado", @" - stale")]];
-    [self appendInfoBlock:menu to:destination];
+    [rows addObject:row(age == 0 ? L("Atualizado agora", "Updated just now")
+                                 : [NSString stringWithFormat:L("Atualizado há %ld min%@", "Updated %ld min ago%@"), (long)age,
+                                    fresh ? @"" : L(" - desatualizado", " - stale")], NO, YES)];
+    addBlock(menu, rows);
 }
 - (void)menuNeedsUpdate:(NSMenu *)menu {
     [menu removeAllItems];
-    [self row:menu title:text(@"Limites de IA - saldo restante", @"AI limits - remaining allowance")];
+    addBlock(menu, @[row(L("Limites de IA - saldo restante", "AI limits - remaining allowance"), NO, YES)]);
     [menu addItem:NSMenuItem.separatorItem];
-    if (self.codexEnabled) [self provider:@"Codex" snapshot:self.codex error:self.codexError menu:menu];
-    if (self.codexEnabled && self.claudeEnabled) [menu addItem:NSMenuItem.separatorItem];
-    if (self.claudeEnabled) [self provider:@"Claude" snapshot:self.claude error:self.claudeError menu:menu];
+    if (_codexEnabled) [self provider:@"Codex" snapshot:_codex error:_codexError menu:menu];
+    if (_codexEnabled && _claudeEnabled) [menu addItem:NSMenuItem.separatorItem];
+    if (_claudeEnabled) [self provider:@"Claude" snapshot:_claude error:_claudeError menu:menu];
     [menu addItem:NSMenuItem.separatorItem];
-    NSMenuItem *refresh = [menu addItemWithTitle:self.task ? text(@"Atualizando…", @"Refreshing…") : text(@"Atualizar agora", @"Refresh now") action:@selector(refreshNow:) keyEquivalent:@""];
+    NSTimeInterval uptime = NSProcessInfo.processInfo.systemUptime;
+    NSMenuItem *refresh = [menu addItemWithTitle:_task ? L("Atualizando…", "Refreshing…") : L("Atualizar agora", "Refresh now") action:@selector(refreshNow:) keyEquivalent:@""];
     refresh.target = self;
-    refresh.enabled = !self.task && NSProcessInfo.processInfo.systemUptime >= self.retryNotBefore &&
-        (!self.attempted || NSProcessInfo.processInfo.systemUptime - self.lastAttempt >= 60);
-    if (self.claudeEnabled && !self.claude) {
-        NSMenuItem *connect = [menu addItemWithTitle:text(@"Reconectar Claude…", @"Reconnect Claude…") action:@selector(connectClaude:) keyEquivalent:@""];
-        connect.target = self;
-    }
+    refresh.enabled = !_task && uptime >= _retryNotBefore && (!_attempted || uptime - _lastAttempt >= 60);
+    if (_claudeEnabled && !_claude)
+        [menu addItemWithTitle:L("Reconectar Claude…", "Reconnect Claude…") action:@selector(connectClaude:) keyEquivalent:@""].target = self;
 }
-- (void)menuDidClose:(NSMenu *)menu { [menu removeAllItems]; }
-- (void)refreshNow:(id)sender { self.interval = 0; [self refreshIfNeeded]; }
+- (void)menuDidClose:(NSMenu *)menu {
+    [menu removeAllItems];
+    dispatch_async(dispatch_get_main_queue(), ^{ malloc_zone_pressure_relief(NULL, 0); });
+}
+- (void)refreshNow:(id)sender { _interval = 0; [self refreshIfNeeded]; }
 - (void)connectClaude:(id)sender {
+    // Observa o fim de apps só enquanto o conector está aberto: fora disso o fuzoo
+    // não acorda quando qualquer outro app do Mac fecha.
+    if (!_terminationObserver) {
+        __weak AIUsage *weakSelf = self;
+        _terminationObserver = [NSWorkspace.sharedWorkspace.notificationCenter addObserverForName:NSWorkspaceDidTerminateApplicationNotification
+            object:nil queue:NSOperationQueue.mainQueue usingBlock:^(NSNotification *note) {
+                NSRunningApplication *app = note.userInfo[NSWorkspaceApplicationKey];
+                if (![app.bundleIdentifier isEqualToString:fzS("io.github.oisergiofelix.fuzoo.usage-bridge")]) return;
+                AIUsage *owner = weakSelf;
+                if (!owner) return;
+                [NSWorkspace.sharedWorkspace.notificationCenter removeObserver:owner->_terminationObserver];
+                owner->_terminationObserver = nil;
+                if (!owner->_stopped) { owner->_attempted = NO; [owner refreshIfNeeded]; }
+            }];
+    }
     NSWorkspaceOpenConfiguration *config = NSWorkspaceOpenConfiguration.configuration;
     config.activates = YES;
-    [NSWorkspace.sharedWorkspace openApplicationAtURL:self.helperURL configuration:config completionHandler:^(NSRunningApplication *app, NSError *error) {
-        if (error) dispatch_async(dispatch_get_main_queue(), ^{ self.claudeError = text(@"Não foi possível abrir o conector", @"Could not open the connector"); });
+    __weak AIUsage *weakSelf = self;
+    [NSWorkspace.sharedWorkspace openApplicationAtURL:_helperURL configuration:config completionHandler:^(NSRunningApplication *app, NSError *error) {
+        if (error) dispatch_async(dispatch_get_main_queue(), ^{
+            AIUsage *owner = weakSelf;
+            if (owner) owner->_claudeError = L("Não foi possível abrir o conector", "Could not open the connector");
+        });
     }];
 }
 - (void)stop {
-    self.stopped = YES;
-    if (self.task.running) [self.task terminate];
-    self.task = nil;
-    if (self.terminationObserver) [NSWorkspace.sharedWorkspace.notificationCenter removeObserver:self.terminationObserver];
-    self.terminationObserver = nil;
-    if (self.wakeObserver) [NSWorkspace.sharedWorkspace.notificationCenter removeObserver:self.wakeObserver];
-    self.wakeObserver = nil;
-    self.item.menu.delegate = nil;
-    if (self.item) [NSStatusBar.systemStatusBar removeStatusItem:self.item];
-    self.item = nil;
+    _stopped = YES;
+    if (_task.running) [_task terminate];
+    _task = nil;
+    if (_terminationObserver) [NSWorkspace.sharedWorkspace.notificationCenter removeObserver:_terminationObserver];
+    _terminationObserver = nil;
+    _item.menu.delegate = nil;
+    if (_item) [NSStatusBar.systemStatusBar removeStatusItem:_item];
+    _item = nil;
 }
 - (void)dealloc { [self stop]; }
 @end

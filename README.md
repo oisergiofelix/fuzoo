@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="docs/og.png" alt="fuzoo — two time zones in your macOS menu bar" width="640">
+  <img src="docs/og.png" alt="fuzoo — their time, one less thing to work out" width="640">
 </p>
 
 <p align="center">
-  <b>Two time zones in your menu bar. ~8.5 MB of RAM observed. Nothing else.</b><br>
+  <b>Their time. One less thing to work out.</b><br>
   <a href="https://fuzoo.top/">Website</a> ·
   <a href="https://fuzoo.top/roadmap.html">Roadmap</a> ·
   <a href="https://github.com/oisergiofelix/fuzoo/releases/latest/download/fuzoo.dmg">Download for macOS</a> ·
@@ -12,60 +12,56 @@
 
 <p align="center">
   <img alt="macOS 13+" src="https://img.shields.io/badge/macOS-13%2B-1a1a1a">
-  <img alt="Apple Silicon + Intel" src="https://img.shields.io/badge/Apple%20Silicon%20%2B%20Intel-universal-1a1a1a">
+  <img alt="Apple Silicon" src="https://img.shields.io/badge/Apple%20Silicon-arm64-1a1a1a">
   <img alt="License MIT" src="https://img.shields.io/badge/license-MIT-ff5a1f">
 </p>
 
 ---
 
-## Why
+## One less calculation in your day
 
-I work remotely from Campo Grande, one hour behind São Paulo. Every meeting invite, every deadline, every "talk at 3?" meant doing the math in my head, all day long.
+Your work already asks enough of you. Figuring out the time for a colleague, a client, or another team does not need to be another calculation in your head.
 
-The world-clock apps I found did a lot more than I needed and cost a lot more memory than a clock should. I wanted the opposite: two times in the menu bar, and a process so small I'd forget it was running.
+**fuzoo** keeps their time in your Mac menu bar. A glance replaces the mental math for the current time, without opening another tab or interrupting your work.
 
-So I built **fuzoo**.
-
-```
+```text
 CG 16:16  SP 17:16
 ```
 
-It ships with Campo Grande and São Paulo. Swap them, add more, or rename the labels from the menu.
+- **Before you message:** see their local time.
+- **When checking an invitation or a rescheduled meeting:** keep current times side by side as a reference.
+- **Across teams:** add time zones and label them with cities, people, or teams.
 
-Turn on **Show date → Short** to add your Mac’s local date to the bar:
+It starts with Campo Grande and São Paulo. Change cities, add clocks, and rename labels from the menu. Clocks share one menu-bar item. Local date and open at login are optional. The interface follows your system language: English or Portuguese.
 
-```
-Tuesday, Nov 10 · CG 16:16 · SP 17:16
-```
+## Why it exists
 
-## AI usage limits
+I work remotely from Campo Grande, one hour behind São Paulo. Every invitation, deadline, and “talk at 3?” made me repeat the same calculation. When a meeting moved, I had to check it all again.
 
-Choose **Connect AI usage limits…**, then select Codex, Claude, or both. It adds a
-separate item with local app icons and numbers, such as `[Codex] 92 : [Claude] 81`: **remaining in the current
-session**. Names appear when icons are unavailable. Click for information blocks with weekly balances, reset time, and reading age.
+I wanted the times in sight and a process so small I could forget it was running. That became fuzoo: easy on the Mac, and one less calculation in the day.
 
-The connection is explained before its first query. It uses only the existing
-Codex login and/or Claude session, never saves, displays, or forwards tokens.
-**Connect or repair Claude…** handles a needed macOS Keychain authorization.
-No Accessibility permission is required. Each provider is queried at most once a
-minute; failures or service pauses slow future retries. Unavailable, expired, or
-stale balances appear as `—`. The usage endpoints are internal and can change.
+## Local, open, and built to stay small
 
-On a new installation: enable the item, select providers, and verify the first
-balance. If Claude is unavailable, use **Connect or repair Claude…**, allow the
-Keychain prompt, and close the confirmation. The app verifies a silent read before
-calling the session usable.
+The clocks work offline, without an account. Time zones and daylight saving follow macOS rules. The core needs no Accessibility or Screen Recording permission. The source is open under the MIT license.
+
+Mac monitoring and AI usage limits are optional extras, off by default and shown in separate items. The AI integration queries provider services and may request Keychain authorization; see the details below.
+
+## What comes next
+
+The focus is making it easier to coordinate and reschedule: **check a future time, copy times together, and flag changes in the difference between time zones**. Signed and notarized releases are also a priority.
+
+These features are planned and not available yet. [See the public roadmap](https://fuzoo.top/roadmap.html) for priorities and shipped features.
 
 ## How small
 
-The measurements below are v0.5.0 development observations with optional
-features off. Optional features have a cost only while enabled.
+Memory, CPU, and installed-size figures below are development observations with optional features off. The download size refers to public release v0.5.1; the local development build and the published release differ. Optional features have a cost only while enabled.
 
 | | fuzoo |
 |---|---|
-| Memory (`phys_footprint`) | **~8.5 MB observed** |
+| Memory (`phys_footprint`) | **~8 MB observed** |
 | CPU while idle | **0.0% observed** with the monitor off |
-| Release download | **~190 KB**, universal binary |
+| Release download | **~195 KB** (`.dmg`, v0.5.1), Apple Silicon |
+| Installed app (local development build) | **~98 KB**, helper and icon included |
 | Dependencies | **none** |
 | Source | Native Objective-C / AppKit, no third-party dependencies |
 
@@ -78,6 +74,7 @@ The memory and CPU figures are observations from the development Mac with the da
 - **Real time zones.** IANA identifiers (`America/Campo_Grande`), so daylight saving and rule changes come from macOS itself.
 - **A lazy menu.** It's built only when you click.
 - **An optional Mac monitor.** When off, it has no status item, timer, or memory-pressure source. When on, it samples the whole system every 30 seconds — never processes individually. Text stays native to the menu bar; color is only a semantic accent in the bars or status dot.
+- **A shaved binary.** Apple Silicon only, signature padding and unused symbol tables removed, segments packed to the page, interface text stored as UTF-8, and a 4 KB icon drawn from the brand palette. `make check` reports the headroom to each page boundary.
 - **Native UI.** AppKit, without an embedded browser. The optional AI helper runs briefly for each refresh, then exits.
 
 ## Install
@@ -129,6 +126,24 @@ Prefer the terminal? Edit the clocks directly, then relaunch:
 defaults write io.github.oisergiofelix.fuzoo clocks -array \
   '{label=CG;tz="America/Campo_Grande";}' '{label=SP;tz="America/Sao_Paulo";}'
 ```
+
+## AI usage limits
+
+Choose **Connect AI usage limits…**, then select Codex, Claude, or both. It adds a
+separate item with local app icons and numbers, such as `[Codex] 92 : [Claude] 81`: **remaining in the current
+session**. Names appear when icons are unavailable. Click for information blocks with weekly balances, reset time, and reading age.
+
+The connection is explained before its first query. It uses only the existing
+Codex login and/or Claude session, without asking you to copy tokens manually.
+**Connect or repair Claude…** handles a needed macOS Keychain authorization.
+No Accessibility permission is required. Each provider is queried at most once a
+minute; failures or service pauses slow future retries. Unavailable, expired, or
+stale balances appear as `—`. The usage endpoints are internal and can change.
+
+On a new installation: enable the item, select providers, and verify the first
+balance. If Claude is unavailable, use **Connect or repair Claude…**, allow the
+Keychain prompt, and close the confirmation. The app verifies a silent read before
+calling the session usable.
 
 ## Develop
 

@@ -7,9 +7,9 @@ int main(void) {
     @autoreleasepool {
         NSDate *now = [NSDate dateWithTimeIntervalSince1970:1794866400];
         NSDictionary *valid = @{@"state": @"ok", @"remaining_percent": @81,
-                                @"reset_at": @"2026-11-16T23:00:00.543616+00:00"};
+                                @"reset_at": @1794870000.543616};
         NSDictionary *snapshot = AIProviderSnapshot(provider(valid, nil), now);
-        NSCAssert([AIWindowRemaining(snapshot[@"session"], now) isEqual:@"81%"], @"Claude ISO reset parses");
+        NSCAssert([AIWindowRemaining(snapshot[@"session"], now) isEqual:@"81%"], @"Epoch reset from helper is accepted");
         NSCAssert([AIWindowRemaining(snapshot[@"weekly"], now) isEqual:@"—"], @"Missing weekly stays unknown");
         NSCAssert([AIWindowRemaining(snapshot[@"session"], [NSDate dateWithTimeIntervalSince1970:1794870001]) isEqual:@"—"], @"Reset invalidates balance");
         NSCAssert(!AIProviderSnapshot(@{@"state": @"http_error", @"session": valid}, now), @"Error cannot resurrect a cached window");
@@ -17,7 +17,7 @@ int main(void) {
             NSDictionary *bad = @{@"state": @"ok", @"remaining_percent": invalid, @"reset_at": @1794870000};
             NSCAssert(!AIProviderSnapshot(provider(bad, nil), now), @"Malformed percentages stay unknown");
         }
-        for (id invalid in @[@YES, @"not a date", NSNull.null]) {
+        for (id invalid in @[@YES, @"not a date", @"2026-11-16T23:00:00Z", @0, NSNull.null]) {
             NSDictionary *bad = @{@"state": @"ok", @"remaining_percent": @10, @"reset_at": invalid};
             NSCAssert(!AIProviderSnapshot(provider(bad, nil), now), @"Unbounded balances rejected");
         }

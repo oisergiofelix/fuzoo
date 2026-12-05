@@ -6,10 +6,15 @@ Consulta cotas sem abrir telas do ChatGPT/Codex ou Claude.
 
 ## Rodar
 
+O helper embutido no `fuzoo.app` só tem o modo `--background` (JSON compacto
+com `codex` e `claude`) e o modo de autorização ao abrir o app. As opções
+manuais abaixo existem apenas em `build/usage-bridge-diag`, compilado com
+`-DFUZOO_DIAG`.
+
 ```sh
-make usage-check                 # compila universal e valida o parser, sem rede
-build/usage-bridge               # consulta única com credenciais locais
-build/usage-bridge --diagnostic  # etapas de execução, sem valores de credenciais
+make usage-check                      # compila e valida o parser, sem rede
+build/usage-bridge-diag               # consulta única com credenciais locais
+build/usage-bridge-diag --diagnostic  # etapas de execução, sem valores de credenciais
 make usage-authorizer           # monta o app de autorização manual
 open 'build/Fuzoo Usage Bridge.app'
 # Depois de conectar, executar a mesma build, sem recompilar:
@@ -92,7 +97,7 @@ deadline de 45 s; isso motivou bloquear também esses diálogos por padrão.
 
 O parser tem verificações offline para ausência de dado, valores fora do
 intervalo, strings, booleanos, saldo esgotado e preservação do reset. O binário
-da sonda é universal (Intel/Apple Silicon). Após a autorização da build final,
+da sonda é arm64 (Apple Silicon). Após a autorização da build final,
 duas consultas consecutivas em modo automático retornaram ambos os serviços,
 sem diálogos, em 724 ms e 822 ms. A segunda retornou Codex 92% da sessão / 85%
 da semana restantes e Claude 81% / 96% restantes, com resets.
