@@ -4,8 +4,8 @@
 
 <p align="center">
   <b>Dois fusos na barra de menus. ~8,5 MB de RAM observados. Mais nada.</b><br>
-  <a href="https://oisergiofelix.github.io/fuzoo/">Site</a> ·
-  <a href="https://oisergiofelix.github.io/fuzoo/roadmap.html">Roadmap</a> ·
+  <a href="https://fuzoo.top/">Site</a> ·
+  <a href="https://fuzoo.top/roadmap.html">Roadmap</a> ·
   <a href="https://github.com/oisergiofelix/fuzoo/releases/latest/download/fuzoo.dmg">Baixar para macOS</a> ·
   <a href="README.md">English</a>
 </p>
