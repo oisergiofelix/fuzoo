@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>fuzoo — two time zones in your Mac menu bar</title>
-<meta name="description" content="A tiny open-source macOS menu bar app that shows two time zones. ~8.5 MB of RAM observed, 0% CPU while idle, ~190 KB download.">
+<meta name="description" content="A tiny, open-source macOS menu bar clock for two time zones. ~8.5 MB of RAM observed, 0% CPU while idle, ~190 KB download.">
+<meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141414" media="(prefers-color-scheme:dark)">
 <meta property="og:title" content="fuzoo — two time zones in your Mac menu bar">
 <meta property="og:description" content="~8.5 MB of RAM observed. 0% CPU while idle. ~190 KB. Nothing else.">
 <meta property="og:image" content="https://fuzoo.top/og.png">
@@ -12,142 +14,174 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
 <style>
-:root{--bg:#f5f1e8;--fg:#1a1a1a;--mute:#6b6560;--line:#e2dbcf;--acc:#ff5a1f;--pill:#1a1a1a;--pillfg:#f5f1e8}
-@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#f5f1e8;--mute:#9a938b;--line:#2a2724;--pill:#f5f1e8;--pillfg:#141414}}
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-main{max-width:720px;margin:auto;padding:0 20px}
-h1,h2,.big{font-family:ui-rounded,system-ui,sans-serif;letter-spacing:-.02em}
+:root{--bg:#f5f1e8;--fg:#1a1a1a;--mute:#6b6560;--line:#e2dbcf;--acc:#ff5a1f;--ok:#2f9e5b;--band:#1a1a1a;--bandfg:#f5f1e8;--bandmute:#9a938b;--bar:rgba(255,255,255,.7);--wall:linear-gradient(120deg,#efe6d6,#f5f1e8 45%,#ffd8c4)}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--fg:#f5f1e8;--mute:#9a938b;--line:#2a2724;--band:#201d1a;--bar:rgba(30,28,26,.78);--wall:linear-gradient(120deg,#221d19,#141414 45%,#3a1d10)}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font:17px/1.55 system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
 .pt [lang=en],.en [lang=pt]{display:none}
-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}nav>span{display:flex;align-items:center;gap:12px}
-.logo{display:flex;gap:10px;align-items:center;font:800 22px ui-rounded,system-ui;text-decoration:none}
-.lang{background:none;border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer}
-.roadmap{color:var(--mute);font-size:14px;text-decoration:none}
-header{padding:72px 0 56px;text-align:center}
-.bar{display:inline-flex;align-items:center;gap:18px;background:var(--pill);color:var(--pillfg);border-radius:99px;padding:12px 28px;font:500 clamp(20px,5vw,30px) ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
-.bar b{font-weight:500;opacity:.55;margin-right:8px}
-h1{font-size:clamp(40px,9vw,68px);line-height:1.05;font-weight:900;margin:40px 0 16px}
+.w{max-width:1040px;margin:auto;padding:0 24px}
+h1,h2,.logo,.n{font-family:ui-rounded,system-ui,sans-serif;letter-spacing:-.025em}
+.m,.mark text{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
+nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;gap:10px;align-items:center;font-weight:800;font-size:21px;text-decoration:none}
+nav div{display:flex;gap:22px;align-items:center;font-size:14px;color:var(--mute)}
+nav div a{text-decoration:none}
+nav div a:hover{color:var(--fg)}
+.lang{border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:13px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding:64px 0 104px}
+.k{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h1{font-size:clamp(46px,7.4vw,80px);line-height:.98;font-weight:900;margin:18px 0 22px}
 h1 em{font-style:normal;color:var(--acc)}
-.sub{color:var(--mute);font-size:19px;max-width:520px;margin:auto}
-.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
-.btn{display:inline-block;padding:14px 26px;border-radius:99px;text-decoration:none;font-weight:600;border:1px solid var(--line)}
-.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
-.small{font-size:14px;color:var(--mute);margin-top:12px}
-section{padding:48px 0;border-top:1px solid var(--line)}
-h2{font-size:30px;font-weight:800;margin-bottom:16px}
-p+p{margin-top:12px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:24px}
-.stat{border:1px solid var(--line);border-radius:16px;padding:18px}
-.big{font-size:clamp(26px,7vw,34px);white-space:nowrap;font-weight:900;line-height:1}
-.stat span{display:block;color:var(--mute);font-size:14px;margin-top:6px}
-ul,ol{padding-left:22px}li+li{margin-top:8px}
-code{font:15px ui-monospace,Menlo,monospace;background:var(--line);padding:2px 6px;border-radius:6px;word-break:break-all}
-footer{padding:40px 0 60px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+.sub{font-size:19px;color:var(--mute);max-width:400px}
+.cta{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--fg);color:var(--bg);border-radius:99px;padding:14px 24px;font-weight:600;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn i{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.ghost{font-size:15px;color:var(--mute);text-decoration:none}
+.ghost:hover{color:var(--fg)}
+.meta{margin-top:22px;font-size:14px;color:var(--mute)}
+.mark{width:100%;max-width:470px;justify-self:end;overflow:visible}
+.mark .a{fill:var(--fg)}.mark .b{fill:var(--acc)}.mark .l{fill:var(--bg)}
+.mark .ta{fill:var(--bg)}.mark .tb{fill:#1a1a1a}.mark .tl{fill:var(--mute)}
+section{padding:96px 0}
+h2{font-size:clamp(30px,4.4vw,44px);line-height:1.05;font-weight:850;max-width:560px}
+.lead{color:var(--mute);margin-top:14px;max-width:520px}
+.screen{margin-top:44px;border:1px solid var(--line);border-radius:20px;background:var(--wall);height:136px;overflow:hidden}
+.bar{display:flex;justify-content:flex-end;align-items:center;gap:22px;height:44px;padding:0 20px;background:var(--bar);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);font-size:16px;font-weight:500;white-space:pre;overflow:hidden;font-variant-numeric:tabular-nums}
+.bar>*{flex:none}
+.bar .s{fill:var(--ok);opacity:1;vertical-align:-1px}
+.bar .on{animation:in .35s ease}
+.bar svg{opacity:.75}
+@keyframes in{from{opacity:0;transform:translateY(-4px)}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chips button{border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:15px;color:var(--mute);transition:.15s}
+.chips button:hover{color:var(--fg);border-color:var(--mute)}
+.chips [aria-pressed=true],.chips [aria-pressed=true]:hover{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.chips [disabled]{cursor:default}
+.band{background:var(--band);color:var(--bandfg)}
+.band .lead,.fine{color:var(--bandmute)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);margin-top:52px;border-top:1px solid #ffffff1f}
+.nums div{padding:26px 24px 0 0}
+.n{display:block;font-size:clamp(34px,5vw,52px);font-weight:900;line-height:1;white-space:nowrap}
+.nums div>span{display:block;margin-top:10px;color:var(--bandmute);font-size:15px}
+.fine{font-size:13px;margin-top:44px}
+.steps{list-style:none;counter-reset:s;margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.steps li{counter-increment:s;border-top:1px solid var(--line);padding-top:20px;color:var(--mute);font-size:16px}
+.steps li:before{content:counter(s);display:block;font:800 15px ui-rounded,system-ui;color:var(--acc);margin-bottom:12px}
+.steps b{display:block;color:var(--fg);font-size:19px;margin-bottom:6px}
+code{display:block;margin-top:12px;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--line);color:var(--fg);padding:8px 10px;border-radius:8px;overflow-wrap:anywhere}
+.tip{margin-top:36px;font-size:15px;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:32px 0 56px;font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{text-decoration:none}footer a:hover{color:var(--fg)}
+@media(max-width:560px){nav .x{display:none}}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:48px;padding:32px 0 72px}.mark{justify-self:center;max-width:400px}section{padding:72px 0}.nums{grid-template-columns:1fr 1fr}.nums div{padding-bottom:24px}.steps{grid-template-columns:1fr;gap:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body class="en">
-<main>
+<div class="w">
 <nav>
   <a class="logo" href="./"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="currentColor"/><circle cx="23" cy="11" r="11" fill="#ff5a1f"/><path d="M17 1.8a11 11 0 0 1 0 18.4a11 11 0 0 1 0-18.4z" style="fill:var(--bg)"/></svg>fuzoo</a>
-  <span><a href="roadmap.html" class="roadmap"><span lang="en">Roadmap</span><span lang="pt">Roadmap</span></a><button class="lang" id="lang" type="button">PT</button></span>
+  <div><a class="x" href="#install"><span lang="en">Install</span><span lang="pt">Instalar</span></a><a href="roadmap.html">Roadmap</a><a class="x" href="https://github.com/oisergiofelix/fuzoo">GitHub</a><button class="lang" id="lang" type="button">PT</button></div>
 </nav>
 
-<header>
-  <div class="bar" aria-label="fuzoo menu bar preview"><span><b>CG</b><span id="cg">--:--</span></span><span><b>SP</b><span id="sp">--:--</span></span></div>
-  <h1><span lang="en">Two time zones.<br><em>Nothing else.</em></span><span lang="pt">Dois fusos.<br><em>Mais nada.</em></span></h1>
-  <p class="sub"><span lang="en">A menu bar clock for people who work across time zones, built to use as little of your Mac as possible.</span><span lang="pt">Um relógio de barra de menus para quem trabalha entre fusos, feito para gastar o mínimo possível do seu Mac.</span></p>
-  <div class="cta">
-    <a class="btn main" href="https://github.com/oisergiofelix/fuzoo/releases/latest/download/fuzoo.dmg"><span lang="en">Download for Mac</span><span lang="pt">Baixar para Mac</span></a>
-    <a class="btn" href="https://github.com/oisergiofelix/fuzoo"><span lang="en">Source on GitHub</span><span lang="pt">Código no GitHub</span></a>
+<header class="hero">
+  <div>
+    <p class="k"><span lang="en">Menu bar clock for macOS</span><span lang="pt">Relógio de barra de menus para macOS</span></p>
+    <h1><span lang="en">Two time zones.<br><em>Nothing else.</em></span><span lang="pt">Dois fusos.<br><em>Mais nada.</em></span></h1>
+    <p class="sub"><span lang="en">For people who work across time zones. Built to use as little of your Mac as possible.</span><span lang="pt">Para quem trabalha entre fusos. Feito para gastar o mínimo possível do seu Mac.</span></p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/oisergiofelix/fuzoo/releases/latest/download/fuzoo.dmg"><i></i><span lang="en">Download for Mac</span><span lang="pt">Baixar para Mac</span></a>
+      <a class="ghost" href="https://github.com/oisergiofelix/fuzoo"><span lang="en">Source on GitHub →</span><span lang="pt">Código no GitHub →</span></a>
+    </div>
+    <p class="meta"><span lang="en">Free · Open source · macOS 13+ · ~190 KB</span><span lang="pt">Grátis · Open source · macOS 13+ · ~190 KB</span></p>
   </div>
-  <p class="small"><span lang="en">Free and open source · macOS 13+ · Apple Silicon &amp; Intel</span><span lang="pt">Grátis e open source · macOS 13+ · Apple Silicon e Intel</span></p>
+  <svg class="mark" viewBox="0 0 404 260" role="img" aria-labelledby="mk"><title id="mk">Campo Grande and São Paulo, live</title>
+    <circle class="a" cx="130" cy="130" r="130"/><circle class="b" cx="272" cy="130" r="130"/>
+    <path class="l" d="M201 21.1a130 130 0 0 1 0 217.8a130 130 0 0 1 0-217.8z"/>
+    <text class="ta" x="70" y="104" font-size="15" opacity=".6" text-anchor="middle">CG</text>
+    <text class="ta" x="70" y="146" font-size="38" text-anchor="middle" id="h1">--:--</text>
+    <text class="tb" x="333" y="104" font-size="15" opacity=".6" text-anchor="middle">SP</text>
+    <text class="tb" x="333" y="146" font-size="38" text-anchor="middle" id="h2">--:--</text>
+    <text class="tl" x="201" y="136" font-size="17" text-anchor="middle" id="df"></text>
+  </svg>
 </header>
+</div>
 
 <section>
-  <h2><span lang="en">How small is small?</span><span lang="pt">Pequeno quanto?</span></h2>
-  <div class="stats">
-    <div class="stat"><div class="big">~8.5 MB</div><span lang="en">memory observed with optional features off</span><span lang="pt">de memória observada com recursos opcionais desligados</span></div>
-    <div class="stat"><div class="big">0.0%</div><span lang="en">CPU observed while idle, monitor off; wakes once a minute</span><span lang="pt">de CPU observado em repouso, com monitor desligado; acorda uma vez por minuto</span></div>
-    <div class="stat"><div class="big">~190 KB</div><span lang="en">release download, universal binary</span><span lang="pt">download da release, binário universal</span></div>
-    <div class="stat"><div class="big"><span lang="en">native</span><span lang="pt">nativo</span></div><span lang="en">Objective-C, AppKit, zero third-party dependencies</span><span lang="pt">Objective-C, AppKit, zero dependências de terceiros</span></div>
+  <div class="w">
+    <h2><span lang="en">Only what you turn on.</span><span lang="pt">Só o que você ligar.</span></h2>
+    <p class="lead"><span lang="en">The clock comes on. Everything else is optional, and off means it isn’t running.</span><span lang="pt">O relógio vem ligado. O resto é opcional e, desligado, não roda.</span></p>
+    <div class="screen" aria-hidden="true">
+      <div class="bar">
+        <span id="ai" hidden>Codex 92 · Claude 81</span>
+        <span id="mon" hidden>Mac ok · <svg class="s" width="34" height="14" viewBox="0 0 34 14"><path d="M0 9h4v5H0zM6 6h4v8H6zM12 9h4v5h-4zM18 3h4v11h-4zM24 6h4v8h-4zM30 9h4v5h-4z"/></svg></span>
+        <span id="fz">CG --:--  SP --:--</span>
+        <svg width="22" height="11" viewBox="0 0 22 11"><rect x=".5" y=".5" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="2" y="2" width="13" height="7" rx="1.5" fill="currentColor"/><rect x="20.5" y="3.5" width="1.5" height="4" rx=".7" fill="currentColor"/></svg>
+        <svg width="15" height="15" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4v4l2.5 1.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+    <div class="chips" role="group" aria-label="Menu bar items">
+      <button type="button" aria-pressed="true" disabled><span lang="en">Clock</span><span lang="pt">Relógio</span></button>
+      <button type="button" aria-pressed="false" data-t="dt"><span lang="en">Date</span><span lang="pt">Data</span></button>
+      <button type="button" aria-pressed="false" data-t="mon"><span lang="en">Mac monitor</span><span lang="pt">Monitor do Mac</span></button>
+      <button type="button" aria-pressed="false" data-t="ai"><span lang="en">AI usage limits</span><span lang="pt">Limites de IA</span></button>
+    </div>
   </div>
 </section>
 
-<section>
-  <h2><span lang="en">Why it exists</span><span lang="pt">Por que existe</span></h2>
-  <div lang="en"><p>I work remotely from Campo Grande, one hour behind São Paulo. Every invite, every deadline, every “talk at 3?” meant doing the math in my head.</p><p>The world-clock apps I tried did far more than I needed and used far more memory than a clock should. I wanted two times in the menu bar and a process so small I’d forget it was there. So I built fuzoo.</p></div>
-  <div lang="pt"><p>Trabalho remoto de Campo Grande, uma hora atrás de São Paulo. Todo convite, todo prazo, todo “falamos às 15h?” virava conta de cabeça.</p><p>Os relógios mundiais que testei faziam muito mais do que eu precisava e gastavam muito mais memória do que um relógio deveria. Eu queria dois horários na barra e um processo tão pequeno que eu esquecesse que ele existe. Então fiz o fuzoo.</p></div>
+<section class="band">
+  <div class="w">
+    <h2><span lang="en">Light enough to forget.</span><span lang="pt">Leve a ponto de esquecer.</span></h2>
+    <div class="nums">
+      <div><b class="n"><span lang="en">~8.5</span><span lang="pt">~8,5</span> MB</b><span lang="en">memory</span><span lang="pt">de memória</span></div>
+      <div><b class="n"><span lang="en">0.0%</span><span lang="pt">0,0%</span></b><span lang="en">CPU at rest</span><span lang="pt">de CPU em repouso</span></div>
+      <div><b class="n">~190 KB</b><span lang="en">download</span><span lang="pt">de download</span></div>
+      <div><b class="n">1×</b><span lang="en">wake-up a minute</span><span lang="pt">despertar por minuto</span></div>
+    </div>
+    <p class="fine"><span lang="en">Observed on the development Mac, v0.5, optional features off. Native Objective-C and AppKit, zero dependencies.</span><span lang="pt">Observado no Mac de desenvolvimento, v0.5, recursos opcionais desligados. Objective-C e AppKit nativos, zero dependências.</span></p>
+  </div>
 </section>
 
-<section>
-  <h2><span lang="en">Date when you want it</span><span lang="pt">Data quando você quiser</span></h2>
-  <p lang="en">Keep the bar as it is, or choose <strong>Show date → Short</strong>: <code>Tuesday, Nov 10 · CG 16:16 · SP 17:16</code>. The menu always shows the full local date.</p>
-  <p lang="pt">Deixe a barra como está ou escolha <strong>Mostrar data → Curta</strong>: <code>Terça, 10 nov · CG 16:16 · SP 17:16</code>. O menu sempre mostra a data local completa.</p>
+<section id="install">
+  <div class="w">
+    <h2><span lang="en">Three steps.</span><span lang="pt">Três passos.</span></h2>
+    <ol class="steps">
+      <li><b><a href="https://github.com/oisergiofelix/fuzoo/releases/latest/download/fuzoo.dmg"><span lang="en">Download</span><span lang="pt">Baixe</span></a></b><span lang="en">Drag fuzoo into Applications.</span><span lang="pt">Arraste o fuzoo para Aplicativos.</span></li>
+      <li><b><span lang="en">Allow it</span><span lang="pt">Libere</span></b><span lang="en">Not notarized yet: System Settings → Privacy &amp; Security → Open Anyway. Or:</span><span lang="pt">Ainda sem notarização: Ajustes do Sistema → Privacidade e Segurança → Abrir Mesmo Assim. Ou:</span><code>xattr -dr com.apple.quarantine /Applications/fuzoo.app</code></li>
+      <li><b><span lang="en">Click the clock</span><span lang="pt">Clique no relógio</span></b><span lang="en">Turn on Open at login. Pick your cities from the same menu.</span><span lang="pt">Ative Iniciar com o sistema. Escolha suas cidades no mesmo menu.</span></li>
+    </ol>
+    <p class="tip"><span lang="en">Tip: set the Mac’s own clock to analog, so your local time doesn’t show up twice.</span><span lang="pt">Dica: deixe o relógio do Mac analógico, para a sua hora local não aparecer duas vezes.</span></p>
+  </div>
 </section>
 
-<section>
-  <h2><span lang="en">Mac health, quietly</span><span lang="pt">Saúde do Mac, sem barulho</span></h2>
-  <p lang="en">Choose <strong>Mac monitor → Show monitor in menu bar</strong> for a separate, optional signal: <code>Mac ok · ▁▂▁▃▂▁</code>. It samples the whole system every 30 seconds only while enabled. Text keeps the menu bar’s native color; green or orange lives only in the trend bars, and a warning uses a small colored dot plus clear text.</p>
-  <p lang="pt">Escolha <strong>Monitor do Mac → Mostrar monitor na barra</strong> para ter um sinal separado e opcional: <code>Mac ok · ▁▂▁▃▂▁</code>. Ele amostra o sistema inteiro a cada 30 segundos somente quando está ligado. O texto conserva a cor nativa da barra; verde ou laranja ficam só nas barrinhas, e um aviso usa ponto colorido pequeno com texto claro.</p>
-</section>
-
-<section>
-  <h2><span lang="en">Limits without a detour</span><span lang="pt">Limites sem desvio</span></h2>
-  <p lang="en">Choose <strong>Connect AI usage limits…</strong> in fuzoo’s menu, select Codex, Claude, or both, and get a separate local status item: <code>Codex 74 · Claude 90</code>. It refreshes at most once a minute, shows reset details on click, and uses color only when a balance needs attention. It never appears before you connect it.</p>
-  <p lang="pt">Escolha <strong>Conectar limites de IA…</strong> no menu do fuzoo, selecione Codex, Claude ou ambos e receba um item local separado: <code>Codex 74 · Claude 90</code>. Ele atualiza no máximo uma vez por minuto, mostra os resets ao clicar e usa cor apenas quando um saldo pede atenção. Ele nunca aparece antes de você conectá-lo.</p>
-</section>
-
-<section>
-  <h2><span lang="en">How it stays tiny</span><span lang="pt">Como ele fica pequeno</span></h2>
-  <ul lang="en">
-    <li><strong>One wake-up per minute</strong>, exactly when the minute turns. Correct across sleep and wake.</li>
-    <li><strong>No date formatters.</strong> The time is plain arithmetic on the zone’s offset.</li>
-    <li><strong>Real IANA time zones</strong>, so daylight saving comes from macOS itself.</li>
-    <li><strong>A lazy menu</strong>, built only when you click.</li>
-    <li><strong>An optional Mac monitor.</strong> Off means no extra item, timer or memory-pressure source; on means one 30-second system sample.</li>
-    <li><strong>Just AppKit.</strong> No frameworks or Electron. Optional AI readings use a short-lived native helper and no resident agent.</li>
-  </ul>
-  <ul lang="pt">
-    <li><strong>Acorda uma vez por minuto</strong>, exatamente na virada. Continua certo depois que o Mac dorme e acorda.</li>
-    <li><strong>Sem formatadores de data.</strong> A hora é aritmética pura sobre o offset do fuso.</li>
-    <li><strong>Fusos IANA de verdade</strong>, então horário de verão vem do próprio macOS.</li>
-    <li><strong>Menu preguiçoso</strong>, montado só quando você clica.</li>
-    <li><strong>Monitor do Mac opcional.</strong> Desligado não tem item, timer nem fonte de pressão extras; ligado faz uma amostra do sistema a cada 30 segundos.</li>
-    <li><strong>Só AppKit.</strong> Sem frameworks ou Electron. A leitura opcional de IA usa um conector nativo breve, sem agente residente.</li>
-  </ul>
-</section>
-
-<section>
-  <h2><span lang="en">Install</span><span lang="pt">Instalar</span></h2>
-  <ol lang="en">
-    <li><a href="https://github.com/oisergiofelix/fuzoo/releases/latest/download/fuzoo.dmg">Download fuzoo.dmg</a> and drag fuzoo into Applications.</li>
-    <li>fuzoo isn’t notarized by Apple yet, so macOS blocks the first launch. Go to <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>, or run <code>xattr -dr com.apple.quarantine /Applications/fuzoo.app</code></li>
-    <li>Click the clock → <strong>Open at login</strong>. Pick other cities from the same menu.</li>
-    <li>Tip: set the Mac’s own clock to analog (<strong>System Settings → Control Center → Clock Options</strong>) so your local time doesn’t show up twice. To place fuzoo, hold <strong>⌘</strong> and drag it.</li>
-  </ol>
-  <ol lang="pt">
-    <li><a href="https://github.com/oisergiofelix/fuzoo/releases/latest/download/fuzoo.dmg">Baixe o fuzoo.dmg</a> e arraste o fuzoo para Aplicativos.</li>
-    <li>O fuzoo ainda não é notarizado pela Apple, então o macOS bloqueia a primeira abertura. Vá em <strong>Ajustes do Sistema → Privacidade e Segurança → Abrir Mesmo Assim</strong>, ou rode <code>xattr -dr com.apple.quarantine /Applications/fuzoo.app</code></li>
-    <li>Clique no relógio → <strong>Iniciar com o sistema</strong>. Troque as cidades pelo mesmo menu.</li>
-    <li>Dica: deixe o relógio do próprio Mac analógico (<strong>Ajustes do Sistema → Central de Controle → Opções do Relógio</strong>) para a sua hora local não aparecer duas vezes. Para posicionar o fuzoo, segure <strong>⌘</strong> e arraste.</li>
-  </ol>
-</section>
-
+<div class="w">
 <footer>
-  <span lang="en">This page has no frameworks, no web fonts and no trackers, in the same spirit as the app.</span><span lang="pt">Esta página não tem frameworks, fontes externas nem rastreadores, no mesmo espírito do app.</span>
-  · <a href="https://github.com/oisergiofelix/fuzoo">GitHub</a> · MIT
+  <span lang="en">Made in Campo Grande, one hour behind São Paulo.</span><span lang="pt">Feito em Campo Grande, uma hora atrás de São Paulo.</span>
+  <span><a href="roadmap.html">Roadmap</a> · <a href="https://github.com/oisergiofelix/fuzoo">GitHub</a> · MIT · <span lang="en">no trackers</span><span lang="pt">sem rastreadores</span></span>
 </footer>
-</main>
+</div>
 <script>
-const b=document.body,btn=document.getElementById('lang');
-function set(l){b.className=l;document.documentElement.lang=l==='pt'?'pt-BR':'en';btn.textContent=l==='pt'?'EN':'PT';try{localStorage.lang=l}catch(e){}}
-let saved;try{saved=localStorage.lang}catch(e){}
-set(saved||((navigator.language||'').toLowerCase().startsWith('pt')?'pt':'en'));
-btn.onclick=()=>set(b.className==='pt'?'en':'pt');
-const f=z=>new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:z});
-const cg=f('America/Campo_Grande'),sp=f('America/Sao_Paulo');
-function tick(){const d=new Date();document.getElementById('cg').textContent=cg.format(d);document.getElementById('sp').textContent=sp.format(d);setTimeout(tick,60000-d%60000)}
+const b=document.body,$=i=>document.getElementById(i),L=$('lang'),Z='America/Campo_Grande',on={dt:0,mon:0,ai:0};
+const hm=z=>new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:z}),A=hm(Z),B=hm('America/Sao_Paulo');
+const mins=s=>s.slice(0,2)*60+ +s.slice(3);
+function day(d){const pt=b.className=='pt',o={weekday:'long',day:'numeric',month:'short',timeZone:Z};
+ if(!pt)return new Intl.DateTimeFormat('en-US',o).format(d);
+ const p={};new Intl.DateTimeFormat('pt-BR',o).formatToParts(d).forEach(x=>p[x.type]=x.value);
+ const w=p.weekday.replace('-feira','');return w[0].toUpperCase()+w.slice(1)+', '+p.day+' '+p.month.replace('.','')}
+function draw(){const d=new Date(),a=A.format(d),c=B.format(d),m=(mins(c)-mins(a)+2160)%1440-720,h=m/60;
+ $('h1').textContent=a;$('h2').textContent=c;$('df').textContent=m?(h>0?'+':'−')+Math.abs(h)+'h':'=';
+ $('fz').textContent=on.dt?day(d)+' · CG '+a+' · SP '+c:'CG '+a+'  SP '+c}
+function tick(){draw();setTimeout(tick,60000-Date.now()%60000)}
+function set(l){b.className=l;document.documentElement.lang=l=='pt'?'pt-BR':'en';L.textContent=l=='pt'?'EN':'PT';try{localStorage.lang=l}catch(e){}draw()}
+let s;try{s=localStorage.lang}catch(e){}
+set(s||((navigator.language||'').toLowerCase().startsWith('pt')?'pt':'en'));
+L.onclick=()=>set(b.className=='pt'?'en':'pt');
+document.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>{const t=x.dataset.t,v=on[t]=!on[t];x.setAttribute('aria-pressed',v);
+ if(t=='dt')draw();else{$(t).hidden=!v;$(t).className=v?'on':''}const f=$('fz');f.className='';void f.offsetWidth;if(t=='dt')f.className='on'});
 tick();
 </script>
 </body>
