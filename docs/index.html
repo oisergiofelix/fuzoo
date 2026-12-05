@@ -34,6 +34,7 @@
 {"@type":"WebSite","@id":"https://fuzoo.top/#site","url":"https://fuzoo.top/","name":"fuzoo","inLanguage":["en","pt-BR"],"publisher":{"@id":"https://fuzoo.top/#author"}},
 {"@type":"Person","@id":"https://fuzoo.top/#author","name":"Sérgio Felix","url":"https://github.com/oisergiofelix"},
 {"@type":"SoftwareApplication","@id":"https://fuzoo.top/#app","name":"fuzoo","description":"A free, open-source macOS menu bar app that shows two time zones side by side, built to use as little memory and CPU as possible.","url":"https://fuzoo.top/","applicationCategory":"UtilitiesApplication","applicationSubCategory":"World clock","operatingSystem":"macOS 13 or later (Apple Silicon and Intel)","softwareVersion":"0.5.1","datePublished":"2026-11-17","fileSize":"195KB","downloadUrl":"https://github.com/oisergiofelix/fuzoo/releases/latest/download/fuzoo.dmg","installUrl":"https://fuzoo.top/#install","releaseNotes":"https://github.com/oisergiofelix/fuzoo/releases","image":"https://fuzoo.top/icon.png","screenshot":"https://fuzoo.top/og.png","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"inLanguage":["en","pt-BR"],"author":{"@id":"https://fuzoo.top/#author"},"sameAs":["https://github.com/oisergiofelix/fuzoo"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Two or more time zones in the macOS menu bar","Real IANA time zones with automatic daylight saving","Optional short date in the menu bar","Optional Mac health monitor with CPU trend and memory pressure","Optional Codex and Claude usage limits","About 8.5 MB of memory observed and 0% CPU while idle","One wake-up per minute","Native Objective-C and AppKit, no dependencies","English and Portuguese interface"],"keywords":"menu bar clock, world clock, time zones, macOS, remote work, lightweight, open source"},
+{"@type":"HowTo","@id":"https://fuzoo.top/#install","name":"How to install fuzoo on macOS","totalTime":"PT1M","tool":[{"@type":"HowToTool","name":"A Mac with macOS 13 or later"}],"step":[{"@type":"HowToStep","position":1,"name":"Download","text":"Open fuzoo.dmg and drag fuzoo into Applications.","url":"https://fuzoo.top/#install"},{"@type":"HowToStep","position":2,"name":"Open it","text":"Open fuzoo. macOS stops the first launch because fuzoo is not notarized yet. Click Done.","url":"https://fuzoo.top/#install"},{"@type":"HowToStep","position":3,"name":"Allow it","text":"Open System Settings → Privacy & Security, scroll down, click Open Anyway and confirm with Touch ID or your password.","url":"https://fuzoo.top/#install"},{"@type":"HowToStep","position":4,"name":"Keep it","text":"Click the clock in the menu bar and turn on Open at login.","url":"https://fuzoo.top/#install"}]},
 {"@type":"FAQPage","@id":"https://fuzoo.top/#faq","mainEntity":[
 {"@type":"Question","name":"What is fuzoo?","acceptedAnswer":{"@type":"Answer","text":"A free, open-source macOS menu bar app that shows two time zones side by side, such as CG 16:16 SP 17:16. It is built for people who work across time zones."}},
 {"@type":"Question","name":"Does fuzoo handle daylight saving time?","acceptedAnswer":{"@type":"Answer","text":"Yes. It uses real IANA time zones, so daylight saving and rule changes come from macOS itself."}},
@@ -117,13 +118,111 @@ h2{font-size:clamp(28px,3.6vw,38px);line-height:1.1;font-weight:800;margin-top:1
 .n{display:block;font-size:clamp(32px,4.6vw,50px);font-weight:900;line-height:1;white-space:nowrap}
 .nums div>span{display:block;margin-top:10px;color:var(--bandmute);font-size:14px}
 .fine{font-size:12px;margin-top:40px;color:var(--bandmute);opacity:.8}
-.steps{list-style:none;counter-reset:s;margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-.steps li{counter-increment:s;border-top:1px solid var(--line);padding-top:18px;color:var(--mute);font-size:15px}
-.steps li:before{content:"0" counter(s);display:block;font:700 12px ui-monospace,Menlo,monospace;color:var(--acc);margin-bottom:14px}
-.steps b{display:block;color:var(--fg);font-size:18px;font-weight:650;margin-bottom:4px}
-.steps b a{text-decoration-color:var(--line);text-underline-offset:4px;transition:text-decoration-color .2s}
-.steps b a:hover{text-decoration-color:var(--acc)}
-.cmd{display:flex;align-items:center;gap:8px;margin-top:12px;background:var(--soft);border-radius:10px;padding:8px 8px 8px 12px}
+.tut{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:36px;align-items:start;margin-top:36px}
+.steps{list-style:none;display:grid;gap:4px}
+.steps li{position:relative;display:grid;grid-template-columns:26px 1fr;padding:14px 16px 18px;border-radius:16px;cursor:pointer;transition:background .3s}
+.steps li:hover,.steps li.cur{background:var(--soft)}
+.steps i{font:700 12px/24px ui-monospace,Menlo,monospace;font-style:normal;color:var(--faint);transition:color .3s}
+.steps .cur i{color:var(--acc)}
+.steps b{font-size:17px;font-weight:650}
+.steps small{grid-column:2;display:block;font-size:14.5px;line-height:1.5;color:var(--mute);max-height:0;opacity:0;overflow:hidden;transition:max-height .45s var(--e),opacity .3s,margin .3s}
+.steps .cur small{max-height:140px;opacity:1;margin-top:4px}
+.steps small a{color:var(--fg);text-underline-offset:3px;text-decoration-color:var(--acc)}
+.steps u{position:absolute;left:16px;right:16px;bottom:8px;height:2px;border-radius:2px;background:var(--line);opacity:0;transition:opacity .3s}
+.auto .steps .cur u{opacity:1}
+.steps u:after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--acc);transform:scaleX(0);transform-origin:left}
+.auto .steps .cur u:after{animation:prog 6.5s linear forwards}
+.tut:hover .steps u:after{animation-play-state:paused}
+@keyframes prog{to{transform:scaleX(1)}}
+.stage{position:relative;container-type:inline-size;aspect-ratio:16/10;border:1px solid var(--line);border-radius:22px;background:var(--wall);overflow:hidden;box-shadow:var(--sh);font-size:2cqw;line-height:1.3;color:#1d1d1f;--win:#fbfaf8;--wl:rgba(0,0,0,.09);--sel:#0a84ff;--mbar:rgba(255,255,255,.7)}
+@media(prefers-color-scheme:dark){.stage{color:#f2f2f2;--win:#2b2927;--wl:rgba(255,255,255,.1);--mbar:rgba(30,28,26,.8)}}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+.scene.on{opacity:1;visibility:visible}
+.win{position:absolute;background:var(--win);border-radius:1.6cqw;box-shadow:0 0 0 1px var(--wl),0 2cqw 5cqw -1.5cqw rgba(0,0,0,.35)}
+.tb{height:4.6cqw;display:flex;align-items:center;gap:.9cqw;padding:0 1.6cqw;font-size:1.8cqw;font-weight:600;border-bottom:1px solid var(--wl)}
+.tl{display:flex;gap:.9cqw}.tl i{width:1.3cqw;height:1.3cqw;border-radius:50%;background:#ff5f57}.tl i+i{background:#febc2e}.tl i+i+i{background:#28c840}
+.tb span{flex:1;text-align:center;margin-right:6cqw}
+.cz{position:absolute;left:0;top:0;width:2.4cqw;z-index:9;filter:drop-shadow(0 .3cqw .5cqw rgba(0,0,0,.3))}
+.ico{display:block;width:11cqw;height:11cqw}
+.it{position:absolute;width:13cqw;padding:.6cqw 0;text-align:center;font-size:1.7cqw;border-radius:1.2cqw}
+.it .ico{margin:auto}.it span{display:block;margin-top:.5cqw}
+.arr{position:absolute;width:15cqw;opacity:.35}
+.drag{position:absolute}
+.ghost{opacity:0}
+.s1.on .drag{animation:drag 4.6s var(--e) infinite}
+.s1.on .ghost{animation:ghost 4.6s infinite}
+.s1.on .drag .cz{animation:c1 4.6s var(--e) infinite}
+.s1.on .fold{animation:fold 4.6s infinite}
+@keyframes drag{0%,18%{transform:none}58%,100%{transform:translateX(34cqw)}}
+@keyframes ghost{0%,18%{opacity:0}24%,58%{opacity:.75}64%,100%{opacity:0}}
+@keyframes c1{0%{opacity:0;transform:translate(8cqw,10cqw)}12%{opacity:1;transform:none}16%,58%{transform:scale(.85)}62%,90%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes fold{0%,54%,100%{background:transparent}60%,86%{background:rgba(10,132,255,.16)}}
+.dlg{padding:3cqw 2.6cqw 2.4cqw;text-align:center}
+.dlg .ico{width:8cqw;height:8cqw;margin:auto}
+.dlg b{display:block;font-size:2cqw;margin:1.3cqw 0 .7cqw}
+.dlg p{font-size:1.55cqw;opacity:.7;margin-bottom:1.8cqw}
+.dlg>span{display:block;border-radius:1cqw;padding:.9cqw;font-size:1.75cqw;font-weight:500;margin-top:.9cqw;background:var(--wl)}
+.dlg>.b1{background:var(--sel);color:#fff}
+.s2.on .dlg{animation:pop2 4.6s var(--e) infinite}
+.s2.on .b1{animation:press 4.6s infinite}
+.s2.on .cz{animation:c2 4.6s var(--e) infinite}
+@keyframes pop2{0%{opacity:0;transform:scale(.95)}8%,82%{opacity:1;transform:none}92%,100%{opacity:0;transform:scale(.98)}}
+@keyframes press{0%,52%,62%,100%{filter:none}55%,59%{filter:brightness(.82)}}
+@keyframes c2{0%{opacity:0;transform:translate(40cqw,34cqw)}10%{opacity:1}45%,82%{opacity:1;transform:translate(19cqw,23.6cqw)}52%,58%{transform:translate(19cqw,23.6cqw) scale(.85)}92%,100%{opacity:0;transform:translate(19cqw,23.6cqw)}}
+.s2 .cz{transform:translate(19cqw,23.6cqw)}
+.sb{position:absolute;left:0;top:0;bottom:0;width:25cqw;padding-top:5cqw;background:rgba(127,127,127,.07);border-right:1px solid var(--wl);border-radius:1.6cqw 0 0 1.6cqw}
+.sb .tl{position:absolute;left:1.6cqw;top:1.7cqw}
+.row{position:relative;z-index:1;display:flex;align-items:center;gap:.9cqw;height:3.4cqw;padding:0 1.4cqw;font-size:1.65cqw;white-space:nowrap}
+.row i{width:2cqw;height:2cqw;border-radius:.5cqw;background:#8e8e93;flex:none}
+.hl{position:absolute;left:.8cqw;right:.8cqw;top:32.2cqw;height:3.4cqw;border-radius:.8cqw;background:rgba(10,132,255,.18)}
+.pn{position:absolute;left:25cqw;right:0;top:0;bottom:0;overflow:hidden}
+.pi{padding:3cqw;transform:translateY(-15cqw)}
+.pi h4{font-size:2.3cqw;margin-bottom:1.8cqw}
+.grp{background:rgba(127,127,127,.08);border-radius:1.2cqw;margin-bottom:2.2cqw}
+.grp div{display:flex;align-items:center;justify-content:space-between;gap:1.5cqw;min-height:3.6cqw;padding:.6cqw 1.6cqw;font-size:1.65cqw;border-bottom:1px solid var(--wl)}
+.grp div:last-child{border:0}
+.grp div:after{content:"›";opacity:.4}
+.grp .sec:after{content:none}
+.pi h5{font-size:1.8cqw;margin:0 0 1cqw .4cqw}
+.oa{flex:none;background:var(--win);border:1px solid var(--wl);border-radius:.8cqw;padding:.5cqw 1.3cqw;font-weight:500;box-shadow:0 .2cqw .4cqw rgba(0,0,0,.08)}
+.tid{position:absolute;left:50%;top:50%;width:30cqw;margin:-8cqw 0 0 -15cqw;padding:2.4cqw;text-align:center;font-size:1.7cqw;opacity:0}
+.tid svg{width:5cqw;margin:0 auto 1cqw;display:block;color:#ff3b30}
+.s3.on .hl{animation:hl 6s var(--e) infinite}
+.s3.on .pi{animation:scr 6s var(--e) infinite}
+.s3.on .oa{animation:ring 6s infinite}
+.s3.on .tid{animation:tid 6s var(--e) infinite}
+.s3.on .cz{animation:c3 6s var(--e) infinite}
+.s3 .cz{transform:translate(73cqw,20cqw)}
+@keyframes hl{0%,20%{transform:translateY(-17cqw)}25%,100%{transform:none}}
+@keyframes scr{0%,30%{transform:none}42%,100%{transform:translateY(-15cqw)}}
+@keyframes ring{0%,55%{box-shadow:0 0 0 0 rgba(255,90,31,0)}58%{box-shadow:0 0 0 .5cqw rgba(255,90,31,.5)}72%,100%{box-shadow:0 0 0 1.4cqw rgba(255,90,31,0)}}
+@keyframes tid{0%,66%{opacity:0;transform:scale(.94)}72%,94%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes c3{0%{opacity:0;transform:translate(45cqw,40cqw)}8%{opacity:1}20%{transform:translate(11cqw,33cqw)}22%,24%{transform:translate(11cqw,33cqw) scale(.85)}26%{transform:translate(11cqw,33cqw)}48%,54%{transform:translate(73cqw,20cqw)}56%,58%{transform:translate(73cqw,20cqw) scale(.85)}60%,66%{opacity:1;transform:translate(73cqw,20cqw)}70%,100%{opacity:0;transform:translate(73cqw,20cqw)}}
+.mb{position:absolute;left:0;right:0;top:0;height:4.6cqw;display:flex;justify-content:flex-end;align-items:center;gap:2.2cqw;padding:0 2cqw;background:var(--mbar);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:1.75cqw;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}.lt{white-space:pre}
+.mb svg{width:2.2cqw;opacity:.7}
+.fzi{position:relative;padding:.3cqw 1cqw;border-radius:.6cqw;background:var(--hi)}
+.menu{position:absolute;left:0;top:4.4cqw;width:40cqw;padding:.6cqw;background:var(--win);border-radius:1.2cqw;box-shadow:0 0 0 1px var(--wl),0 2cqw 5cqw -1.5cqw rgba(0,0,0,.35);font-size:1.7cqw;font-weight:400;white-space:nowrap}
+.mi{display:flex;justify-content:space-between;align-items:center;height:3cqw;padding:0 1.2cqw 0 2.6cqw;border-radius:.6cqw;position:relative}
+.mi.dim{opacity:.45}
+.mi.sm:after{content:"›";opacity:.5}
+.menu hr{border:0;border-top:1px solid var(--wl);margin:.55cqw 1.2cqw}
+.lg{background:var(--sel);color:#fff}
+.ck{position:absolute;left:.9cqw}
+.s4.on .fzi{animation:pr 5.6s infinite}
+.s4.on .menu{animation:m4 5.6s var(--e) infinite}
+.s4.on .lg{animation:hv 5.6s infinite}
+.s4.on .ck{animation:ck 5.6s infinite}
+.s4.on .cz{animation:c4 5.6s var(--e) infinite}
+.s4 .cz{transform:translate(12cqw,31cqw)}
+@keyframes pr{0%,16%{background:transparent}19%,92%{background:var(--hi)}100%{background:transparent}}
+@keyframes m4{0%,18%{opacity:0;transform:translateY(-.6cqw)}22%,90%{opacity:1;transform:none}96%,100%{opacity:0}}
+@keyframes hv{0%,46%{background:transparent;color:inherit}50%,100%{background:var(--sel);color:#fff}}
+@keyframes ck{0%,60%{opacity:0}64%,100%{opacity:1}}
+@keyframes c4{0%{opacity:0;transform:translate(2cqw,16cqw)}8%{opacity:1}15%,16%{transform:translate(4cqw,1.6cqw)}17%,19%{transform:translate(4cqw,1.6cqw) scale(.85)}21%{transform:translate(4cqw,1.6cqw)}46%,56%{transform:translate(12cqw,31cqw)}58%,60%{transform:translate(12cqw,31cqw) scale(.85)}62%,88%{opacity:1;transform:translate(12cqw,31cqw)}96%,100%{opacity:0;transform:translate(12cqw,31cqw)}}
+.alt{margin-top:22px;max-width:560px}
+.alt summary{padding:10px 0;font-size:15px;font-weight:500;color:var(--mute)}
+.alt p{padding:0 0 8px;font-size:14px}
+.cmd{display:flex;align-items:center;gap:8px;margin-top:4px;background:var(--soft);border-radius:10px;padding:8px 8px 8px 12px}
 code{flex:1;font-size:12.5px;line-height:1.5;color:var(--fg);overflow-wrap:anywhere}
 .copy{flex:none;font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:7px;padding:3px 9px;background:var(--bg);transition:color .2s,border-color .2s}
 .copy:hover{color:var(--fg);border-color:var(--faint)}
@@ -142,7 +241,7 @@ footer{margin-top:112px;border-top:1px solid var(--line);padding:28px 0 48px;fon
 footer a{text-decoration:none;transition:color .2s}footer a:hover{color:var(--fg)}
 .js .r{opacity:0;transform:translateY(14px);transition:opacity .8s var(--e),transform .8s var(--e)}
 .js .r.v{opacity:1;transform:none}
-@media(max-width:800px){.hero{grid-template-columns:1fr;gap:48px;padding:28px 0 80px}.mark{justify-self:center;max-width:400px}section{padding-top:88px}.nums{grid-template-columns:1fr 1fr;row-gap:32px}.steps{grid-template-columns:1fr;gap:24px}.note{flex-basis:100%;margin:4px 0 0}}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:48px;padding:28px 0 80px}.mark{justify-self:center;max-width:400px}section{padding-top:88px}.nums{grid-template-columns:1fr 1fr;row-gap:32px}.tut{grid-template-columns:1fr;gap:20px}.stage{order:-1}.note{flex-basis:100%;margin:4px 0 0}}
 @media(max-width:560px){nav .x{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,:before,:after{animation:none!important;transition:none!important}.js .r{opacity:1;transform:none}}
 </style>
@@ -216,12 +315,59 @@ footer a{text-decoration:none;transition:color .2s}footer a:hover{color:var(--fg
 <section id="install" class="r" aria-labelledby="t-inst">
   <p class="k"><span lang="en">Install</span><span lang="pt">Instalar</span></p>
   <h2 id="t-inst"><span lang="en">Running in a minute.</span><span lang="pt">Rodando em um minuto.</span></h2>
-  <ol class="steps">
-    <li><b><a href="https://github.com/oisergiofelix/fuzoo/releases/latest/download/fuzoo.dmg"><span lang="en">Download</span><span lang="pt">Baixe</span></a></b><span lang="en">Drag fuzoo into Applications.</span><span lang="pt">Arraste o fuzoo para Aplicativos.</span></li>
-    <li><b><span lang="en">Allow it</span><span lang="pt">Libere</span></b><span lang="en">System Settings → Privacy &amp; Security → Open Anyway. Or:</span><span lang="pt">Ajustes → Privacidade e Segurança → Abrir Mesmo Assim. Ou:</span>
-      <div class="cmd"><code id="cmd">xattr -dr com.apple.quarantine /Applications/fuzoo.app</code><button class="copy" id="copy" type="button"><span lang="en">Copy</span><span lang="pt">Copiar</span></button></div></li>
-    <li><b><span lang="en">Click the clock</span><span lang="pt">Clique no relógio</span></b><span lang="en">Turn on Open at login and pick your cities.</span><span lang="pt">Ative Iniciar com o sistema e escolha suas cidades.</span></li>
-  </ol>
+  <div class="tut" id="tut">
+    <ol class="steps">
+      <li class="cz" tabindex="0" aria-current="step"><i>01</i><b><span lang="en">Download</span><span lang="pt">Baixe</span></b><small><span lang="en">Open <a href="https://github.com/oisergiofelix/fuzoo/releases/latest/download/fuzoo.dmg">fuzoo.dmg</a> and drag fuzoo into Applications.</span><span lang="pt">Abra o <a href="https://github.com/oisergiofelix/fuzoo/releases/latest/download/fuzoo.dmg">fuzoo.dmg</a> e arraste o fuzoo para Aplicativos.</span></small><u></u></li>
+      <li tabindex="0"><i>02</i><b><span lang="en">Open it</span><span lang="pt">Abra</span></b><small><span lang="en">macOS stops the first launch. That’s expected: fuzoo isn’t notarized yet. Click Done.</span><span lang="pt">O macOS barra a primeira abertura. É esperado: o fuzoo ainda não é notarizado. Clique em OK.</span></small><u></u></li>
+      <li tabindex="0"><i>03</i><b><span lang="en">Allow it</span><span lang="pt">Libere</span></b><small><span lang="en">Open System Settings → Privacy &amp; Security, scroll down, click Open Anyway and confirm with Touch ID or your password.</span><span lang="pt">Abra Ajustes do Sistema → Privacidade e Segurança, role até o fim, clique em Abrir Mesmo Assim e confirme com Touch ID ou senha.</span></small><u></u></li>
+      <li tabindex="0"><i>04</i><b><span lang="en">Keep it</span><span lang="pt">Deixe ligado</span></b><small><span lang="en">Click the clock in the menu bar and turn on Open at login.</span><span lang="pt">Clique no relógio na barra de menus e ative Iniciar com o sistema.</span></small><u></u></li>
+    </ol>
+    <div class="stage" role="img" aria-label="Animated walkthrough of the selected install step">
+      <div class="scene s1 on">
+        <div class="win" style="left:14cqw;top:10cqw;width:72cqw;height:42cqw">
+          <div class="tb"><span class="tl"><i></i><i></i><i></i></span><span>fuzoo</span></div>
+          <div class="it" style="left:11cqw;top:13cqw"><img class="ico" src="icon.png" alt=""><span>fuzoo</span></div>
+          <svg class="arr" style="left:27cqw;top:18cqw" viewBox="0 0 100 20" aria-hidden="true"><path d="M2 10h92m-9-7 9 7-9 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="6 6" stroke-linecap="round"/></svg>
+          <div class="it fold" style="left:45cqw;top:13cqw"><svg class="ico" viewBox="0 0 48 40" aria-hidden="true"><path d="M2 7a4 4 0 0 1 4-4h11l4 4h21a4 4 0 0 1 4 4v23a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#2f8fe8"/><path d="M2 13h44v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#5eb3ff"/><path d="M18 32l6-13 6 13m-9.5-4.5h7" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span lang="en">Applications</span><span lang="pt">Aplicativos</span></span></div>
+          <div class="drag" style="left:12cqw;top:13.6cqw"><img class="ico ghost" src="icon.png" alt=""><svg class="cz" style="left:5.5cqw;top:5.5cqw" viewBox="0 0 12 18" aria-hidden="true"><path d="M1 1v14.5l3.6-3.4L7.1 17.4l2.5-1.1-2.4-5.4h4.9z" fill="#111" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/></svg></div>
+        </div>
+      </div>
+      <div class="scene s2">
+        <div class="win dlg" style="left:31cqw;top:8cqw;width:38cqw">
+          <img class="ico" src="icon.png" alt="">
+          <b><span lang="en">“fuzoo” Not Opened</span><span lang="pt">“fuzoo” não foi aberto</span></b>
+          <p><span lang="en">Apple could not verify “fuzoo” is free of malware.</span><span lang="pt">A Apple não pôde verificar se “fuzoo” está livre de malware.</span></p>
+          <span class="b1"><span lang="en">Done</span><span lang="pt">OK</span></span><span><span lang="en">Move to Trash</span><span lang="pt">Mover para o Lixo</span></span>
+          <svg class="cz" viewBox="0 0 12 18" aria-hidden="true"><path d="M1 1v14.5l3.6-3.4L7.1 17.4l2.5-1.1-2.4-5.4h4.9z" fill="#111" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="scene s3">
+        <div class="win" style="left:7cqw;top:6cqw;width:86cqw;height:51cqw;overflow:hidden">
+          <div class="sb"><span class="tl"><i></i><i></i><i></i></span><div class="hl"></div><div class="row"><i style="background:#0a84ff"></i><span lang="en">Wi‑Fi</span><span lang="pt">Wi‑Fi</span></div><div class="row"><i style="background:#0a84ff"></i><span lang="en">Bluetooth</span><span lang="pt">Bluetooth</span></div><div class="row"><i style="background:#0a84ff"></i><span lang="en">Network</span><span lang="pt">Rede</span></div><div class="row"><i style="background:#8e8e93"></i><span lang="en">General</span><span lang="pt">Geral</span></div><div class="row"><i style="background:#3a3a3c"></i><span lang="en">Appearance</span><span lang="pt">Aparência</span></div><div class="row"><i style="background:#8e8e93"></i><span lang="en">Control Center</span><span lang="pt">Central de Controle</span></div><div class="row"><i style="background:#3a3a3c"></i><span lang="en">Desktop &amp; Dock</span><span lang="pt">Mesa e Dock</span></div><div class="row"><i style="background:#0a84ff"></i><span lang="en">Displays</span><span lang="pt">Telas</span></div><div class="row"><i style="background:#0a84ff"></i><span lang="en">Privacy &amp; Security</span><span lang="pt">Privacidade e Segurança</span></div><div class="row"><i style="background:#ff3b30"></i><span lang="en">Touch ID &amp; Password</span><span lang="pt">Touch ID e Senha</span></div></div>
+          <div class="pn"><div class="pi">
+            <h4><span lang="en">Privacy &amp; Security</span><span lang="pt">Privacidade e Segurança</span></h4>
+            <div class="grp"><div><span lang="en">Location Services</span><span lang="pt">Serviços de Localização</span></div><div><span lang="en">Contacts</span><span lang="pt">Contatos</span></div><div><span lang="en">Calendars</span><span lang="pt">Calendários</span></div><div><span lang="en">Photos</span><span lang="pt">Fotos</span></div><div><span lang="en">Full Disk Access</span><span lang="pt">Acesso Total ao Disco</span></div></div>
+            <h5><span lang="en">Security</span><span lang="pt">Segurança</span></h5>
+            <div class="grp"><div class="sec"><span lang="en">“fuzoo” was blocked to protect your Mac.</span><span lang="pt">“fuzoo” foi bloqueado para proteger o Mac.</span><span class="oa"><span lang="en">Open Anyway</span><span lang="pt">Abrir Mesmo Assim</span></span></div></div>
+          </div></div>
+          <div class="win tid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 4.6A9 9 0 0 1 21 12M3.3 8A9 9 0 0 0 3 12c0 2 .5 3.8 1.4 5.4M6 12a6 6 0 0 1 12 0c0 2.3-.4 4.4-1.2 6.4M9 12a3 3 0 0 1 6 0c0 3-.7 5.7-2 8M12 12c0 3.5-1 6.7-2.8 9.4"/></svg><span lang="en">Touch ID or password</span><span lang="pt">Touch ID ou senha</span></div>
+          <svg class="cz" viewBox="0 0 12 18" aria-hidden="true"><path d="M1 1v14.5l3.6-3.4L7.1 17.4l2.5-1.1-2.4-5.4h4.9z" fill="#111" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="scene s4">
+        <div class="mb"><span class="fzi"><span class="lt">CG 16:16  SP 17:16</span>
+          <span class="menu"><span class="mi dim ld">Friday, Dec 4</span><hr><span class="mi sm">CG — Campo Grande  (UTC−4)</span><span class="mi sm">SP — São Paulo  (UTC−3)</span><hr><span class="mi sm"><span lang="en">Add clock</span><span lang="pt">Adicionar relógio</span></span><hr><span class="mi sm"><span lang="en">Show date</span><span lang="pt">Mostrar data</span></span><span class="mi sm"><span lang="en">Mac monitor</span><span lang="pt">Monitor do Mac</span></span><span class="mi"><span lang="en">Connect AI usage limits…</span><span lang="pt">Conectar limites de IA…</span></span><span class="mi lg"><span class="ck">✓</span><span lang="en">Open at login</span><span lang="pt">Iniciar com o sistema</span></span><span class="mi"><span lang="en">About fuzoo…</span><span lang="pt">Sobre o fuzoo…</span></span><span class="mi"><span lang="en">Public roadmap</span><span lang="pt">Roadmap público</span></span><span class="mi"><span lang="en">Quit</span><span lang="pt">Sair</span></span></span>
+          <svg class="cz" viewBox="0 0 12 18" aria-hidden="true"><path d="M1 1v14.5l3.6-3.4L7.1 17.4l2.5-1.1-2.4-5.4h4.9z" fill="#111" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/></svg></span>
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M10 14.5l2.2-2.6a3.4 3.4 0 0 0-4.4 0zM5.3 9.4a7 7 0 0 1 9.4 0M2.4 6.3a11 11 0 0 1 15.2 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg viewBox="0 0 22 11" aria-hidden="true"><rect x=".5" y=".5" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="2" y="2" width="13" height="7" rx="1.5" fill="currentColor"/><rect x="20.5" y="3.5" width="1.5" height="4" rx=".7" fill="currentColor"/></svg>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4v4l2.5 1.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="4" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="1.5" y="9" width="13" height="4" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="5" cy="5" r="1.2" fill="currentColor"/><circle cx="11" cy="11" r="1.2" fill="currentColor"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <details class="alt"><summary><span lang="en">Prefer the Terminal?</span><span lang="pt">Prefere o Terminal?</span></summary><p><span lang="en">This replaces steps 2 and 3:</span><span lang="pt">Isto substitui os passos 2 e 3:</span></p>
+    <div class="cmd"><code id="cmd">xattr -dr com.apple.quarantine /Applications/fuzoo.app</code><button class="copy" id="copy" type="button"><span lang="en">Copy</span><span lang="pt">Copiar</span></button></div></details>
   <p class="tip"><span lang="en">Tip: set the Mac’s own clock to analog so your time doesn’t show twice.</span><span lang="pt">Dica: deixe o relógio do Mac analógico para sua hora não aparecer duas vezes.</span></p>
 </section>
 
@@ -253,6 +399,7 @@ function day(d){const o={weekday:'long',day:'numeric',month:'short',timeZone:Z};
 function put(e,v){if(e.textContent!=v){e.textContent=v;e.classList.remove('tick');void e.getBoundingClientRect();e.classList.add('tick')}}
 function draw(){const d=new Date(),a=A.format(d),c=B.format(d),m=(M(c)-M(a)+2160)%1440-720,h=m/60;
  put($('h1'),a);put($('h2'),c);$('df').textContent=m?(h>0?'+':'−')+Math.abs(h)+'h':'=';
+ d0.querySelectorAll('.lt').forEach(e=>e.textContent='CG '+a+'  SP '+c);d0.querySelector('.ld').textContent=day(d);
  $('fz').textContent=on.dt?day(d)+' · CG '+a+' · SP '+c:'CG '+a+'  SP '+c}
 function tick(){draw();setTimeout(tick,60000-Date.now()%60000)}
 function set(l){b.className=l;d0.documentElement.lang=l=='pt'?'pt-BR':'en';L.textContent=l=='pt'?'EN':'PT';L.setAttribute('aria-label',l=='pt'?'Switch to English':'Mudar para português');try{localStorage.lang=l}catch(e){}draw()}
@@ -264,6 +411,11 @@ d0.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>{const t=x.dataset.t,v=
 $('copy').onclick=e=>{const c=e.currentTarget;navigator.clipboard&&navigator.clipboard.writeText($('cmd').textContent).then(()=>{c.classList.add('ok');c.dataset.h=c.innerHTML;c.textContent='✓';setTimeout(()=>{c.classList.remove('ok');c.innerHTML=c.dataset.h},1600)})};
 const io='IntersectionObserver'in window&&new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
 d0.querySelectorAll('.r').forEach(e=>io?io.observe(e):e.classList.add('v'));
+const T=$('tut'),S=[...T.querySelectorAll('.steps li')],P=[...T.querySelectorAll('.scene')],RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let k=0,auto=0;
+function go(i,u){k=i;S.forEach((x,j)=>{x.classList.toggle('cur',j==i);j==i?x.setAttribute('aria-current','step'):x.removeAttribute('aria-current')});P.forEach((x,j)=>x.classList.toggle('on',j==i));if(u){auto=0;T.classList.remove('auto')}}
+S.forEach((x,i)=>{x.onclick=e=>{if(!e.target.closest('a'))go(i,1)};x.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();go(i,1)}}});
+T.addEventListener('animationend',e=>{if(auto&&e.animationName=='prog')go((k+1)%S.length)});
+if(!RM&&'IntersectionObserver'in window){const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){auto=1;T.classList.add('auto');o.disconnect()}},{threshold:.5});o.observe(T)}
 tick();
 </script>
 </body>

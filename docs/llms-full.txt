@@ -48,10 +48,11 @@ How it stays small:
 ## Install
 
 1. Download fuzoo.dmg and drag fuzoo into Applications.
-2. fuzoo is not notarized by Apple yet, so the first launch is blocked. Allow it in System Settings → Privacy & Security → Open Anyway, or run:
+2. Open fuzoo. macOS shows “fuzoo” Not Opened because it is not notarized by Apple yet; click Done.
+3. Open System Settings → Privacy & Security, scroll down, click Open Anyway and confirm with Touch ID or your password. Alternatively, run:
    `xattr -dr com.apple.quarantine /Applications/fuzoo.app`
-3. Click the clock → Open at login.
-4. Tip: set the Mac's own clock to analog (System Settings → Control Center → Clock Options) so local time doesn't appear twice. Hold ⌘ and drag fuzoo to reposition it.
+4. Click the clock → Open at login.
+5. Tip: set the Mac's own clock to analog (System Settings → Control Center → Clock Options) so local time doesn't appear twice. Hold ⌘ and drag fuzoo to reposition it.
 
 Build from source with the Command Line Tools (`xcode-select --install`):
 
