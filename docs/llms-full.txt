@@ -100,7 +100,10 @@ A: It is not notarized yet. Developer ID signing and notarized releases are plan
 ## Roadmap
 
 Shipped: weekday and date, Mac monitor (CPU and memory), Codex and Claude limits.
-Planned: Spotify controls, Apple Developer Program membership, signed and notarized releases with in-app updates.
+Now: Developer ID signing and Apple notarization, official Homebrew cask, a public size and memory benchmark, explicit trust promises (no special permissions, offline core, MIT forever), weekly AI balance when a plan has no 5-hour window.
+Next: working-hours indicator per zone, alert before a time zone offset changes, copy a time in all zones, a quiet new-version notice, gentler AI usage checks (every 5 minutes).
+Later: type-to-convert ("3pm SP"), next shared working window, time travel slider, in-app updates (only if the app stays tiny), compact single-item mode, VoiceOver labels.
+Off the map: calendar access, accounts and sync, widgets, tracking.
 
 ## Em português
 
