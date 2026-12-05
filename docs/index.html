@@ -3,70 +3,283 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>fuzoo — their time, one less thing to work out</title>
+<title>fuzoo — Their time. One less thing to work out.</title>
 <meta name="description" content="Keep the time of the people you work with in your Mac menu bar. No mental time-zone math. Free, open source, and built to stay tiny.">
-<meta property="og:title" content="fuzoo — their time, one less thing to work out">
-<meta property="og:description" content="Their time. One less thing to work out. A tiny, free, open-source clock for your Mac menu bar.">
-<meta property="og:image" content="https://oisergiofelix.github.io/fuzoo/og.png">
-<meta property="og:url" content="https://oisergiofelix.github.io/fuzoo/">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="keywords" content="mac menu bar clock, world clock mac, two time zones mac, time zone menu bar app, macos world clock, remote work time zones, lightweight menu bar app, open source mac app, codex usage limit, claude usage limit, relógio mundial mac, fuso horário barra de menus">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Sérgio Felix">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141414" media="(prefers-color-scheme:dark)">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="canonical" href="https://fuzoo.top/">
 <link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="alternate" type="text/plain" href="https://fuzoo.top/llms.txt" title="fuzoo for LLMs">
+<link rel="sitemap" type="application/xml" href="https://fuzoo.top/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="fuzoo">
+<meta property="og:title" content="fuzoo — Their time. One less thing to work out.">
+<meta property="og:description" content="Their time. One less thing to work out. A tiny, free, open-source clock for your Mac menu bar.">
+<meta property="og:url" content="https://fuzoo.top/">
+<meta property="og:image" content="https://fuzoo.top/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="fuzoo logo and a menu bar reading CG 16:16 SP 17:16">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://fuzoo.top/#site","url":"https://fuzoo.top/","name":"fuzoo","inLanguage":["en","pt-BR"],"publisher":{"@id":"https://fuzoo.top/#author"}},
+{"@type":"Person","@id":"https://fuzoo.top/#author","name":"Sérgio Felix","url":"https://github.com/oisergiofelix"},
+{"@type":"SoftwareApplication","@id":"https://fuzoo.top/#app","name":"fuzoo","description":"A free, open-source macOS menu bar clock that keeps the time of the people you work with in sight, built to use as little memory and CPU as possible.","url":"https://fuzoo.top/","applicationCategory":"UtilitiesApplication","applicationSubCategory":"World clock","operatingSystem":"macOS 13 or later (Apple Silicon)","softwareVersion":"0.5.1","datePublished":"2026-11-17","fileSize":"195KB","downloadUrl":"https://github.com/oisergiofelix/fuzoo/releases/latest/download/fuzoo.dmg","installUrl":"https://fuzoo.top/#install","releaseNotes":"https://github.com/oisergiofelix/fuzoo/releases","image":"https://fuzoo.top/icon.png","screenshot":"https://fuzoo.top/og.png","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"inLanguage":["en","pt-BR"],"author":{"@id":"https://fuzoo.top/#author"},"sameAs":["https://github.com/oisergiofelix/fuzoo"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Two or more time zones in the macOS menu bar","Real IANA time zones with automatic daylight saving","Optional short date in the menu bar","Optional Mac health monitor with CPU trend and memory pressure","Optional Codex and Claude usage limits","About 8 MB of memory observed and 0% CPU while idle","One wake-up per minute","Native Objective-C and AppKit, no dependencies","English and Portuguese interface"],"keywords":"menu bar clock, world clock, time zones, macOS, remote work, lightweight, open source"},
+{"@type":"HowTo","@id":"https://fuzoo.top/#install","name":"How to install fuzoo on macOS","totalTime":"PT1M","tool":[{"@type":"HowToTool","name":"A Mac with macOS 13 or later"}],"step":[{"@type":"HowToStep","position":1,"name":"Download","text":"Open fuzoo.dmg and drag fuzoo into Applications.","url":"https://fuzoo.top/#install"},{"@type":"HowToStep","position":2,"name":"Open it","text":"Open fuzoo. macOS stops the first launch because fuzoo is not notarized yet. Click Done.","url":"https://fuzoo.top/#install"},{"@type":"HowToStep","position":3,"name":"Allow it","text":"Open System Settings → Privacy & Security, scroll down, click Open Anyway and confirm with Touch ID or your password.","url":"https://fuzoo.top/#install"},{"@type":"HowToStep","position":4,"name":"Keep it","text":"Click the clock in the menu bar and turn on Open at login.","url":"https://fuzoo.top/#install"}]},
+{"@type":"FAQPage","@id":"https://fuzoo.top/#faq","mainEntity":[
+{"@type":"Question","name":"What is fuzoo?","acceptedAnswer":{"@type":"Answer","text":"A free, open-source macOS menu bar clock that keeps the time of the people you work with in sight, such as CG 16:16 SP 17:16. It is built for people who work across time zones."}},
+{"@type":"Question","name":"Does fuzoo handle daylight saving time?","acceptedAnswer":{"@type":"Answer","text":"Yes. It uses real IANA time zones, so daylight saving and rule changes come from macOS itself."}},
+{"@type":"Question","name":"Can fuzoo show more than two time zones?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add clocks, pick any city or IANA time zone, and rename labels from the menu."}},
+{"@type":"Question","name":"What are the AI usage limits in fuzoo?","acceptedAnswer":{"@type":"Answer","text":"An optional menu bar item showing how much of your current Codex and Claude session remains. It reads your existing local login at most once a minute and queries provider services using that session; endpoints are unofficial and may change."}},
+{"@type":"Question","name":"Why does macOS block the first launch?","acceptedAnswer":{"@type":"Answer","text":"fuzoo isn’t notarized by Apple yet. Allow it once in System Settings → Privacy & Security → Open Anyway. Signed releases are on the roadmap."}}]}
+]}
+</script>
 <style>
-:root{--bg:#f5f1e8;--fg:#1a1a1a;--mute:#6b6560;--line:#e2dbcf;--acc:#ff5a1f;--pill:#1a1a1a;--pillfg:#f5f1e8}
-@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#f5f1e8;--mute:#9a938b;--line:#2a2724;--pill:#f5f1e8;--pillfg:#141414}}
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-main{max-width:720px;margin:auto;padding:0 20px}
-h1,h2,.big{font-family:ui-rounded,system-ui,sans-serif;letter-spacing:-.02em}
+:root{--bg:#f5f1e8;--fg:#1a1a1a;--mute:#6b6560;--faint:#a39b92;--line:#e6dfd3;--soft:#efe8dc;--acc:#ff5a1f;--ok:#2f9e5b;--band:#1a1a1a;--bandfg:#f5f1e8;--bandmute:#9a938b;--bar:rgba(255,255,255,.66);--hi:rgba(0,0,0,.07);--wall:radial-gradient(120% 140% at 85% 0%,#ffd8c4,transparent 55%),linear-gradient(160deg,#efe6d6,#f5f1e8);--sh:0 1px 2px rgba(60,40,20,.04),0 12px 32px -12px rgba(60,40,20,.14);--e:cubic-bezier(.2,.7,.2,1)}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--fg:#f5f1e8;--mute:#9a938b;--faint:#6b6560;--line:#2a2724;--soft:#1d1b19;--band:#1f1c1a;--bar:rgba(34,31,29,.75);--hi:rgba(255,255,255,.1);--wall:radial-gradient(120% 140% at 85% 0%,#4a2212,transparent 55%),linear-gradient(160deg,#221d19,#141414);--sh:0 12px 32px -12px rgba(0,0,0,.6)}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:17px/1.55 system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
+::selection{background:var(--acc);color:#fff}
 .pt [lang=en],.en [lang=pt]{display:none}
-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}nav>span{display:flex;align-items:center;gap:12px}
-.logo{display:flex;gap:10px;align-items:center;font:800 22px ui-rounded,system-ui;text-decoration:none}
-.lang{background:none;border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer}
-.roadmap{color:var(--mute);font-size:14px;text-decoration:none}
-header{padding:72px 0 56px;text-align:center}
-.bar{display:inline-flex;align-items:center;gap:18px;background:var(--pill);color:var(--pillfg);border-radius:99px;padding:12px 28px;font:500 clamp(20px,5vw,30px) ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
-.bar b{font-weight:500;opacity:.55;margin-right:8px}
-h1{font-size:clamp(40px,9vw,68px);line-height:1.05;font-weight:900;margin:40px 0 16px}
+.w{max-width:1040px;margin:auto;padding:0 24px}
+h1,h2,.logo,.n{font-family:ui-rounded,system-ui,sans-serif;letter-spacing:-.025em}
+.mark text,code,.bar{font-variant-numeric:tabular-nums}
+.mark text,code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;gap:10px;align-items:center;font-weight:800;font-size:21px;text-decoration:none}
+.logo svg{transition:transform .5s var(--e)}
+.logo:hover svg{transform:rotate(-12deg)}
+nav div{display:flex;gap:22px;align-items:center;font-size:14px;color:var(--mute)}
+nav div a{text-decoration:none;transition:color .2s}
+nav div a:hover{color:var(--fg)}
+.lang{border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:13px;transition:border-color .2s}
+.lang:hover{border-color:var(--faint)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding:56px 0 64px}
+.k{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+h1{font-size:clamp(46px,7.4vw,80px);line-height:.98;font-weight:900;margin:18px 0 22px}
 h1 em{font-style:normal;color:var(--acc)}
-.sub{color:var(--mute);font-size:19px;max-width:520px;margin:auto}
-.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
-.btn{display:inline-block;padding:14px 26px;border-radius:99px;text-decoration:none;font-weight:600;border:1px solid var(--line)}
-.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
-.eyebrow{color:var(--mute);font-size:14px;margin-bottom:20px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:24px}.card{border:1px solid var(--line);border-radius:16px;padding:22px}.card h3{font-size:18px;margin-bottom:10px}.card p{color:var(--mute);font-size:16px}.note{color:var(--mute);font-size:14px;margin-top:18px}details{border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px}summary{cursor:pointer;font-weight:650}details p{margin-top:12px}.small{font-size:14px;color:var(--mute);margin-top:12px}
-section{padding:48px 0;border-top:1px solid var(--line)}
-h2{font-size:30px;font-weight:800;margin-bottom:16px}
-p+p{margin-top:12px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:24px}
-.stat{border:1px solid var(--line);border-radius:16px;padding:18px}
-.big{font-size:clamp(26px,7vw,34px);white-space:nowrap;font-weight:900;line-height:1}
-.stat>span{display:block;color:var(--mute);font-size:14px;margin-top:6px}
-ul,ol{padding-left:22px}li+li{margin-top:8px}
-code{font:15px ui-monospace,Menlo,monospace;background:var(--line);padding:2px 6px;border-radius:6px;word-break:break-all}
-footer{padding:40px 0 60px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+.sub{font-size:19px;color:var(--mute);max-width:380px}
+.cta{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--fg);color:var(--bg);border-radius:99px;padding:14px 24px;font-weight:600;text-decoration:none;box-shadow:var(--sh);transition:transform .25s var(--e),box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn i{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.btn:hover i{animation:ping 1s var(--e)}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,90,31,.6)}100%{box-shadow:0 0 0 8px rgba(255,90,31,0)}}
+.ghost{font-size:15px;color:var(--mute);text-decoration:none;transition:color .2s}
+.ghost:hover{color:var(--fg)}
+.ghost b{display:inline-block;font-weight:400;transition:transform .25s var(--e)}
+.ghost:hover b{transform:translateX(3px)}
+.meta{margin-top:22px;font-size:13px;color:var(--faint)}
+.mark{width:100%;max-width:460px;justify-self:end;overflow:visible}
+.mark .a{fill:var(--fg)}.mark .b{fill:var(--acc)}.mark .l{fill:var(--bg)}
+.mark .xa{fill:var(--bg)}.mark .xb{fill:#1a1a1a}.mark .xl{fill:var(--mute)}
+.mark circle,.mark path,.mark text{transform-box:fill-box;transform-origin:center}
+.js .mark circle{animation:pop .9s var(--e) both}
+.js .mark .b{animation-delay:.12s}
+.js .mark path,.js .mark text{animation:fade .6s .5s both}
+@keyframes pop{from{opacity:0;transform:scale(.86)}}
+@keyframes fade{from{opacity:0}}
+.mark .t.tick{animation:fade .7s both}
+section{padding:112px 0 0}
+h2{font-size:clamp(28px,3.6vw,38px);line-height:1.1;font-weight:800;margin-top:10px}
+.screen{margin-top:40px;border:1px solid var(--line);border-radius:22px;background:var(--wall);height:128px;overflow:hidden;box-shadow:var(--sh)}
+.bar{display:flex;justify-content:flex-end;align-items:center;gap:14px;height:42px;padding:0 14px;background:var(--bar);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);font-size:15px;font-weight:500;white-space:pre;overflow:hidden;box-shadow:inset 0 -1px 0 var(--line)}
+.bar>*{flex:none}
+.bar #fz{background:var(--hi);border-radius:6px;padding:2px 8px}
+.bar .s{fill:var(--ok);vertical-align:-1px}
+.bar>svg{opacity:.7}
+.bar .on{animation:in .45s var(--e)}
+@keyframes in{from{opacity:0;transform:translateY(-6px)}}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px}
+.chips button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:7px 15px 7px 12px;font-size:14px;color:var(--mute);transition:color .2s,border-color .2s,background .2s}
+.chips button:before{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor;transition:background .2s,transform .3s var(--e)}
+.chips button:hover{color:var(--fg);border-color:var(--faint)}
+.chips [aria-pressed=true]{color:var(--fg);border-color:var(--fg)}
+.chips [aria-pressed=true]:before{background:var(--acc);border-color:var(--acc);transform:scale(1.15)}
+.chips [disabled]{cursor:default}
+.note{font-size:13px;color:var(--faint);margin-left:6px}
+.band{background:var(--band);color:var(--bandfg);border-radius:28px;padding:56px clamp(24px,5vw,56px)}
+.band .k{color:var(--bandmute)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:28px}
+.n{display:block;font-size:clamp(32px,4.6vw,50px);font-weight:900;line-height:1;white-space:nowrap}
+.nums div>span{display:block;margin-top:10px;color:var(--bandmute);font-size:14px}
+.fine{font-size:12px;margin-top:40px;color:var(--bandmute);opacity:.8}
+.tut{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:36px;align-items:start;margin-top:36px}
+.steps{list-style:none;display:grid;gap:4px}
+.steps li{position:relative;display:grid;grid-template-columns:26px 1fr;padding:14px 16px 18px;border-radius:16px;cursor:pointer;transition:background .3s}
+.steps li:hover,.steps li.cur{background:var(--soft)}
+.steps i{font:700 12px/24px ui-monospace,Menlo,monospace;font-style:normal;color:var(--faint);transition:color .3s}
+.steps .cur i{color:var(--acc)}
+.steps b{font-size:17px;font-weight:650}
+.steps small{grid-column:2;display:block;font-size:14.5px;line-height:1.5;color:var(--mute);max-height:0;opacity:0;overflow:hidden;transition:max-height .45s var(--e),opacity .3s,margin .3s}
+.steps .cur small{max-height:140px;opacity:1;margin-top:4px}
+.steps small a{color:var(--fg);text-underline-offset:3px;text-decoration-color:var(--acc)}
+.steps u{position:absolute;left:16px;right:16px;bottom:8px;height:2px;border-radius:2px;background:var(--line);opacity:0;transition:opacity .3s}
+.auto .steps .cur u{opacity:1}
+.steps u:after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--acc);transform:scaleX(0);transform-origin:left}
+.auto .steps .cur u:after{animation:prog 6.5s linear forwards}
+.tut:hover .steps u:after{animation-play-state:paused}
+@keyframes prog{to{transform:scaleX(1)}}
+.stage{position:relative;container-type:inline-size;aspect-ratio:16/10;border:1px solid var(--line);border-radius:22px;background:var(--wall);overflow:hidden;box-shadow:var(--sh);font-size:2cqw;line-height:1.3;color:#1d1d1f;--win:#fbfaf8;--wl:rgba(0,0,0,.09);--sel:#0a84ff;--mbar:rgba(255,255,255,.7)}
+@media(prefers-color-scheme:dark){.stage{color:#f2f2f2;--win:#2b2927;--wl:rgba(255,255,255,.1);--mbar:rgba(30,28,26,.8)}}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+.scene.on{opacity:1;visibility:visible}
+.win{position:absolute;background:var(--win);border-radius:1.6cqw;box-shadow:0 0 0 1px var(--wl),0 2cqw 5cqw -1.5cqw rgba(0,0,0,.35)}
+.tb{height:4.6cqw;display:flex;align-items:center;gap:.9cqw;padding:0 1.6cqw;font-size:1.8cqw;font-weight:600;border-bottom:1px solid var(--wl)}
+.tl{display:flex;gap:.9cqw}.tl i{width:1.3cqw;height:1.3cqw;border-radius:50%;background:#ff5f57}.tl i+i{background:#febc2e}.tl i+i+i{background:#28c840}
+.tb span{flex:1;text-align:center;margin-right:6cqw}
+.cz{position:absolute;left:0;top:0;width:2.4cqw;z-index:9;filter:drop-shadow(0 .3cqw .5cqw rgba(0,0,0,.3))}
+.ico{display:block;width:11cqw;height:11cqw}
+.it{position:absolute;width:13cqw;padding:.6cqw 0;text-align:center;font-size:1.7cqw;border-radius:1.2cqw}
+.it .ico{margin:auto}.it span{display:block;margin-top:.5cqw}
+.arr{position:absolute;width:15cqw;opacity:.35}
+.drag{position:absolute}
+.gh{opacity:0}
+.s1.on .drag{animation:drag 4.6s var(--e) infinite}
+.s1.on .gh{animation:ghost 4.6s infinite}
+.s1.on .drag .cz{animation:c1 4.6s var(--e) infinite}
+.s1.on .fold{animation:fold 4.6s infinite}
+@keyframes drag{0%,18%{transform:none}58%,100%{transform:translateX(34cqw)}}
+@keyframes ghost{0%,18%{opacity:0}24%,58%{opacity:.75}64%,100%{opacity:0}}
+@keyframes c1{0%{opacity:0;transform:translate(8cqw,10cqw)}12%{opacity:1;transform:none}16%,58%{transform:scale(.85)}62%,90%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes fold{0%,54%,100%{background:transparent}60%,86%{background:rgba(10,132,255,.16)}}
+.dlg{padding:3cqw 2.6cqw 2.4cqw;text-align:center}
+.dlg .ico{width:8cqw;height:8cqw;margin:auto}
+.dlg b{display:block;font-size:2cqw;margin:1.3cqw 0 .7cqw}
+.dlg p{font-size:1.55cqw;opacity:.7;margin-bottom:1.8cqw}
+.dlg>span{display:block;border-radius:1cqw;padding:.9cqw;font-size:1.75cqw;font-weight:500;margin-top:.9cqw;background:var(--wl)}
+.dlg>.b1{background:var(--sel);color:#fff}
+.s2.on .dlg{animation:pop2 4.6s var(--e) infinite}
+.s2.on .b1{animation:press 4.6s infinite}
+.s2.on .cz{animation:c2 4.6s var(--e) infinite}
+@keyframes pop2{0%{opacity:0;transform:scale(.95)}8%,82%{opacity:1;transform:none}92%,100%{opacity:0;transform:scale(.98)}}
+@keyframes press{0%,52%,62%,100%{filter:none}55%,59%{filter:brightness(.82)}}
+@keyframes c2{0%{opacity:0;transform:translate(40cqw,34cqw)}10%{opacity:1}45%,82%{opacity:1;transform:translate(19cqw,23.6cqw)}52%,58%{transform:translate(19cqw,23.6cqw) scale(.85)}92%,100%{opacity:0;transform:translate(19cqw,23.6cqw)}}
+.s2 .cz{transform:translate(19cqw,23.6cqw)}
+.sb{position:absolute;left:0;top:0;bottom:0;width:25cqw;padding-top:5cqw;background:rgba(127,127,127,.07);border-right:1px solid var(--wl);border-radius:1.6cqw 0 0 1.6cqw}
+.sb .tl{position:absolute;left:1.6cqw;top:1.7cqw}
+.row{position:relative;z-index:1;display:flex;align-items:center;gap:.9cqw;height:3.4cqw;padding:0 1.4cqw;font-size:1.65cqw;white-space:nowrap}
+.row i{width:2cqw;height:2cqw;border-radius:.5cqw;background:#8e8e93;flex:none}
+.hl{position:absolute;left:.8cqw;right:.8cqw;top:32.2cqw;height:3.4cqw;border-radius:.8cqw;background:rgba(10,132,255,.18)}
+.pn{position:absolute;left:25cqw;right:0;top:0;bottom:0;overflow:hidden}
+.pi{padding:3cqw;transform:translateY(-15cqw)}
+.pi h4{font-size:2.3cqw;margin-bottom:1.8cqw}
+.grp{background:rgba(127,127,127,.08);border-radius:1.2cqw;margin-bottom:2.2cqw}
+.grp div{display:flex;align-items:center;justify-content:space-between;gap:1.5cqw;min-height:3.6cqw;padding:.6cqw 1.6cqw;font-size:1.65cqw;border-bottom:1px solid var(--wl)}
+.grp div:last-child{border:0}
+.grp div:after{content:"›";opacity:.4}
+.grp .sec:after{content:none}
+.pi h5{font-size:1.8cqw;margin:0 0 1cqw .4cqw}
+.oa{flex:none;background:var(--win);border:1px solid var(--wl);border-radius:.8cqw;padding:.5cqw 1.3cqw;font-weight:500;box-shadow:0 .2cqw .4cqw rgba(0,0,0,.08)}
+.tid{position:absolute;left:50%;top:50%;width:30cqw;margin:-8cqw 0 0 -15cqw;padding:2.4cqw;text-align:center;font-size:1.7cqw;opacity:0}
+.tid svg{width:5cqw;margin:0 auto 1cqw;display:block;color:#ff3b30}
+.s3.on .hl{animation:hl 6s var(--e) infinite}
+.s3.on .pi{animation:scr 6s var(--e) infinite}
+.s3.on .oa{animation:ring 6s infinite}
+.s3.on .tid{animation:tid 6s var(--e) infinite}
+.s3.on .cz{animation:c3 6s var(--e) infinite}
+.s3 .cz{transform:translate(73cqw,20cqw)}
+@keyframes hl{0%,20%{transform:translateY(-17cqw)}25%,100%{transform:none}}
+@keyframes scr{0%,30%{transform:none}42%,100%{transform:translateY(-15cqw)}}
+@keyframes ring{0%,55%{box-shadow:0 0 0 0 rgba(255,90,31,0)}58%{box-shadow:0 0 0 .5cqw rgba(255,90,31,.5)}72%,100%{box-shadow:0 0 0 1.4cqw rgba(255,90,31,0)}}
+@keyframes tid{0%,66%{opacity:0;transform:scale(.94)}72%,94%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes c3{0%{opacity:0;transform:translate(45cqw,40cqw)}8%{opacity:1}20%{transform:translate(11cqw,33cqw)}22%,24%{transform:translate(11cqw,33cqw) scale(.85)}26%{transform:translate(11cqw,33cqw)}48%,54%{transform:translate(73cqw,20cqw)}56%,58%{transform:translate(73cqw,20cqw) scale(.85)}60%,66%{opacity:1;transform:translate(73cqw,20cqw)}70%,100%{opacity:0;transform:translate(73cqw,20cqw)}}
+.mb{position:absolute;left:0;right:0;top:0;height:4.6cqw;display:flex;justify-content:flex-end;align-items:center;gap:2.2cqw;padding:0 2cqw;background:var(--mbar);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:1.75cqw;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}.lt{white-space:pre}
+.mb svg{width:2.2cqw;opacity:.7}
+.fzi{position:relative;padding:.3cqw 1cqw;border-radius:.6cqw;background:var(--hi)}
+.menu{position:absolute;left:0;top:4.4cqw;width:40cqw;padding:.6cqw;background:var(--win);border-radius:1.2cqw;box-shadow:0 0 0 1px var(--wl),0 2cqw 5cqw -1.5cqw rgba(0,0,0,.35);font-size:1.7cqw;font-weight:400;white-space:nowrap}
+.mi{display:flex;justify-content:space-between;align-items:center;height:3cqw;padding:0 1.2cqw 0 2.6cqw;border-radius:.6cqw;position:relative}
+.mi.dim{opacity:.45}
+.mi.sm:after{content:"›";opacity:.5}
+.menu hr{border:0;border-top:1px solid var(--wl);margin:.55cqw 1.2cqw}
+.lg{background:var(--sel);color:#fff}
+.ck{position:absolute;left:.9cqw}
+.s4.on .fzi{animation:pr 5.6s infinite}
+.s4.on .menu{animation:m4 5.6s var(--e) infinite}
+.s4.on .lg{animation:hv 5.6s infinite}
+.s4.on .ck{animation:ck 5.6s infinite}
+.s4.on .cz{animation:c4 5.6s var(--e) infinite}
+.s4 .cz{transform:translate(12cqw,31cqw)}
+@keyframes pr{0%,16%{background:transparent}19%,92%{background:var(--hi)}100%{background:transparent}}
+@keyframes m4{0%,18%{opacity:0;transform:translateY(-.6cqw)}22%,90%{opacity:1;transform:none}96%,100%{opacity:0}}
+@keyframes hv{0%,46%{background:transparent;color:inherit}50%,100%{background:var(--sel);color:#fff}}
+@keyframes ck{0%,60%{opacity:0}64%,100%{opacity:1}}
+@keyframes c4{0%{opacity:0;transform:translate(2cqw,16cqw)}8%{opacity:1}15%,16%{transform:translate(4cqw,1.6cqw)}17%,19%{transform:translate(4cqw,1.6cqw) scale(.85)}21%{transform:translate(4cqw,1.6cqw)}46%,56%{transform:translate(12cqw,31cqw)}58%,60%{transform:translate(12cqw,31cqw) scale(.85)}62%,88%{opacity:1;transform:translate(12cqw,31cqw)}96%,100%{opacity:0;transform:translate(12cqw,31cqw)}}
+.alt{margin-top:22px;max-width:560px}
+.alt summary{padding:10px 0;font-size:15px;font-weight:500;color:var(--mute)}
+.alt p{padding:0 0 8px;font-size:14px}
+.cmd{display:flex;align-items:center;gap:8px;margin-top:4px;background:var(--soft);border-radius:10px;padding:8px 8px 8px 12px}
+code{flex:1;font-size:12.5px;line-height:1.5;color:var(--fg);overflow-wrap:anywhere}
+.copy{flex:none;font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:7px;padding:3px 9px;background:var(--bg);transition:color .2s,border-color .2s}
+.copy:hover{color:var(--fg);border-color:var(--faint)}
+.copy.ok{color:var(--ok);border-color:var(--ok)}
+.tip{margin-top:28px;font-size:14px;color:var(--faint)}
+.faq{margin-top:28px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-weight:600;cursor:pointer;transition:color .2s}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:300 22px/1 system-ui;color:var(--faint);transition:transform .35s var(--e),color .2s}
+details[open] summary:after{transform:rotate(45deg);color:var(--acc)}
+summary:hover{color:var(--acc)}
+details p{color:var(--mute);font-size:15px;max-width:640px;padding:0 0 20px}
+details[open] p{animation:in .4s var(--e)}
+footer{margin-top:112px;border-top:1px solid var(--line);padding:28px 0 48px;font-size:13px;color:var(--faint);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{text-decoration:none;transition:color .2s}footer a:hover{color:var(--fg)}
+.js .r{opacity:0;transform:translateY(14px);transition:opacity .8s var(--e),transform .8s var(--e)}
+.js .r.v{opacity:1;transform:none}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:48px;padding:28px 0 80px}.mark{justify-self:center;max-width:400px}section{padding-top:88px}.nums{grid-template-columns:1fr 1fr;row-gap:32px}.tut{grid-template-columns:1fr;gap:20px}.stage{order:-1;position:sticky;top:12px;z-index:2}.note{flex-basis:100%;margin:4px 0 0}}
+@media(max-width:560px){nav .x{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,:before,:after{animation:none!important;transition:none!important}.js .r{opacity:1;transform:none}}
+.copy-block p{color:var(--mute);max-width:720px;margin-top:18px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:28px}.card{border:1px solid var(--line);border-radius:18px;padding:24px}.card h3{font-size:19px}.card p{font-size:16px}.copy-block .cta{justify-content:center}.hero h1{font-size:clamp(44px,6.4vw,68px)}
 </style>
 </head>
 <body class="en">
-<main>
-<nav>
-  <a class="logo" href="./"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="currentColor"/><circle cx="23" cy="11" r="11" fill="#ff5a1f"/><path d="M17 1.8a11 11 0 0 1 0 18.4a11 11 0 0 1 0-18.4z" style="fill:var(--bg)"/></svg>fuzoo</a>
-  <span><a href="roadmap.html" class="roadmap"><span lang="en">Roadmap</span><span lang="pt">Roadmap</span></a><button class="lang" id="lang" type="button">PT</button></span>
+<div class="w">
+<nav aria-label="Main">
+  <a class="logo" href="./" aria-label="fuzoo home"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="currentColor"/><circle cx="23" cy="11" r="11" fill="#ff5a1f"/><path d="M17 1.8a11 11 0 0 1 0 18.4a11 11 0 0 1 0-18.4z" style="fill:var(--bg)"/></svg>fuzoo</a>
+  <div><a class="x" href="#install"><span lang="en">Install</span><span lang="pt">Instalar</span></a><a class="x" href="#faq">FAQ</a><a href="roadmap.html">Roadmap</a><button class="lang" id="lang" type="button" aria-label="Mudar para português">PT</button></div>
 </nav>
+</div>
 
-<header>
-  <p class="eyebrow"><span lang="pt">Para quem trabalha entre fusos.</span><span lang="en">For people who work across time zones.</span></p>
-  <div class="bar" aria-label="fuzoo menu bar preview"><span><b>CG</b><span id="cg">--:--</span></span><span><b>SP</b><span id="sp">--:--</span></span></div>
-  <h1><span lang="en">Their time.<br><em>One less thing<br>to work out.</em></span><span lang="pt">O horário do outro.<br><em>Uma conta a menos.</em></span></h1>
-  <p class="sub"><span lang="en">Keep the time of the people you work with in your Mac menu bar. A glance replaces the mental math, so you can get back to your work.</span><span lang="pt">Os horários de quem trabalha com você, direto na barra do Mac. Uma olhada resolve a conta e você volta ao que estava fazendo.</span></p>
-  <div class="cta">
-    <a class="btn main" href="https://github.com/oisergiofelix/fuzoo/releases/latest/download/fuzoo.dmg"><span lang="en">Download free for Mac</span><span lang="pt">Baixar grátis para Mac</span></a>
-    <a class="btn" href="https://github.com/oisergiofelix/fuzoo"><span lang="en">Source on GitHub</span><span lang="pt">Código no GitHub</span></a>
+<main>
+<div class="w">
+<header class="hero">
+  <div>
+    <p class="k"><span lang="en">Menu bar clock for macOS</span><span lang="pt">Relógio de barra de menus para macOS</span></p>
+    <h1><span lang="en">Their time.<br><em>One less thing<br>to work out.</em></span><span lang="pt">O horário do outro.<br><em>Uma conta a menos.</em></span></h1>
+    <p class="sub"><span lang="en">The time of the people you work with, right in your Mac menu bar. A glance replaces the mental math.</span><span lang="pt">Os horários de quem trabalha com você, direto na barra do Mac. Uma olhada resolve a conta e você volta ao que estava fazendo.</span></p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/oisergiofelix/fuzoo/releases/latest/download/fuzoo.dmg"><i></i><span lang="en">Download free for Mac</span><span lang="pt">Baixar grátis para Mac</span></a>
+      <a class="ghost" href="https://github.com/oisergiofelix/fuzoo"><span lang="en">Source</span><span lang="pt">Código</span> <b>→</b></a>
+    </div>
+    <p class="meta"><span lang="en">Free · MIT · macOS 13+ · Apple Silicon</span><span lang="pt">Grátis · MIT · macOS 13+ · Apple Silicon</span></p>
+    <p class="meta"><a href="#install"><span lang="en">First launch: read the macOS security instructions.</span><span lang="pt">Primeira abertura: veja a orientação de segurança do macOS.</span></a></p>
   </div>
-  <p class="small"><span lang="en">Free · MIT open source · macOS 13+ · Apple Silicon</span><span lang="pt">Grátis · Código aberto MIT · macOS 13+ · Apple Silicon</span></p>
-  <p class="small"><a href="#install"><span lang="pt">Primeira abertura: veja a orientação de segurança do macOS.</span><span lang="en">First launch: read the macOS security instructions.</span></a></p>
+  <svg class="mark" viewBox="0 0 404 260" role="img" aria-labelledby="mk"><title id="mk">Live time in Campo Grande and São Paulo</title>
+    <circle class="a" cx="130" cy="130" r="130"/><circle class="b" cx="272" cy="130" r="130"/>
+    <path class="l" d="M201 21.1a130 130 0 0 1 0 217.8a130 130 0 0 1 0-217.8z"/>
+    <text class="xa" x="70" y="104" font-size="14" opacity=".55" text-anchor="middle">CG</text>
+    <text class="xa t" x="70" y="146" font-size="38" text-anchor="middle" id="h1">16:16</text>
+    <text class="xb" x="333" y="104" font-size="14" opacity=".55" text-anchor="middle">SP</text>
+    <text class="xb t" x="333" y="146" font-size="38" text-anchor="middle" id="h2">17:16</text>
+    <text class="xl" x="201" y="136" font-size="16" text-anchor="middle" id="df">+1h</text>
+  </svg>
 </header>
-
-<section>
+<section class="r copy-block">
   <h2><span lang="pt">Seu trabalho já pede decisões demais.</span><span lang="en">Your work already asks enough of you.</span></h2>
   <p lang="pt">“Que horas são para ele?” Parece uma conta pequena. Até você repeti-la entre mensagens, convites e reuniões remarcadas. O fuzoo deixa a resposta à vista.</p>
   <p lang="en">“What time is it for them?” It seems like a small calculation. Until you repeat it between messages, invitations, and rescheduled meetings. fuzoo keeps the answer in sight.</p>
@@ -75,9 +288,7 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px;border-top:1px solid
     <article class="card"><h3><span lang="pt">Quando a reunião muda</span><span lang="en">When a meeting moves</span></h3><p lang="pt">Tenha os horários atuais lado a lado como referência ao conferir o novo convite.</p><p lang="en">Keep current times side by side as a reference when checking the new invitation.</p></article>
     <article class="card"><h3><span lang="pt">Entre várias equipes</span><span lang="en">Across teams</span></h3><p lang="pt">Adicione os fusos de que precisa e use rótulos que façam sentido para você.</p><p lang="en">Add the time zones you need and choose labels that mean something to you.</p></article>
   </div>
-</section>
-
-<section>
+</section><section class="r copy-block">
   <h2><span lang="pt">Os seus fusos. Do seu jeito.</span><span lang="en">Your time zones. Your labels.</span></h2>
   <p lang="pt">O fuzoo começa com Campo Grande e São Paulo. Pelo menu, você troca as cidades, adiciona relógios e renomeia os rótulos. Use cidades, equipes ou nomes de colegas: o importante é reconhecer de quem é aquele horário.</p>
   <p lang="en">fuzoo starts with Campo Grande and São Paulo. Use the menu to change cities, add clocks, and rename labels. Pick cities, teams, or colleagues’ names: the point is knowing whose time you’re looking at.</p>
@@ -85,77 +296,160 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px;border-top:1px solid
   <p lang="en">Clocks stay together in one menu-bar item. The local date is optional, and you can set fuzoo to open at login. Available in English and Portuguese.</p>
 </section>
 
-<section>
-  <h2><span lang="en">Easy on your attention. Easy on your Mac.</span><span lang="pt">Leve na cabeça. Leve no Mac.</span></h2>
-  <p lang="pt">Um relógio que fica aberto o dia inteiro precisa respeitar os recursos do seu Mac. O fuzoo é nativo e não usa dependências de terceiros.</p><p lang="en">A clock that runs all day should respect your Mac’s resources. fuzoo is native, with no third-party dependencies.</p>
-  <div class="stats">
-    <div class="stat"><div class="big">~8 MB</div><span lang="en">memory observed with optional features off</span><span lang="pt">de memória observada com recursos opcionais desligados</span></div>
-    <div class="stat"><div class="big">0.0%</div><span lang="en">CPU observed while idle, monitor off; wakes once a minute</span><span lang="pt">de CPU observado em repouso, com monitor desligado; acorda uma vez por minuto</span></div>
-    <div class="stat"><div class="big">~195 KB</div><span lang="en">v0.5.1 download, Apple Silicon</span><span lang="pt">download da v0.5.1, Apple Silicon</span></div>
-    <div class="stat"><div class="big"><span lang="en">native</span><span lang="pt">nativo</span></div><span lang="en">Objective-C, AppKit, zero third-party dependencies</span><span lang="pt">Objective-C, AppKit, zero dependências de terceiros</span></div>
+<section class="r" aria-labelledby="t-bar">
+  <p class="k"><span lang="en">Menu bar</span><span lang="pt">Barra de menus</span></p>
+  <h2 id="t-bar"><span lang="en">Only what you turn on.</span><span lang="pt">Só o que você ligar.</span></h2>
+  <div class="screen" aria-hidden="true">
+    <div class="bar">
+      <span id="ai" hidden>Codex 92 · Claude 81</span>
+      <span id="mon" hidden>Mac ok <svg class="s" width="30" height="13" viewBox="0 0 34 14"><path d="M0 9h4v5H0zM6 6h4v8H6zM12 9h4v5h-4zM18 3h4v11h-4zM24 6h4v8h-4zM30 9h4v5h-4z"/></svg></span>
+      <span id="fz">CG 16:16  SP 17:16</span>
+      <svg width="22" height="11" viewBox="0 0 22 11"><rect x=".5" y=".5" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="2" y="2" width="13" height="7" rx="1.5" fill="currentColor"/><rect x="20.5" y="3.5" width="1.5" height="4" rx=".7" fill="currentColor"/></svg>
+      <svg width="15" height="15" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4v4l2.5 1.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    </div>
   </div>
-  <p class="note"><span lang="pt">Memória e CPU observadas em desenvolvimento, com recursos opcionais desligados; variam conforme o uso. Download da release pública v0.5.1. <a href="https://github.com/oisergiofelix/fuzoo/blob/main/README.pt-BR.md#quão-pequeno">Veja as condições no README.</a></span><span lang="en">Memory and CPU observed in development with optional features off; they vary with use. Download size refers to public release v0.5.1. <a href="https://github.com/oisergiofelix/fuzoo#how-small">Read the conditions in the README.</a></span></p>
+  <div class="chips" role="group" aria-label="Preview menu bar items">
+    <button type="button" aria-pressed="true" disabled><span lang="en">Clock</span><span lang="pt">Relógio</span></button>
+    <button type="button" aria-pressed="false" data-t="dt"><span lang="en">Date</span><span lang="pt">Data</span></button>
+    <button type="button" aria-pressed="false" data-t="mon"><span lang="en">Mac monitor</span><span lang="pt">Monitor do Mac</span></button>
+    <button type="button" aria-pressed="false" data-t="ai"><span lang="en">Codex &amp; Claude limits</span><span lang="pt">Limites de Codex e Claude</span></button>
+    <span class="note"><span lang="en">Off means not running.</span><span lang="pt">Desligado, não roda.</span></span>
+  </div>
 </section>
 
-<section>
+<section class="r" aria-labelledby="t-size">
+  <div class="band">
+    <p class="k" id="t-size"><span lang="en">Easy on your Mac</span><span lang="pt">Leve no Mac</span></p>
+    <div class="nums">
+      <div><b class="n"><span lang="en">~8</span><span lang="pt">~8</span> MB</b><span lang="en">memory</span><span lang="pt">memória</span></div>
+      <div><b class="n"><span lang="en">0.0%</span><span lang="pt">0,0%</span></b><span lang="en">CPU at rest</span><span lang="pt">CPU em repouso</span></div>
+      <div><b class="n">~195 KB</b><span lang="en">download</span><span lang="pt">download</span></div>
+      <div><b class="n">1×</b><span lang="en">wake-up a minute</span><span lang="pt">despertar por minuto</span></div>
+    </div>
+    <p class="fine"><span lang="en">Memory and CPU observed in development with optional features off. Download: public release v0.5.1. Native AppKit, no third-party dependencies.</span><span lang="pt">Memória e CPU observadas em desenvolvimento, com extras desligados. Download: release pública v0.5.1. AppKit nativo, sem dependências de terceiros.</span></p>
+  </div>
+</section>
+
+<section class="r copy-block">
   <h2><span lang="en">Why it exists</span><span lang="pt">Por que existe</span></h2>
   <div lang="en"><p>I work remotely from Campo Grande, one hour behind São Paulo. Every invite, every deadline, every “talk at 3?” meant doing the math in my head. When a meeting moved, I had to check it all again.</p><p>The world-clock apps I tried did far more than I needed and used far more memory than a clock should. I wanted two times in the menu bar and a process so small I’d forget it was there. So I built fuzoo.</p></div>
   <div lang="pt"><p>Trabalho remoto de Campo Grande, uma hora atrás de São Paulo. Todo convite, todo prazo, todo “falamos às 15h?” virava conta de cabeça. Quando a reunião mudava, eu precisava conferir tudo de novo.</p><p>Os relógios mundiais que testei faziam muito mais do que eu precisava e gastavam muito mais memória do que um relógio deveria. Eu queria dois horários na barra e um processo tão pequeno que eu esquecesse que ele existe. Então fiz o fuzoo.</p></div>
-</section>
-
-<section>
+</section><section class="r copy-block">
   <h2><span lang="pt">Um relógio em que você pode confiar.</span><span lang="en">A clock you can trust.</span></h2>
   <p lang="pt">Os relógios funcionam localmente, sem conta e sem conexão à internet. As regras de fuso e horário de verão vêm do próprio macOS. O núcleo não pede Acessibilidade nem Gravação de Tela.</p>
   <p lang="en">The clocks work locally, with no account or internet connection. Time-zone and daylight-saving rules come from macOS itself. The core needs no Accessibility or Screen Recording permission.</p>
   <p lang="pt">O código é aberto sob licença MIT. Você pode inspecionar, compilar e contribuir pelo GitHub.</p>
   <p lang="en">The source is open under the MIT license. You can inspect, build, and contribute on GitHub.</p>
+</section><section id="install" class="r" aria-labelledby="t-inst">
+  <p class="k"><span lang="en">Install</span><span lang="pt">Instalar</span></p>
+  <h2 id="t-inst"><span lang="en">Running in a minute.</span><span lang="pt">Rodando em um minuto.</span></h2>
+  <div class="tut" id="tut">
+    <ol class="steps">
+      <li class="cur" tabindex="0" aria-current="step"><i>01</i><b><span lang="en">Download</span><span lang="pt">Baixe</span></b><small><span lang="en">Open <a href="https://github.com/oisergiofelix/fuzoo/releases/latest/download/fuzoo.dmg">fuzoo.dmg</a> and drag fuzoo into Applications.</span><span lang="pt">Abra o <a href="https://github.com/oisergiofelix/fuzoo/releases/latest/download/fuzoo.dmg">fuzoo.dmg</a> e arraste o fuzoo para Aplicativos.</span></small><u></u></li>
+      <li tabindex="0"><i>02</i><b><span lang="en">Open it</span><span lang="pt">Abra</span></b><small><span lang="en">macOS stops the first launch. That’s expected: fuzoo isn’t notarized yet. Click Done.</span><span lang="pt">O macOS barra a primeira abertura. É esperado: o fuzoo ainda não é notarizado. Clique em OK.</span></small><u></u></li>
+      <li tabindex="0"><i>03</i><b><span lang="en">Allow it</span><span lang="pt">Libere</span></b><small><span lang="en">Open System Settings → Privacy &amp; Security, scroll down, click Open Anyway and confirm with Touch ID or your password.</span><span lang="pt">Abra Ajustes do Sistema → Privacidade e Segurança, role até o fim, clique em Abrir Mesmo Assim e confirme com Touch ID ou senha.</span></small><u></u></li>
+      <li tabindex="0"><i>04</i><b><span lang="en">Keep it</span><span lang="pt">Deixe ligado</span></b><small><span lang="en">Click the clock in the menu bar and turn on Open at login.</span><span lang="pt">Clique no relógio na barra de menus e ative Iniciar com o sistema.</span></small><u></u></li>
+    </ol>
+    <div class="stage" role="img" aria-label="Animated walkthrough of the selected install step">
+      <div class="scene s1 on">
+        <div class="win" style="left:14cqw;top:10cqw;width:72cqw;height:42cqw">
+          <div class="tb"><span class="tl"><i></i><i></i><i></i></span><span>fuzoo</span></div>
+          <div class="it" style="left:11cqw;top:13cqw"><img class="ico" src="icon.png" alt=""><span>fuzoo</span></div>
+          <svg class="arr" style="left:27cqw;top:18cqw" viewBox="0 0 100 20" aria-hidden="true"><path d="M2 10h92m-9-7 9 7-9 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="6 6" stroke-linecap="round"/></svg>
+          <div class="it fold" style="left:45cqw;top:13cqw"><svg class="ico" viewBox="0 0 48 40" aria-hidden="true"><path d="M2 7a4 4 0 0 1 4-4h11l4 4h21a4 4 0 0 1 4 4v23a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#2f8fe8"/><path d="M2 13h44v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#5eb3ff"/><path d="M18 32l6-13 6 13m-9.5-4.5h7" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span lang="en">Applications</span><span lang="pt">Aplicativos</span></span></div>
+          <div class="drag" style="left:12cqw;top:13.6cqw"><img class="ico gh" src="icon.png" alt=""><svg class="cz" style="left:5.5cqw;top:5.5cqw" viewBox="0 0 12 18" aria-hidden="true"><path d="M1 1v14.5l3.6-3.4L7.1 17.4l2.5-1.1-2.4-5.4h4.9z" fill="#111" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/></svg></div>
+        </div>
+      </div>
+      <div class="scene s2">
+        <div class="win dlg" style="left:31cqw;top:8cqw;width:38cqw">
+          <img class="ico" src="icon.png" alt="">
+          <b><span lang="en">“fuzoo” Not Opened</span><span lang="pt">“fuzoo” não foi aberto</span></b>
+          <p><span lang="en">Apple could not verify “fuzoo” is free of malware.</span><span lang="pt">A Apple não pôde verificar se “fuzoo” está livre de malware.</span></p>
+          <span class="b1"><span lang="en">Done</span><span lang="pt">OK</span></span><span><span lang="en">Move to Trash</span><span lang="pt">Mover para o Lixo</span></span>
+          <svg class="cz" viewBox="0 0 12 18" aria-hidden="true"><path d="M1 1v14.5l3.6-3.4L7.1 17.4l2.5-1.1-2.4-5.4h4.9z" fill="#111" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="scene s3">
+        <div class="win" style="left:7cqw;top:6cqw;width:86cqw;height:51cqw;overflow:hidden">
+          <div class="sb"><span class="tl"><i></i><i></i><i></i></span><div class="hl"></div><div class="row"><i style="background:#0a84ff"></i><span lang="en">Wi‑Fi</span><span lang="pt">Wi‑Fi</span></div><div class="row"><i style="background:#0a84ff"></i><span lang="en">Bluetooth</span><span lang="pt">Bluetooth</span></div><div class="row"><i style="background:#0a84ff"></i><span lang="en">Network</span><span lang="pt">Rede</span></div><div class="row"><i style="background:#8e8e93"></i><span lang="en">General</span><span lang="pt">Geral</span></div><div class="row"><i style="background:#3a3a3c"></i><span lang="en">Appearance</span><span lang="pt">Aparência</span></div><div class="row"><i style="background:#8e8e93"></i><span lang="en">Control Center</span><span lang="pt">Central de Controle</span></div><div class="row"><i style="background:#3a3a3c"></i><span lang="en">Desktop &amp; Dock</span><span lang="pt">Mesa e Dock</span></div><div class="row"><i style="background:#0a84ff"></i><span lang="en">Displays</span><span lang="pt">Telas</span></div><div class="row"><i style="background:#0a84ff"></i><span lang="en">Privacy &amp; Security</span><span lang="pt">Privacidade e Segurança</span></div><div class="row"><i style="background:#ff3b30"></i><span lang="en">Touch ID &amp; Password</span><span lang="pt">Touch ID e Senha</span></div></div>
+          <div class="pn"><div class="pi">
+            <h4><span lang="en">Privacy &amp; Security</span><span lang="pt">Privacidade e Segurança</span></h4>
+            <div class="grp"><div><span lang="en">Location Services</span><span lang="pt">Serviços de Localização</span></div><div><span lang="en">Contacts</span><span lang="pt">Contatos</span></div><div><span lang="en">Calendars</span><span lang="pt">Calendários</span></div><div><span lang="en">Photos</span><span lang="pt">Fotos</span></div><div><span lang="en">Full Disk Access</span><span lang="pt">Acesso Total ao Disco</span></div></div>
+            <h5><span lang="en">Security</span><span lang="pt">Segurança</span></h5>
+            <div class="grp"><div class="sec"><span lang="en">“fuzoo” was blocked to protect your Mac.</span><span lang="pt">“fuzoo” foi bloqueado para proteger o Mac.</span><span class="oa"><span lang="en">Open Anyway</span><span lang="pt">Abrir Mesmo Assim</span></span></div></div>
+          </div></div>
+          <div class="win tid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 4.6A9 9 0 0 1 21 12M3.3 8A9 9 0 0 0 3 12c0 2 .5 3.8 1.4 5.4M6 12a6 6 0 0 1 12 0c0 2.3-.4 4.4-1.2 6.4M9 12a3 3 0 0 1 6 0c0 3-.7 5.7-2 8M12 12c0 3.5-1 6.7-2.8 9.4"/></svg><span lang="en">Touch ID or password</span><span lang="pt">Touch ID ou senha</span></div>
+          <svg class="cz" viewBox="0 0 12 18" aria-hidden="true"><path d="M1 1v14.5l3.6-3.4L7.1 17.4l2.5-1.1-2.4-5.4h4.9z" fill="#111" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="scene s4">
+        <div class="mb"><span class="fzi"><span class="lt">CG 16:16  SP 17:16</span>
+          <span class="menu"><span class="mi dim ld">Friday, Dec 4</span><hr><span class="mi sm">CG — Campo Grande  (UTC−4)</span><span class="mi sm">SP — São Paulo  (UTC−3)</span><hr><span class="mi sm"><span lang="en">Add clock</span><span lang="pt">Adicionar relógio</span></span><hr><span class="mi sm"><span lang="en">Show date</span><span lang="pt">Mostrar data</span></span><span class="mi sm"><span lang="en">Mac monitor</span><span lang="pt">Monitor do Mac</span></span><span class="mi"><span lang="en">Connect AI usage limits…</span><span lang="pt">Conectar limites de IA…</span></span><span class="mi lg"><span class="ck">✓</span><span lang="en">Open at login</span><span lang="pt">Iniciar com o sistema</span></span><span class="mi"><span lang="en">About fuzoo…</span><span lang="pt">Sobre o fuzoo…</span></span><span class="mi"><span lang="en">Public roadmap</span><span lang="pt">Roadmap público</span></span><span class="mi"><span lang="en">Quit</span><span lang="pt">Sair</span></span></span>
+          <svg class="cz" viewBox="0 0 12 18" aria-hidden="true"><path d="M1 1v14.5l3.6-3.4L7.1 17.4l2.5-1.1-2.4-5.4h4.9z" fill="#111" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/></svg></span>
+          <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M10 14.5l2.2-2.6a3.4 3.4 0 0 0-4.4 0zM5.3 9.4a7 7 0 0 1 9.4 0M2.4 6.3a11 11 0 0 1 15.2 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg viewBox="0 0 22 11" aria-hidden="true"><rect x=".5" y=".5" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="2" y="2" width="13" height="7" rx="1.5" fill="currentColor"/><rect x="20.5" y="3.5" width="1.5" height="4" rx=".7" fill="currentColor"/></svg>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4v4l2.5 1.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="4" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="1.5" y="9" width="13" height="4" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="5" cy="5" r="1.2" fill="currentColor"/><circle cx="11" cy="11" r="1.2" fill="currentColor"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <details class="alt"><summary><span lang="en">Prefer the Terminal?</span><span lang="pt">Prefere o Terminal?</span></summary><p><span lang="en">This replaces steps 2 and 3:</span><span lang="pt">Isto substitui os passos 2 e 3:</span></p>
+    <div class="cmd"><code id="cmd">xattr -dr com.apple.quarantine /Applications/fuzoo.app</code><button class="copy" id="copy" type="button"><span lang="en">Copy</span><span lang="pt">Copiar</span></button></div></details>
+  <p class="tip"><span lang="en">Tip: set the Mac’s own clock to analog so your time doesn’t show twice.</span><span lang="pt">Dica: deixe o relógio do Mac analógico para sua hora não aparecer duas vezes.</span></p>
 </section>
 
-<section>
-  <h2><span lang="pt">Extras, se fizerem sentido para você.</span><span lang="en">Extras, if they help your day.</span></h2>
-  <p lang="pt">Os relógios são o ponto de partida. Monitor do Mac e limites de IA ficam desligados até você escolher ativá-los e aparecem em itens separados.</p>
-  <p lang="en">The clocks come first. Mac monitoring and AI usage limits stay off until you choose to enable them, and appear in separate items.</p>
-  <details><summary><span lang="pt">Saúde do Mac de relance</span><span lang="en">Mac health at a glance</span></summary><p lang="pt">Um sinal de CPU e pressão de memória, com amostragem do sistema a cada 30 segundos enquanto ativado. Desligado, não mantém timer nem item extra na barra.</p><p lang="en">A signal for CPU and memory pressure, sampling the system every 30 seconds while enabled. When off, it keeps no timer or extra menu-bar item.</p></details>
-  <details><summary><span lang="pt">Limites de Codex e Claude</span><span lang="en">Codex and Claude usage limits</span></summary><p lang="pt">Consulte o saldo da sessão e os resets sem sair do trabalho. A conexão usa o login existente, consulta os serviços dos provedores no máximo uma vez por minuto e pode pedir autorização do Chaves para Claude. É uma integração não oficial: os endpoints podem mudar e a leitura pode ficar indisponível. <a href="https://github.com/oisergiofelix/fuzoo/blob/main/README.pt-BR.md#limites-de-ia">Entenda a conexão.</a></p><p lang="en">Check session balances and resets without leaving your work. The connection uses your existing login, queries provider services at most once a minute, and may request Keychain authorization for Claude. This is an unofficial integration: endpoints can change and readings may become unavailable. <a href="https://github.com/oisergiofelix/fuzoo#ai-usage-limits">Read how it connects.</a></p></details>
+<section id="faq" class="r" aria-labelledby="t-faq">
+  <p class="k">FAQ</p>
+  <h2 id="t-faq"><span lang="en">Good to know.</span><span lang="pt">Bom saber.</span></h2>
+  <div class="faq">
+    <details><summary><span lang="en">What is fuzoo?</span><span lang="pt">O que é o fuzoo?</span></summary><p><span lang="en">A free, open-source macOS menu bar clock that keeps the time of the people you work with in sight, like <code>CG 16:16  SP 17:16</code>. Made for people who work across time zones.</span><span lang="pt">Um relógio gratuito e de código aberto que deixa os horários de quem trabalha com você na barra de menus do macOS, como <code>CG 16:16  SP 17:16</code>. Feito para quem trabalha entre fusos.</span></p></details>
+    <details><summary><span lang="en">Does it handle daylight saving?</span><span lang="pt">Ele respeita o horário de verão?</span></summary><p><span lang="en">Yes. It uses real IANA time zones, so daylight saving and rule changes come from macOS.</span><span lang="pt">Sim. Usa fusos IANA reais, então horário de verão e mudanças de regra vêm do próprio macOS.</span></p></details>
+    <details><summary><span lang="en">Can I show more than two zones?</span><span lang="pt">Dá para mostrar mais de dois fusos?</span></summary><p><span lang="en">Yes. Add clocks, pick any city or time zone, and rename labels from the menu.</span><span lang="pt">Sim. Adicione relógios, escolha qualquer cidade ou fuso e renomeie os rótulos pelo menu.</span></p></details>
+    <details><summary><span lang="en">What are the Codex and Claude limits?</span><span lang="pt">O que são os limites de Codex e Claude?</span></summary><p><span lang="en">An optional item showing how much of your current session remains. It reads your existing local login at most once a minute and queries provider services using that session; endpoints are unofficial and may change.</span><span lang="pt">Um item opcional que mostra quanto resta da sessão atual. Ele lê o login local que você já tem, no máximo uma vez por minuto, e consulta os serviços dos provedores com essa sessão; os endpoints são não oficiais e podem mudar.</span></p></details>
+    <details><summary><span lang="en">Why does macOS block the first launch?</span><span lang="pt">Por que o macOS bloqueia a primeira abertura?</span></summary><p><span lang="en">fuzoo isn’t notarized by Apple yet. Allow it once in Privacy &amp; Security; signed releases are on the <a href="roadmap.html">roadmap</a>.</span><span lang="pt">O fuzoo ainda não é notarizado pela Apple. Libere uma vez em Privacidade e Segurança; releases assinadas estão no <a href="roadmap.html">roadmap</a>.</span></p></details>
+  </div>
 </section>
-
-<section id="install">
-  <h2><span lang="en">Install</span><span lang="pt">Instalar</span></h2>
-  <ol lang="en">
-    <li><a href="https://github.com/oisergiofelix/fuzoo/releases/latest/download/fuzoo.dmg">Download fuzoo.dmg</a> and drag fuzoo into Applications.</li>
-    <li>fuzoo isn’t notarized by Apple yet, so macOS blocks the first launch. Go to <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>, or run <code>xattr -dr com.apple.quarantine /Applications/fuzoo.app</code></li>
-    <li>Click the clock → <strong>Open at login</strong>. Pick other cities from the same menu.</li>
-    <li>Tip: set the Mac’s own clock to analog (<strong>System Settings → Control Center → Clock Options</strong>) so your local time doesn’t show up twice. To place fuzoo, hold <strong>⌘</strong> and drag it.</li>
-  </ol>
-  <ol lang="pt">
-    <li><a href="https://github.com/oisergiofelix/fuzoo/releases/latest/download/fuzoo.dmg">Baixe o fuzoo.dmg</a> e arraste o fuzoo para Aplicativos.</li>
-    <li>O fuzoo ainda não é notarizado pela Apple, então o macOS bloqueia a primeira abertura. Vá em <strong>Ajustes do Sistema → Privacidade e Segurança → Abrir Mesmo Assim</strong>, ou rode <code>xattr -dr com.apple.quarantine /Applications/fuzoo.app</code></li>
-    <li>Clique no relógio → <strong>Iniciar com o sistema</strong>. Troque as cidades pelo mesmo menu.</li>
-    <li>Dica: deixe o relógio do próprio Mac analógico (<strong>Ajustes do Sistema → Central de Controle → Opções do Relógio</strong>) para a sua hora local não aparecer duas vezes. Para posicionar o fuzoo, segure <strong>⌘</strong> e arraste.</li>
-  </ol>
-</section>
-
-<section style="text-align:center">
+<section class="r copy-block" style="text-align:center">
   <h2><span lang="pt">Uma conta a menos, todos os dias.</span><span lang="en">One less calculation, every day.</span></h2>
   <p lang="pt">Deixe os horários à vista e siga com o seu trabalho.</p><p lang="en">Keep their time in sight and get on with your work.</p>
-  <div class="cta"><a class="btn main" href="https://github.com/oisergiofelix/fuzoo/releases/latest/download/fuzoo.dmg"><span lang="pt">Baixar grátis para Mac</span><span lang="en">Download free for Mac</span></a><a class="btn" href="roadmap.html"><span lang="pt">Veja o que vem a seguir</span><span lang="en">See what’s next</span></a></div>
-  <p class="small">macOS 13+ · Apple Silicon</p>
+  <div class="cta"><a class="btn" href="https://github.com/oisergiofelix/fuzoo/releases/latest/download/fuzoo.dmg"><span lang="pt">Baixar grátis para Mac</span><span lang="en">Download free for Mac</span></a><a class="ghost" href="roadmap.html"><span lang="pt">Veja o que vem a seguir</span><span lang="en">See what’s next</span></a></div>
+  <p class="meta">macOS 13+ · Apple Silicon</p>
 </section>
-
-<footer>
-  <span lang="en">This page has no frameworks, no web fonts and no trackers, in the same spirit as the app.</span><span lang="pt">Esta página não tem frameworks, fontes externas nem rastreadores, no mesmo espírito do app.</span>
-  · <a href="https://github.com/oisergiofelix/fuzoo">GitHub</a> · MIT
-</footer>
+</div>
 </main>
+
+<div class="w">
+<footer>
+  <span lang="en">Made in Campo Grande, one hour behind São Paulo.</span><span lang="pt">Feito em Campo Grande, uma hora atrás de São Paulo.</span>
+  <span><a href="roadmap.html">Roadmap</a> · <a href="https://github.com/oisergiofelix/fuzoo">GitHub</a> · <a href="llms.txt">llms.txt</a> · MIT</span>
+</footer>
+</div>
 <script>
-const b=document.body,btn=document.getElementById('lang');
-function set(l){b.className=l;document.documentElement.lang=l==='pt'?'pt-BR':'en';btn.textContent=l==='pt'?'EN':'PT';try{localStorage.lang=l}catch(e){}}
-let saved;try{saved=localStorage.lang}catch(e){}
-set(saved||((navigator.language||'').toLowerCase().startsWith('pt')?'pt':'en'));
-btn.onclick=()=>set(b.className==='pt'?'en':'pt');
-const f=z=>new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:z});
-const cg=f('America/Campo_Grande'),sp=f('America/Sao_Paulo');
-function tick(){const d=new Date();document.getElementById('cg').textContent=cg.format(d);document.getElementById('sp').textContent=sp.format(d);setTimeout(tick,60000-d%60000)}
+const d0=document,b=d0.body,$=i=>d0.getElementById(i),L=$('lang'),Z='America/Campo_Grande',on={dt:0,mon:0,ai:0};
+const hm=z=>new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:z}),A=hm(Z),B=hm('America/Sao_Paulo'),M=s=>s.slice(0,2)*60+ +s.slice(3);
+function day(d){const o={weekday:'long',day:'numeric',month:'short',timeZone:Z};if(b.className!='pt')return new Intl.DateTimeFormat('en-US',o).format(d);
+ const p={};new Intl.DateTimeFormat('pt-BR',o).formatToParts(d).forEach(x=>p[x.type]=x.value);const w=p.weekday.replace('-feira','');return w[0].toUpperCase()+w.slice(1)+', '+p.day+' '+p.month.replace('.','')}
+function put(e,v){if(e.textContent!=v){e.textContent=v;e.classList.remove('tick');void e.getBoundingClientRect();e.classList.add('tick')}}
+function draw(){const d=new Date(),a=A.format(d),c=B.format(d),m=(M(c)-M(a)+2160)%1440-720,h=m/60;
+ put($('h1'),a);put($('h2'),c);$('df').textContent=m?(h>0?'+':'−')+Math.abs(h)+'h':'=';
+ d0.querySelectorAll('.lt').forEach(e=>e.textContent='CG '+a+'  SP '+c);d0.querySelector('.ld').textContent=day(d);
+ $('fz').textContent=on.dt?day(d)+' · CG '+a+' · SP '+c:'CG '+a+'  SP '+c}
+function tick(){draw();setTimeout(tick,60000-Date.now()%60000)}
+function set(l){b.className=l;d0.documentElement.lang=l=='pt'?'pt-BR':'en';L.textContent=l=='pt'?'EN':'PT';L.setAttribute('aria-label',l=='pt'?'Switch to English':'Mudar para português');try{localStorage.lang=l}catch(e){}draw()}
+let s=new URLSearchParams(location.search).get('lang');if(s!='pt'&&s!='en')try{s=localStorage.lang}catch(e){}
+set(s||((navigator.language||'').toLowerCase().startsWith('pt')?'pt':'en'));
+L.onclick=()=>set(b.className=='pt'?'en':'pt');
+d0.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>{const t=x.dataset.t,v=on[t]=!on[t];x.setAttribute('aria-pressed',v);
+ if(t=='dt'){draw();const f=$('fz');f.className='';void f.offsetWidth;f.className='on'}else{$(t).hidden=!v;$(t).className=v?'on':''}});
+$('copy').onclick=e=>{const c=e.currentTarget;navigator.clipboard&&navigator.clipboard.writeText($('cmd').textContent).then(()=>{c.classList.add('ok');c.dataset.h=c.innerHTML;c.textContent='✓';setTimeout(()=>{c.classList.remove('ok');c.innerHTML=c.dataset.h},1600)})};
+const io='IntersectionObserver'in window&&new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
+d0.querySelectorAll('.r').forEach(e=>io?io.observe(e):e.classList.add('v'));
+const T=$('tut'),S=[...T.querySelectorAll('.steps li')],P=[...T.querySelectorAll('.scene')],RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let k=0,auto=0;
+function go(i,u){k=i;S.forEach((x,j)=>{x.classList.toggle('cur',j==i);j==i?x.setAttribute('aria-current','step'):x.removeAttribute('aria-current')});P.forEach((x,j)=>x.classList.toggle('on',j==i));if(u){auto=0;T.classList.remove('auto')}}
+S.forEach((x,i)=>{x.onclick=e=>{if(!e.target.closest('a'))go(i,1)};x.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();go(i,1)}}});
+T.addEventListener('animationend',e=>{if(auto&&e.animationName=='prog')go((k+1)%S.length)});
+if(!RM&&'IntersectionObserver'in window){const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){auto=1;T.classList.add('auto');o.disconnect()}},{threshold:.5});o.observe(T)}
 tick();
 </script>
 </body>

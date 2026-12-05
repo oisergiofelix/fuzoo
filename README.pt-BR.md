@@ -4,8 +4,8 @@
 
 <p align="center">
   <b>O horário do outro. Uma conta a menos.</b><br>
-  <a href="https://oisergiofelix.github.io/fuzoo/">Site</a> ·
-  <a href="https://oisergiofelix.github.io/fuzoo/roadmap.html">Roadmap</a> ·
+  <a href="https://fuzoo.top/">Site</a> ·
+  <a href="https://fuzoo.top/roadmap.html">Roadmap</a> ·
   <a href="https://github.com/oisergiofelix/fuzoo/releases/latest/download/fuzoo.dmg">Baixar para macOS</a> ·
   <a href="README.md">English</a>
 </p>
@@ -44,7 +44,7 @@ Monitor do Mac e limites de IA são extras opcionais, desligados por padrão e e
 
 O foco é facilitar a combinação e a remarcação de horários: **consultar um horário futuro, copiar horários juntos e avisar quando a diferença entre fusos mudar**. Releases assinadas e notarizadas também são prioridade.
 
-Esses recursos estão planejados e ainda não estão disponíveis. [Veja o roadmap público](https://oisergiofelix.github.io/fuzoo/roadmap.html) para as prioridades e o que já foi entregue.
+Esses recursos estão planejados e ainda não estão disponíveis. [Veja o roadmap público](https://fuzoo.top/roadmap.html) para as prioridades e o que já foi entregue.
 
 ## Quão pequeno
 

@@ -1,0 +1,110 @@
+# fuzoo — full reference
+
+> fuzoo is a free, open-source macOS menu bar app that keeps the time of the people you work with in the Mac menu bar, replacing repeated mental time-zone conversion. It is made for people who work across time zones and is built to use as little of the Mac as possible.
+
+Website: https://fuzoo.top/
+Source: https://github.com/oisergiofelix/fuzoo
+Download: https://github.com/oisergiofelix/fuzoo/releases/latest/download/fuzoo.dmg
+License: MIT · Price: free · Latest version: 0.5.1 (2026-11-17)
+Requirements: macOS 13 Ventura or later, Apple Silicon (current source build)
+Author: Sérgio Felix, who works remotely from Campo Grande, Brazil, one hour behind São Paulo
+
+## What it shows
+
+The menu bar item reads like this:
+
+    CG 16:16  SP 17:16
+
+It ships with Campo Grande (CG) and São Paulo (SP). Clocks can be swapped, added, removed and renamed from the menu. With "Show date → Short", the Mac's local date is added:
+
+    Tuesday, Nov 10 · CG 16:16 · SP 17:16
+
+The menu always shows the full local date.
+
+## Optional features
+
+Every extra is off by default and costs nothing while off.
+
+- Mac monitor: a separate item such as `Mac ok · ▁▂▁▃▂▁`. It samples the whole system every 30 seconds only while visible. Its menu shows CPU, approximate memory and memory pressure. Text keeps the native menu bar color; color is only a semantic accent.
+- Codex and Claude usage limits: a separate item such as `Codex 92 · Claude 81`, showing what remains in the current session. Click for weekly balances, reset time and reading age. It uses the existing Codex login and/or Claude session, queries each provider at most once a minute, and queries provider services using that session; the endpoints are unofficial and can change. No Accessibility permission is required. Unavailable or stale balances appear as `—`. The usage endpoints are internal and can change.
+
+## How small
+
+Observations from v0.5 on the development Mac, with the date on, optional features off and fuzoo idle:
+
+- Memory (phys_footprint): about 8.5 MB
+- CPU while idle: 0.0%
+- Release download: about 195 KB
+- Dependencies: none
+
+How it stays small:
+
+- One wake-up per minute, exactly when the minute turns, correct across sleep and wake, with a 1-second tolerance so macOS can batch it.
+- No date formatters: the time is plain arithmetic on the zone's UTC offset.
+- Real IANA time zones (for example America/Campo_Grande), so daylight saving and rule changes come from macOS.
+- A lazy menu, built only when clicked.
+- Native AppKit, no embedded browser. The optional AI helper runs briefly per refresh, then exits.
+
+## Install
+
+1. Download fuzoo.dmg and drag fuzoo into Applications.
+2. Open fuzoo. macOS shows “fuzoo” Not Opened because it is not notarized by Apple yet; click Done.
+3. Open System Settings → Privacy & Security, scroll down, click Open Anyway and confirm with Touch ID or your password. Alternatively, run:
+   `xattr -dr com.apple.quarantine /Applications/fuzoo.app`
+4. Click the clock → Open at login.
+5. Tip: set the Mac's own clock to analog (System Settings → Control Center → Clock Options) so local time doesn't appear twice. Hold ⌘ and drag fuzoo to reposition it.
+
+Build from source with the Command Line Tools (`xcode-select --install`):
+
+    git clone https://github.com/oisergiofelix/fuzoo && cd fuzoo && make install
+
+## Use
+
+Click the clock in the menu bar:
+
+- Each clock → pick a city, choose "Other time zone…" (any IANA zone), "Rename label…" or "Remove"
+- Add clock
+- Show date → Off or Short
+- Mac monitor
+- Connect AI usage limits…
+- Open at login
+- Public roadmap
+
+Clocks can also be set from the terminal, then relaunch:
+
+    defaults write io.github.oisergiofelix.fuzoo clocks -array \
+      '{label=CG;tz="America/Campo_Grande";}' '{label=SP;tz="America/Sao_Paulo";}'
+
+The interface follows the system language (English or Portuguese).
+
+## FAQ
+
+Q: What is fuzoo?
+A: A free, open-source macOS menu bar app that keeps the time of the people you work with in the Mac menu bar, replacing repeated mental time-zone conversion, for people who work across time zones.
+
+Q: Does it handle daylight saving time?
+A: Yes. It uses real IANA time zones, so daylight saving comes from macOS.
+
+Q: Can it show more than two time zones?
+A: Yes. Add clocks, pick any city or IANA zone, and rename labels from the menu.
+
+Q: Is it a good lightweight world clock for the Mac menu bar?
+A: That is its purpose: about 8.5 MB of memory and 0% CPU observed while idle, one wake-up per minute, no dependencies.
+
+Q: Can it show Codex or Claude usage limits?
+A: Yes, as an optional separate item showing remaining current-session usage and reset time, read locally from the existing login.
+
+Q: Why does macOS block the first launch?
+A: It is not notarized yet. Developer ID signing and notarized releases are planned.
+
+## Roadmap
+
+Shipped: weekday and date, Mac monitor (CPU and memory), Codex and Claude limits.
+Now: Developer ID signing and Apple notarization, official Homebrew cask, a public size and memory benchmark, explicit trust promises (no special permissions, offline core, MIT forever), weekly AI balance when a plan has no 5-hour window.
+Next: check a future date and time across clocks, alert before a time zone offset changes, copy a time in all zones, a quiet new-version notice, gentler AI usage checks (every 5 minutes).
+Later: working-hours indicator per zone, type-to-convert ("3pm SP"), next shared working window, time travel slider, in-app updates (only if the app stays tiny), compact single-item mode, VoiceOver labels.
+Off the map: calendar access, accounts and sync, widgets, tracking.
+
+## Em português
+
+fuzoo é um app gratuito e open source para a barra de menus do macOS que mostra dois fusos horários lado a lado, como `CG 16:16  SP 17:16`. Feito para quem trabalha remoto entre fusos. Usa cerca de 8,5 MB de memória e 0% de CPU em repouso, acorda uma vez por minuto e o download tem cerca de 195 KB. Respeita horário de verão (fusos IANA). Extras opcionais: data curta, monitor do Mac e limites de uso do Codex e do Claude. Requer macOS 13 ou superior, Apple Silicon no build atual. Licença MIT.

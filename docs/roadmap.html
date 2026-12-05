@@ -3,29 +3,221 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>fuzoo roadmap</title>
-<meta name="description" content="What is available and what comes next: clearer time conversion, easier rescheduling, and trusted installation.">
+<title>Roadmap — fuzoo</title>
+<meta name="description" content="What fuzoo, the tiny macOS menu bar clock for two time zones, has shipped and what comes next: notarized releases, Homebrew, working hours per zone, offset-change alerts and more.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://fuzoo.top/roadmap.html">
 <link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="fuzoo">
+<meta property="og:title" content="Roadmap — fuzoo">
+<meta property="og:description" content="What fuzoo has shipped and what comes next. Stages, not dates we cannot keep.">
+<meta property="og:url" content="https://fuzoo.top/roadmap.html">
+<meta property="og:image" content="https://fuzoo.top/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"fuzoo","item":"https://fuzoo.top/"},{"@type":"ListItem","position":2,"name":"Roadmap","item":"https://fuzoo.top/roadmap.html"}]}</script>
 <style>
-:root{--bg:#f5f1e8;--fg:#1a1a1a;--mute:#6b6560;--line:#e2dbcf;--acc:#ff5a1f;--soft:#fffaf2}@media(prefers-color-scheme:dark){:root{--bg:#141414;--fg:#f5f1e8;--mute:#9a938b;--line:#2a2724;--soft:#1d1b19}}*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}main{max-width:780px;margin:auto;padding:0 20px}a{color:inherit}.pt [lang=en],.en [lang=pt]{display:none}nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}.logo{display:flex;gap:10px;align-items:center;font:800 22px ui-rounded,system-ui;text-decoration:none}.lang{background:none;border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer}header{padding:64px 0 44px;max-width:660px}h1,h2,.node{font-family:ui-rounded,system-ui,sans-serif;letter-spacing:-.02em}h1{font-size:clamp(42px,8vw,64px);line-height:1.05;font-weight:900;margin-bottom:16px}h1 em{font-style:normal;color:var(--acc)}.sub{color:var(--mute);font-size:19px}.legend{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}.tag{border:1px solid var(--line);border-radius:99px;padding:4px 11px;font-size:13px;font-weight:700}.planned{border-color:var(--acc);color:var(--acc)}.completed{border-color:var(--fg);color:var(--fg)}section{border-top:1px solid var(--line);padding:36px 0 52px}.tree{display:grid;gap:18px}.root{background:var(--fg);color:var(--bg);border-radius:18px;padding:22px;font-size:20px;font-weight:800}.branches{display:grid;grid-template-columns:1fr;gap:12px}.branch{border:1px solid var(--line);background:var(--soft);border-radius:18px;padding:20px}.node{margin:0;font-weight:800;font-size:20px}.branch p{color:var(--mute);font-size:15px;margin:5px 0 14px}.opportunity{border-left:3px solid var(--line);padding:10px 0 10px 13px;margin-top:8px}.opportunity:first-of-type{border-color:var(--acc)}.opportunity strong{display:block}.opportunity span{color:var(--mute);font-size:14px}.status{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:2px}.status.completed{color:var(--fg)}footer{padding:34px 0 56px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+:root{--bg:#f5f1e8;--fg:#1a1a1a;--mute:#6b6560;--faint:#a39b92;--line:#e6dfd3;--soft:#efe8dc;--card:#fbf9f4;--acc:#ff5a1f;--acc2:rgba(255,90,31,.1);--sh:0 1px 2px rgba(60,40,20,.04),0 12px 32px -12px rgba(60,40,20,.14);--e:cubic-bezier(.2,.7,.2,1)}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--fg:#f5f1e8;--mute:#9a938b;--faint:#6b6560;--line:#2a2724;--soft:#1d1b19;--card:#1b1917;--acc2:rgba(255,90,31,.14);--sh:0 12px 32px -12px rgba(0,0,0,.6)}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font:17px/1.55 system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+code{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
+::selection{background:var(--acc);color:#fff}
+.pt [lang=en],.en [lang=pt]{display:none}
+.w{max-width:1120px;margin:auto;padding:0 24px}
+h1,h2,.logo,.lane h3,.col b{font-family:ui-rounded,system-ui,sans-serif;letter-spacing:-.025em}
+nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;gap:10px;align-items:center;font-weight:800;font-size:21px;text-decoration:none}
+.logo svg{transition:transform .5s var(--e)}.logo:hover svg{transform:rotate(-12deg)}
+nav div{display:flex;gap:22px;align-items:center;font-size:14px;color:var(--mute)}
+nav div a{text-decoration:none;transition:color .2s}nav div a:hover{color:var(--fg)}
+.lang{border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:13px;transition:border-color .2s}.lang:hover{border-color:var(--faint)}
+header{padding:48px 0 40px;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.k{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+h1{font-size:clamp(40px,6vw,64px);line-height:1;font-weight:900;margin:14px 0}
+h1 em{font-style:normal;color:var(--acc)}
+.sub{color:var(--mute);font-size:18px;max-width:440px}
+.prog{min-width:240px;flex:0 1 320px}
+.prog p{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:8px}
+.prog p b{color:var(--fg);font-variant-numeric:tabular-nums}
+.meter{display:flex;gap:3px;height:8px}
+.meter i{flex:1;border-radius:99px;background:var(--line)}
+.meter i.d{background:var(--fg)}.meter i.n{background:var(--acc)}
+.js .meter i{transform:scaleY(0);transition:transform .4s var(--e);transition-delay:calc(var(--i)*30ms)}
+.js .ready .meter i{transform:none}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.legend button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:13px;color:var(--mute);transition:all .2s var(--e)}
+.legend button:hover{border-color:var(--faint);color:var(--fg)}
+.legend button[aria-pressed=true]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.dot.d{background:var(--fg)}.dot.n{background:var(--acc)}.dot.x{border:1.5px solid var(--acc)}.dot.l{border:1.5px dashed var(--faint)}
+.legend [aria-pressed=true] .dot.d{background:var(--bg)}
+.scroll{overflow-x:auto;margin:0 -24px;padding:26px 24px 8px;scroll-snap-type:x proximity}
+.board{display:grid;grid-template-columns:168px 1fr;min-width:980px;position:relative}
+.track{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-flow:row dense;gap:8px 0;padding:16px 0;border-bottom:1px solid var(--line);background:linear-gradient(90deg,transparent 25%,var(--acc2) 25%,transparent 50%),repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 25%);background-size:100% 100%}
+.head{padding:0 0 14px;background:none;border-bottom:1px solid var(--line)}
+.col{padding:0 12px;scroll-snap-align:start}
+.col b{display:block;font-size:19px;font-weight:800}
+.col span{font-size:13px;color:var(--faint)}
+.col.now b{color:var(--acc)}
+.corner{border-bottom:1px solid var(--line);position:sticky;left:0;z-index:2;background:var(--bg)}
+.lane{display:contents}
+.lane h3{position:sticky;left:0;z-index:2;background:var(--bg);padding:18px 16px 18px 0;font-size:17px;font-weight:800;line-height:1.2;border-bottom:1px solid var(--line)}
+.lane h3 small{display:block;font:400 13px/1.4 system-ui,sans-serif;color:var(--faint);letter-spacing:0;margin-top:4px}
+.today{position:absolute;top:-26px;bottom:0;border-left:1.5px dashed var(--acc);pointer-events:none;z-index:1}
+.today span{position:absolute;top:0;left:0;transform:translateX(-50%);background:var(--acc);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.it{grid-column:var(--c);margin:0 6px;align-self:start}
+.it{border-radius:10px;padding:8px 12px 9px;border:1px solid var(--line);background:var(--card);transition:transform .3s var(--e),box-shadow .3s,opacity .4s,filter .3s}
+.it:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.it strong{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.3}
+.it p{font-size:12.5px;line-height:1.4;color:var(--mute);margin-top:2px;padding-left:16px}
+.it em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.04em;opacity:.55;margin-left:auto;padding-left:6px;font-variant-numeric:tabular-nums}
+.it.d{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.it.d .dot{background:var(--acc)}
+.it.n{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}
+.it.n:hover{box-shadow:0 0 0 3px var(--acc2),var(--sh)}
+.it.n .dot{animation:pulse 2.4s var(--e) infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,90,31,.55)}70%,100%{box-shadow:0 0 0 7px rgba(255,90,31,0)}}
+.it.l{border-style:dashed;background:transparent}
+.it.l strong{color:var(--mute)}
+.board.f .it:not(.on){opacity:.16;filter:saturate(0)}
+.js .it{opacity:0;transform:translateY(8px)}
+.js .ready .it{opacity:1;transform:none;transition-delay:calc(var(--i)*35ms)}
+.js .ready .it:hover{transform:translateY(-2px);transition-delay:0s}
+.js .ready .board.f .it:not(.on){opacity:.16}
+.hint{display:none;font-size:13px;color:var(--faint);margin-top:12px}
+.out{margin-top:80px;display:grid;grid-template-columns:1fr 2fr;gap:14px 32px;border-top:1px solid var(--line);padding-top:36px}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.15;font-weight:800}
+.out ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px;align-content:start}
+.out li{border:1px dashed var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--mute);text-decoration:line-through;text-decoration-color:var(--faint)}
+.out p{grid-column:2;font-size:15px;color:var(--mute)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:96px;padding:28px 0 48px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(max-width:800px){.hint{display:block}.out{grid-template-columns:1fr}.out p{grid-column:1}}
+@media(max-width:1000px){.board{grid-template-columns:880px;min-width:0;width:max-content}.corner{display:none}.lane h3{grid-column:1;width:max-content;max-width:calc(100vw - 48px);padding:22px 0 0;border:0;display:flex;align-items:baseline;gap:10px;background:none}.lane h3 small{margin:0}.track{padding-top:12px}}
+@media(max-width:560px){nav .x{display:none}header{padding-top:24px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.js .it,.js .meter i{opacity:1;transform:none}}
 </style>
 </head>
-<body class="en"><main>
-<nav><a class="logo" href="./"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="currentColor"/><circle cx="23" cy="11" r="11" fill="#ff5a1f"/><path d="M17 1.8a11 11 0 0 1 0 18.4a11 11 0 0 1 0-18.4z" style="fill:var(--bg)"/></svg>fuzoo</a><button class="lang" id="lang" type="button">PT</button></nav>
-<header><h1><span lang="en">Their time.<br><em>Less to work out.</em></span><span lang="pt">O horário do outro.<br><em>Menos contas pelo caminho.</em></span></h1><p class="sub"><span lang="en">Every next step should remove a calculation, a repeated check, or friction from keeping fuzoo installed.</span><span lang="pt">Cada próximo passo deve eliminar uma conta, uma conferência repetida ou uma dificuldade para manter o fuzoo instalado.</span></p></header><section><div class="legend"><span class="tag completed"><span lang="en">Available</span><span lang="pt">Disponível</span></span><span class="tag planned"><span lang="en">Next</span><span lang="pt">Próximo</span></span><span class="tag"><span lang="en">Later</span><span lang="pt">Depois</span></span></div><p><span lang="en">Next describes our current priorities, not a release date. Planned features are not available yet; scope and order may change as we learn from real use.</span><span lang="pt">Próximo indica as prioridades atuais, sem prometer uma data. Recursos planejados ainda não estão disponíveis; escopo e ordem podem mudar com o aprendizado de uso real.</span></p></section><section><div class="tree"><div class="root"><span lang="en">Keep the time of the people you work with in sight. Keep the mental math out of your day.</span><span lang="pt">Deixar à vista o horário de quem trabalha com você. Tirar a conversão de horários da sua cabeça.</span></div><div class="branches"><article class="branch"><h2 class="node"><span lang="en">Already in your menu bar</span><span lang="pt">Já na sua barra de menus</span></h2><p><span lang="en">A useful clock from the first launch.</span><span lang="pt">Um relógio útil desde a primeira abertura.</span></p>
-<div class="opportunity"><div class="status completed"><span lang="en">Available</span><span lang="pt">Disponível</span></div><strong><span lang="en">Your time zones, together</span><span lang="pt">Seus fusos, juntos</span></strong><span lang="en">Add clocks, change cities, and use labels for people or teams. Optional local date and open at login.</span><span lang="pt">Adicione relógios, troque cidades e use rótulos de pessoas ou equipes. Data local e início com o Mac são opcionais.</span></div>
-<div class="opportunity"><div class="status completed"><span lang="en">Available</span><span lang="pt">Disponível</span></div><strong><span lang="en">Optional Mac and AI signals</span><span lang="pt">Sinais opcionais de Mac e IA</span></strong><span lang="en">Mac health and Codex/Claude usage limits, enabled separately. The clocks remain the core.</span><span lang="pt">Saúde do Mac e limites de Codex/Claude, ativados separadamente. Os relógios continuam sendo o núcleo.</span></div></article>
-<article class="branch"><h2 class="node"><span lang="en">Install with confidence</span><span lang="pt">Instalar com confiança</span></h2><p><span lang="en">Remove friction before adding more features.</span><span lang="pt">Reduzir o atrito antes de ampliar os recursos.</span></p>
-<div class="opportunity"><div class="status "><span lang="en">Next</span><span lang="pt">Próximo</span></div><strong><span lang="en">Signed and notarized releases</span><span lang="pt">Releases assinadas e notarizadas</span></strong><span lang="en">Use Developer ID signing and Apple notarization to simplify first launch. Requires Apple Developer Program enrollment.</span><span lang="pt">Usar assinatura Developer ID e notarização da Apple para simplificar a primeira abertura. Depende da entrada no Apple Developer Program.</span></div>
-<div class="opportunity"><div class="status "><span lang="en">Next</span><span lang="pt">Próximo</span></div><strong><span lang="en">More resilient AI readings</span><span lang="pt">Leituras de IA mais resilientes</span></strong><span lang="en">Show a clearly labeled weekly balance when a session window is absent. Review refresh frequency and keep unavailable states explicit.</span><span lang="pt">Mostrar saldo semanal identificado quando não houver janela de sessão. Rever a frequência de consulta e manter explícitos os estados indisponíveis.</span></div>
-<div class="opportunity"><div class="status "><span lang="en">Later</span><span lang="pt">Depois</span></div><strong><span lang="en">Easier distribution and updates</span><span lang="pt">Distribuição e atualizações mais simples</span></strong><span lang="en">Evaluate Homebrew distribution after signing, and a lightweight new-release notice before a full in-app updater.</span><span lang="pt">Avaliar distribuição pelo Homebrew após a assinatura e um aviso leve de nova versão antes de um atualizador completo.</span></div></article>
-<article class="branch"><h2 class="node"><span lang="en">Combine and reschedule without the math</span><span lang="pt">Combinar e remarcar sem fazer contas</span></h2><p><span lang="en">The next product priorities follow the moments when time zones get in the way.</span><span lang="pt">As próximas prioridades de produto acompanham os momentos em que o fuso atrapalha.</span></p>
-<div class="opportunity"><div class="status "><span lang="en">Next</span><span lang="pt">Próximo</span></div><strong><span lang="en">Check a future time</span><span lang="pt">Consultar um horário futuro</span></strong><span lang="en">“The meeting moved to 3 pm in São Paulo. What time is that for me?” Pick a date and time and see the equivalent across your clocks.</span><span lang="pt">“A reunião mudou para 15h de São Paulo. Que horas fica para mim?” Escolher data e horário e ver o equivalente nos seus relógios.</span></div>
-<div class="opportunity"><div class="status "><span lang="en">Next</span><span lang="pt">Próximo</span></div><strong><span lang="en">Copy times together</span><span lang="pt">Copiar horários juntos</span></strong><span lang="en">Share a time with clear labels and a date, so a rescheduled meeting leaves less room for ambiguity.</span><span lang="pt">Compartilhar um horário com rótulos claros e data, reduzindo a ambiguidade ao remarcar uma reunião.</span></div>
-<div class="opportunity"><div class="status "><span lang="en">Next</span><span lang="pt">Próximo</span></div><strong><span lang="en">Know when the difference changes</span><span lang="pt">Saber quando a diferença muda</span></strong><span lang="en">Flag upcoming offset changes between your clocks, using macOS time-zone rules.</span><span lang="pt">Sinalizar mudanças futuras de diferença entre seus relógios, usando as regras de fuso do macOS.</span></div></article>
-<article class="branch"><h2 class="node"><span lang="en">Find a reasonable time to talk</span><span lang="pt">Encontrar um bom horário para conversar</span></h2><p><span lang="en">Build on clear time conversion before adding scheduling guidance.</span><span lang="pt">Partir da conversão clara antes de acrescentar ajuda para escolher horários.</span></p>
-<div class="opportunity"><div class="status "><span lang="en">Later</span><span lang="pt">Depois</span></div><strong><span lang="en">Working hours per clock</span><span lang="pt">Expediente por relógio</span></strong><span lang="en">Optionally set working days and hours. A working-hours indicator describes the configured schedule, not someone’s live availability.</span><span lang="pt">Configurar dias e horários de trabalho, opcionalmente. O indicador descreve o expediente configurado, sem afirmar a disponibilidade real da pessoa.</span></div>
-<div class="opportunity"><div class="status "><span lang="en">Later</span><span lang="pt">Depois</span></div><strong><span lang="en">A shared working-hours window</span><span lang="pt">Uma janela de expediente em comum</span></strong><span lang="en">Find the next overlap between configured schedules, without connecting calendars.</span><span lang="pt">Encontrar a próxima sobreposição entre os expedientes configurados, sem conectar calendários.</span></div></article>
-</div></div></section><section><h2><span lang="en">Small is a product decision.</span><span lang="pt">Ser pequeno é uma decisão de produto.</span></h2><p><span lang="en">New clock features should use local state and macOS time-zone rules. We will check size, background work, and accessibility as part of each delivery. Calendar integrations, accounts, music controls, and a race for monitoring features are outside the current priorities.</span><span lang="pt">Novos recursos de relógio devem usar dados locais e as regras de fuso do macOS. Tamanho, atividade em segundo plano e acessibilidade fazem parte de cada entrega. Integrações de calendário, contas, controles de música e uma corrida por recursos de monitoramento ficam fora das prioridades atuais.</span></p></section>
-<footer><span lang="en">Have a suggestion? <a href="https://github.com/oisergiofelix/fuzoo/issues">Open an issue on GitHub</a>.</span><span lang="pt">Tem uma sugestão? <a href="https://github.com/oisergiofelix/fuzoo/issues">Abra uma issue no GitHub</a>.</span></footer>
-</main><script>const b=document.body,btn=document.getElementById('lang');function set(l){b.className=l;document.documentElement.lang=l==='pt'?'pt-BR':'en';btn.textContent=l==='pt'?'EN':'PT';try{localStorage.lang=l}catch(e){}}let saved;try{saved=localStorage.lang}catch(e){}set(saved||((navigator.language||'').toLowerCase().startsWith('pt')?'pt':'en'));btn.onclick=()=>set(b.className==='pt'?'en':'pt');</script></body></html>
+<body class="en">
+<div class="w">
+<nav aria-label="Main"><a class="logo" href="./" aria-label="fuzoo home"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="currentColor"/><circle cx="23" cy="11" r="11" fill="#ff5a1f"/><path d="M17 1.8a11 11 0 0 1 0 18.4a11 11 0 0 1 0-18.4z" style="fill:var(--bg)"/></svg>fuzoo</a><div><a class="x" href="./#install"><span lang="en">Install</span><span lang="pt">Instalar</span></a><a href="https://github.com/oisergiofelix/fuzoo/releases/latest/download/fuzoo.dmg"><span lang="en">Download</span><span lang="pt">Baixar</span></a><button class="lang" id="lang" type="button">PT</button></div></nav>
+
+<main id="m">
+<header>
+  <div>
+    <p class="k">Roadmap</p>
+    <h1><span lang="en">Their time.<br><em>Less to work out.</em></span><span lang="pt">O horário do outro.<br><em>Menos contas pelo caminho.</em></span></h1>
+    <p class="sub"><span lang="en">Every next step should remove a calculation or a repeated check. Planned features are not available yet; stages are priorities, not promised dates.</span><span lang="pt">Cada próximo passo deve eliminar uma conta ou uma conferência repetida. Recursos planejados ainda não estão disponíveis; etapas indicam prioridades, sem prometer datas.</span></p>
+  </div>
+  <div class="prog">
+    <p><span><span lang="en">Shipped</span><span lang="pt">Entregue</span></span><b id="pc"></b></p>
+    <div class="meter" id="meter" aria-hidden="true"></div>
+  </div>
+</header>
+
+<div class="legend" role="group" aria-label="Filter">
+  <button type="button" data-f="d" aria-pressed="false"><i class="dot d"></i><span lang="en">Shipped</span><span lang="pt">Entregue</span></button>
+  <button type="button" data-f="n" aria-pressed="false"><i class="dot n"></i><span lang="en">Now</span><span lang="pt">Agora</span></button>
+  <button type="button" data-f="x" aria-pressed="false"><i class="dot x"></i><span lang="en">Next</span><span lang="pt">Próximo</span></button>
+  <button type="button" data-f="l" aria-pressed="false"><i class="dot l"></i><span lang="en">Later</span><span lang="pt">Depois</span></button>
+</div>
+
+<div class="scroll" id="sc" tabindex="0" role="region" aria-label="Roadmap">
+<div class="board" id="bd">
+  <div class="corner"></div>
+  <div class="track head">
+    <div class="col"><b><span lang="en">Shipped</span><span lang="pt">Entregue</span></b><span>v0.1 → v0.5</span></div>
+    <div class="col now"><b><span lang="en">Now</span><span lang="pt">Agora</span></b><span lang="en">current priorities</span><span lang="pt">prioridades atuais</span></div>
+    <div class="col"><b><span lang="en">Next</span><span lang="pt">Próximo</span></b><span lang="en">right after</span><span lang="pt">logo em seguida</span></div>
+    <div class="col"><b><span lang="en">Later</span><span lang="pt">Depois</span></b><span lang="en">worth exploring</span><span lang="pt">vale explorar</span></div>
+  </div>
+
+  <div class="lane">
+    <h3><span lang="en">Time zones</span><span lang="pt">Fusos</span><small lang="en">One less calculation.</small><small lang="pt">Uma conta a menos.</small></h3>
+    <div class="track">
+      <div class="it d" style="--c:1"><strong><i class="dot"></i><span lang="en">Your time zones, together</span><span lang="pt">Seus fusos, juntos</span><em>v0.1</em></strong></div>
+      <div class="it d" style="--c:1"><strong><i class="dot"></i><span lang="en">Weekday and date</span><span lang="pt">Dia da semana e data</span><em>v0.3</em></strong></div>
+      <div class="it l" style="--c:4"><strong><i class="dot l"></i><span lang="en">Working hours</span><span lang="pt">Horário de expediente</span></strong><p lang="en">Set working days and hours per clock, without implying live availability.</p><p lang="pt">Configurar dias e horários por relógio, sem afirmar disponibilidade real.</p></div>
+      <div class="it x" style="--c:3"><strong><i class="dot x"></i><span lang="en">Offset change alert</span><span lang="pt">Aviso de mudança de fuso</span></strong><p lang="en">Know ahead when daylight saving shifts the gap.</p><p lang="pt">Saber antes quando o horário de verão muda a diferença.</p></div>
+      <div class="it x" style="--c:3"><strong><i class="dot x"></i><span lang="en">Copy time in all zones</span><span lang="pt">Copiar horário nos fusos</span></strong><p lang="en">“3 pm CG · 4 pm SP”, ready to paste.</p><p lang="pt">“15h CG · 16h SP”, pronto pra colar.</p></div>
+      <div class="it l" style="--c:4"><strong><i class="dot l"></i><span lang="en">Type to convert</span><span lang="pt">Converter digitando</span></strong><p lang="en">Type “3pm SP”, see every zone.</p><p lang="pt">Digite “15h SP” e veja todos os fusos.</p></div>
+      <div class="it l" style="--c:4"><strong><i class="dot l"></i><span lang="en">Next shared working-hours window</span><span lang="pt">Próxima janela de expediente em comum</span></strong></div>
+      <div class="it x" style="--c:3"><strong><i class="dot x"></i><span lang="en">Check a future time</span><span lang="pt">Consultar um horário futuro</span></strong><p lang="en">“3 pm in São Paulo tomorrow”: see the date and equivalent time across your clocks.</p><p lang="pt">“Amanhã às 15h de São Paulo”: ver a data e o horário equivalente nos seus relógios.</p></div>
+    </div>
+  </div>
+
+  <div class="lane">
+    <h3><span lang="en">Trust &amp; install</span><span lang="pt">Confiança e instalação</span><small lang="en">Open it without fear.</small><small lang="pt">Abrir sem medo.</small></h3>
+    <div class="track">
+      <div class="it d" style="--c:1"><strong><i class="dot"></i><span lang="en">Open source, MIT</span><span lang="pt">Código aberto, MIT</span><em>v0.1</em></strong></div>
+      <div class="it n" style="--c:2"><strong><i class="dot n"></i><span lang="en">Notarized by Apple</span><span lang="pt">Notarizado pela Apple</span></strong><p lang="en">Developer ID signing. Simpler first launch.</p><p lang="pt">Assinatura Developer ID. Primeira abertura mais simples.</p></div>
+      <div class="it n" style="--c:2 / 4"><strong><i class="dot n"></i>Homebrew</strong><p><span lang="en">Evaluate distribution after notarized releases.</span><span lang="pt">Avaliar distribuição após releases notarizadas.</span></p></div>
+      <div class="it n" style="--c:2"><strong><i class="dot n"></i><span lang="en">Clear promises</span><span lang="pt">Promessas claras</span></strong><p lang="en">No Accessibility or Screen Recording for the clocks; offline core, MIT.</p><p lang="pt">Relógios sem Acessibilidade ou Gravação de Tela; núcleo offline, MIT.</p></div>
+      <div class="it x" style="--c:3"><strong><i class="dot x"></i><span lang="en">New version notice</span><span lang="pt">Aviso de nova versão</span></strong><p lang="en">A quiet line in the menu. Nothing more.</p><p lang="pt">Uma linha discreta no menu. Só isso.</p></div>
+      <div class="it l" style="--c:4"><strong><i class="dot l"></i><span lang="en">In-app updates</span><span lang="pt">Atualizar dentro do app</span></strong><p lang="en">Evaluate a verified updater after measuring its cost.</p><p lang="pt">Avaliar um atualizador verificado após medir seu custo.</p></div>
+    </div>
+  </div>
+
+  <div class="lane">
+    <h3><span lang="en">Lightness</span><span lang="pt">Leveza</span><small lang="en">Every byte counts.</small><small lang="pt">Cada byte conta.</small></h3>
+    <div class="track">
+      <div class="it d" style="--c:1"><strong><i class="dot"></i><span lang="en">~195 KB · ~8.5 MB RAM</span><span lang="pt">~195 KB · ~8,5 MB RAM</span><em>v0.5</em></strong></div>
+      <div class="it n" style="--c:2 / 4"><strong><i class="dot n"></i><span lang="en">Public benchmark</span><span lang="pt">Medição pública</span></strong><p lang="en">How size and memory are measured, next to similar apps.</p><p lang="pt">Como medimos tamanho e memória, ao lado de apps parecidos.</p></div>
+      <div class="it l" style="--c:4"><strong><i class="dot l"></i><span lang="en">Compact mode</span><span lang="pt">Modo compacto</span></strong><p lang="en">Everything in one menu bar item, kind to the notch.</p><p lang="pt">Tudo em um só item da barra, bom para o notch.</p></div>
+      <div class="it l" style="--c:4"><strong><i class="dot l"></i>VoiceOver</strong><p lang="en">Clear labels on every item.</p><p lang="pt">Rótulos claros em cada item.</p></div>
+    </div>
+  </div>
+
+  <div class="lane">
+    <h3><span lang="en">Extras</span><span lang="pt">Extras</span><small lang="en">Optional, off by default.</small><small lang="pt">Opcionais, desligados por padrão.</small></h3>
+    <div class="track">
+      <div class="it d" style="--c:1"><strong><i class="dot"></i><span lang="en">Mac monitor</span><span lang="pt">Monitor do Mac</span><em>v0.4</em></strong></div>
+      <div class="it d" style="--c:1"><strong><i class="dot"></i><span lang="en">Codex &amp; Claude limits</span><span lang="pt">Limites de Codex e Claude</span><em>v0.5</em></strong></div>
+      <div class="it n" style="--c:2"><strong><i class="dot n"></i><span lang="en">Weekly balance</span><span lang="pt">Saldo semanal</span></strong><p lang="en">Shown when a plan has no 5-hour window.</p><p lang="pt">Aparece quando o plano não tem janela de 5 horas.</p></div>
+      <div class="it x" style="--c:3"><strong><i class="dot x"></i><span lang="en">Gentler checks</span><span lang="pt">Consultas mais leves</span></strong><p lang="en">Every 5 minutes instead of every minute.</p><p lang="pt">A cada 5 minutos em vez de a cada minuto.</p></div>
+    </div>
+  </div>
+
+  <div class="today" id="td" aria-hidden="true"><span lang="en">today</span><span lang="pt">hoje</span></div>
+</div>
+</div>
+<p class="hint"><span lang="en">Swipe sideways to see every stage →</span><span lang="pt">Deslize para o lado e veja todas as etapas →</span></p>
+
+<section class="out">
+  <h2><span lang="en">Off the map</span><span lang="pt">Fora do mapa</span></h2>
+  <ul>
+    <li lang="en">Calendar access</li><li lang="pt">Acesso ao calendário</li>
+    <li lang="en">Accounts and sync</li><li lang="pt">Contas e sincronização</li>
+    <li lang="en">Widgets</li><li lang="pt">Widgets</li>
+    <li lang="en">Tracking</li><li lang="pt">Rastreamento</li>
+  </ul>
+  <p><span lang="en">Each would make fuzoo heavier or ask for more trust than a clock should.</span><span lang="pt">Cada um deixaria o fuzoo mais pesado ou pediria mais confiança do que um relógio deveria.</span></p>
+</section>
+</main>
+
+<footer><span><span lang="en">Have a suggestion?</span><span lang="pt">Tem uma sugestão?</span> <a href="https://github.com/oisergiofelix/fuzoo/issues"><span lang="en">Open an issue</span><span lang="pt">Abra uma issue</span></a>.</span><span><a href="./">fuzoo</a> · <a href="https://github.com/oisergiofelix/fuzoo">GitHub</a> · MIT</span></footer>
+</div>
+<script>
+const b=document.body,btn=document.getElementById('lang'),bd=document.getElementById('bd');
+function set(l){b.className=l;document.documentElement.lang=l==='pt'?'pt-BR':'en';btn.textContent=l==='pt'?'EN':'PT';btn.setAttribute('aria-label',l==='pt'?'Switch to English':'Mudar para português');try{localStorage.lang=l}catch(e){}}
+let q=new URLSearchParams(location.search).get('lang'),saved;try{saved=localStorage.lang}catch(e){}
+set(q==='pt'||q==='en'?q:saved||((navigator.language||'').toLowerCase().startsWith('pt')?'pt':'en'));btn.onclick=()=>set(b.className==='pt'?'en':'pt');
+const its=[...bd.querySelectorAll('.it')],k=c=>its.filter(e=>e.classList.contains(c)).length,dn=k('d'),nw=k('n');
+its.forEach((e,i)=>e.style.setProperty('--i',i));
+document.getElementById('pc').textContent=dn+' / '+its.length;
+document.getElementById('meter').innerHTML=its.map((e,i)=>'<i style="--i:'+i+'" class="'+(i<dn?'d':i<dn+nw?'n':'')+'"></i>').join('');
+const td=document.getElementById('td'),line=()=>td.style.left=(bd.querySelector('.col.now').getBoundingClientRect().left-bd.getBoundingClientRect().left)+'px';line();addEventListener('resize',line);
+document.querySelectorAll('.legend button').forEach(x=>x.onclick=()=>{const on=x.getAttribute('aria-pressed')!=='true';
+ document.querySelectorAll('.legend button').forEach(y=>y.setAttribute('aria-pressed','false'));x.setAttribute('aria-pressed',on);
+ bd.classList.toggle('f',on);its.forEach(e=>e.classList.toggle('on',on&&e.classList.contains(x.dataset.f)))});
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById('m').classList.add('ready')));
+</script>
+</body>
+</html>

@@ -16,8 +16,8 @@
 #include <malloc/malloc.h>
 #include <time.h>
 
-#define SITE_URL fzS("https://oisergiofelix.github.io/fuzoo/")
-#define ROADMAP_URL fzS("https://oisergiofelix.github.io/fuzoo/roadmap.html")
+#define SITE_URL fzS("https://fuzoo.top/")
+#define ROADMAP_URL fzS("https://fuzoo.top/roadmap.html")
 
 
 // {rótulo, nome PT, nome EN, identificador IANA}. Rótulo nil = título de seção.

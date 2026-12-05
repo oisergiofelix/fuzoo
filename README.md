@@ -4,8 +4,8 @@
 
 <p align="center">
   <b>Their time. One less thing to work out.</b><br>
-  <a href="https://oisergiofelix.github.io/fuzoo/">Website</a> ·
-  <a href="https://oisergiofelix.github.io/fuzoo/roadmap.html">Roadmap</a> ·
+  <a href="https://fuzoo.top/">Website</a> ·
+  <a href="https://fuzoo.top/roadmap.html">Roadmap</a> ·
   <a href="https://github.com/oisergiofelix/fuzoo/releases/latest/download/fuzoo.dmg">Download for macOS</a> ·
   <a href="README.pt-BR.md">Português</a>
 </p>
@@ -50,7 +50,7 @@ Mac monitoring and AI usage limits are optional extras, off by default and shown
 
 The focus is making it easier to coordinate and reschedule: **check a future time, copy times together, and flag changes in the difference between time zones**. Signed and notarized releases are also a priority.
 
-These features are planned and not available yet. [See the public roadmap](https://oisergiofelix.github.io/fuzoo/roadmap.html) for priorities and shipped features.
+These features are planned and not available yet. [See the public roadmap](https://fuzoo.top/roadmap.html) for priorities and shipped features.
 
 ## How small
 
