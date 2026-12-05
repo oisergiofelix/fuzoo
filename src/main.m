@@ -15,8 +15,8 @@
 #include <mach/vm_statistics.h>
 #include <time.h>
 
-#define SITE_URL @"https://oisergiofelix.github.io/fuzoo/"
-#define ROADMAP_URL @"https://oisergiofelix.github.io/fuzoo/roadmap.html"
+#define SITE_URL @"https://fuzoo.top/"
+#define ROADMAP_URL @"https://fuzoo.top/roadmap.html"
 
 static BOOL pt;  // interface em português se o sistema estiver em português
 #define L(ptString, enString) (pt ? (ptString) : (enString))

@@ -4,8 +4,8 @@
 
 <p align="center">
   <b>Two time zones in your menu bar. ~8.5 MB of RAM observed. Nothing else.</b><br>
-  <a href="https://oisergiofelix.github.io/fuzoo/">Website</a> ·
-  <a href="https://oisergiofelix.github.io/fuzoo/roadmap.html">Roadmap</a> ·
+  <a href="https://fuzoo.top/">Website</a> ·
+  <a href="https://fuzoo.top/roadmap.html">Roadmap</a> ·
   <a href="https://github.com/oisergiofelix/fuzoo/releases/latest/download/fuzoo.dmg">Download for macOS</a> ·
   <a href="README.pt-BR.md">Português</a>
 </p>
