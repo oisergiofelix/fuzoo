@@ -86,7 +86,7 @@ h1 em{font-style:normal;color:var(--acc)}
 .meta{margin-top:22px;font-size:13px;color:var(--faint)}
 .mark{width:100%;max-width:460px;justify-self:end;overflow:visible}
 .mark .a{fill:var(--fg)}.mark .b{fill:var(--acc)}.mark .l{fill:var(--bg)}
-.mark .ta{fill:var(--bg)}.mark .tb{fill:#1a1a1a}.mark .tl{fill:var(--mute)}
+.mark .xa{fill:var(--bg)}.mark .xb{fill:#1a1a1a}.mark .xl{fill:var(--mute)}
 .mark circle,.mark path,.mark text{transform-box:fill-box;transform-origin:center}
 .js .mark circle{animation:pop .9s var(--e) both}
 .js .mark .b{animation-delay:.12s}
@@ -148,9 +148,9 @@ h2{font-size:clamp(28px,3.6vw,38px);line-height:1.1;font-weight:800;margin-top:1
 .it .ico{margin:auto}.it span{display:block;margin-top:.5cqw}
 .arr{position:absolute;width:15cqw;opacity:.35}
 .drag{position:absolute}
-.ghost{opacity:0}
+.gh{opacity:0}
 .s1.on .drag{animation:drag 4.6s var(--e) infinite}
-.s1.on .ghost{animation:ghost 4.6s infinite}
+.s1.on .gh{animation:ghost 4.6s infinite}
 .s1.on .drag .cz{animation:c1 4.6s var(--e) infinite}
 .s1.on .fold{animation:fold 4.6s infinite}
 @keyframes drag{0%,18%{transform:none}58%,100%{transform:translateX(34cqw)}}
@@ -241,7 +241,7 @@ footer{margin-top:112px;border-top:1px solid var(--line);padding:28px 0 48px;fon
 footer a{text-decoration:none;transition:color .2s}footer a:hover{color:var(--fg)}
 .js .r{opacity:0;transform:translateY(14px);transition:opacity .8s var(--e),transform .8s var(--e)}
 .js .r.v{opacity:1;transform:none}
-@media(max-width:800px){.hero{grid-template-columns:1fr;gap:48px;padding:28px 0 80px}.mark{justify-self:center;max-width:400px}section{padding-top:88px}.nums{grid-template-columns:1fr 1fr;row-gap:32px}.tut{grid-template-columns:1fr;gap:20px}.stage{order:-1}.note{flex-basis:100%;margin:4px 0 0}}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:48px;padding:28px 0 80px}.mark{justify-self:center;max-width:400px}section{padding-top:88px}.nums{grid-template-columns:1fr 1fr;row-gap:32px}.tut{grid-template-columns:1fr;gap:20px}.stage{order:-1;position:sticky;top:12px;z-index:2}.note{flex-basis:100%;margin:4px 0 0}}
 @media(max-width:560px){nav .x{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,:before,:after{animation:none!important;transition:none!important}.js .r{opacity:1;transform:none}}
 </style>
@@ -270,11 +270,11 @@ footer a{text-decoration:none;transition:color .2s}footer a:hover{color:var(--fg
   <svg class="mark" viewBox="0 0 404 260" role="img" aria-labelledby="mk"><title id="mk">Live time in Campo Grande and São Paulo</title>
     <circle class="a" cx="130" cy="130" r="130"/><circle class="b" cx="272" cy="130" r="130"/>
     <path class="l" d="M201 21.1a130 130 0 0 1 0 217.8a130 130 0 0 1 0-217.8z"/>
-    <text class="ta" x="70" y="104" font-size="14" opacity=".55" text-anchor="middle">CG</text>
-    <text class="ta t" x="70" y="146" font-size="38" text-anchor="middle" id="h1">16:16</text>
-    <text class="tb" x="333" y="104" font-size="14" opacity=".55" text-anchor="middle">SP</text>
-    <text class="tb t" x="333" y="146" font-size="38" text-anchor="middle" id="h2">17:16</text>
-    <text class="tl" x="201" y="136" font-size="16" text-anchor="middle" id="df">+1h</text>
+    <text class="xa" x="70" y="104" font-size="14" opacity=".55" text-anchor="middle">CG</text>
+    <text class="xa t" x="70" y="146" font-size="38" text-anchor="middle" id="h1">16:16</text>
+    <text class="xb" x="333" y="104" font-size="14" opacity=".55" text-anchor="middle">SP</text>
+    <text class="xb t" x="333" y="146" font-size="38" text-anchor="middle" id="h2">17:16</text>
+    <text class="xl" x="201" y="136" font-size="16" text-anchor="middle" id="df">+1h</text>
   </svg>
 </header>
 
@@ -317,7 +317,7 @@ footer a{text-decoration:none;transition:color .2s}footer a:hover{color:var(--fg
   <h2 id="t-inst"><span lang="en">Running in a minute.</span><span lang="pt">Rodando em um minuto.</span></h2>
   <div class="tut" id="tut">
     <ol class="steps">
-      <li class="cz" tabindex="0" aria-current="step"><i>01</i><b><span lang="en">Download</span><span lang="pt">Baixe</span></b><small><span lang="en">Open <a href="https://github.com/oisergiofelix/fuzoo/releases/latest/download/fuzoo.dmg">fuzoo.dmg</a> and drag fuzoo into Applications.</span><span lang="pt">Abra o <a href="https://github.com/oisergiofelix/fuzoo/releases/latest/download/fuzoo.dmg">fuzoo.dmg</a> e arraste o fuzoo para Aplicativos.</span></small><u></u></li>
+      <li class="cur" tabindex="0" aria-current="step"><i>01</i><b><span lang="en">Download</span><span lang="pt">Baixe</span></b><small><span lang="en">Open <a href="https://github.com/oisergiofelix/fuzoo/releases/latest/download/fuzoo.dmg">fuzoo.dmg</a> and drag fuzoo into Applications.</span><span lang="pt">Abra o <a href="https://github.com/oisergiofelix/fuzoo/releases/latest/download/fuzoo.dmg">fuzoo.dmg</a> e arraste o fuzoo para Aplicativos.</span></small><u></u></li>
       <li tabindex="0"><i>02</i><b><span lang="en">Open it</span><span lang="pt">Abra</span></b><small><span lang="en">macOS stops the first launch. That’s expected: fuzoo isn’t notarized yet. Click Done.</span><span lang="pt">O macOS barra a primeira abertura. É esperado: o fuzoo ainda não é notarizado. Clique em OK.</span></small><u></u></li>
       <li tabindex="0"><i>03</i><b><span lang="en">Allow it</span><span lang="pt">Libere</span></b><small><span lang="en">Open System Settings → Privacy &amp; Security, scroll down, click Open Anyway and confirm with Touch ID or your password.</span><span lang="pt">Abra Ajustes do Sistema → Privacidade e Segurança, role até o fim, clique em Abrir Mesmo Assim e confirme com Touch ID ou senha.</span></small><u></u></li>
       <li tabindex="0"><i>04</i><b><span lang="en">Keep it</span><span lang="pt">Deixe ligado</span></b><small><span lang="en">Click the clock in the menu bar and turn on Open at login.</span><span lang="pt">Clique no relógio na barra de menus e ative Iniciar com o sistema.</span></small><u></u></li>
@@ -329,7 +329,7 @@ footer a{text-decoration:none;transition:color .2s}footer a:hover{color:var(--fg
           <div class="it" style="left:11cqw;top:13cqw"><img class="ico" src="icon.png" alt=""><span>fuzoo</span></div>
           <svg class="arr" style="left:27cqw;top:18cqw" viewBox="0 0 100 20" aria-hidden="true"><path d="M2 10h92m-9-7 9 7-9 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="6 6" stroke-linecap="round"/></svg>
           <div class="it fold" style="left:45cqw;top:13cqw"><svg class="ico" viewBox="0 0 48 40" aria-hidden="true"><path d="M2 7a4 4 0 0 1 4-4h11l4 4h21a4 4 0 0 1 4 4v23a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#2f8fe8"/><path d="M2 13h44v21a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#5eb3ff"/><path d="M18 32l6-13 6 13m-9.5-4.5h7" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span lang="en">Applications</span><span lang="pt">Aplicativos</span></span></div>
-          <div class="drag" style="left:12cqw;top:13.6cqw"><img class="ico ghost" src="icon.png" alt=""><svg class="cz" style="left:5.5cqw;top:5.5cqw" viewBox="0 0 12 18" aria-hidden="true"><path d="M1 1v14.5l3.6-3.4L7.1 17.4l2.5-1.1-2.4-5.4h4.9z" fill="#111" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/></svg></div>
+          <div class="drag" style="left:12cqw;top:13.6cqw"><img class="ico gh" src="icon.png" alt=""><svg class="cz" style="left:5.5cqw;top:5.5cqw" viewBox="0 0 12 18" aria-hidden="true"><path d="M1 1v14.5l3.6-3.4L7.1 17.4l2.5-1.1-2.4-5.4h4.9z" fill="#111" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/></svg></div>
         </div>
       </div>
       <div class="scene s2">
